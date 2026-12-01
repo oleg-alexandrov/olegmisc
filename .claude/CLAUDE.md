@@ -39,7 +39,9 @@ plan on Google Drive. Names are what Oleg calls them in conversation.
 - **M2M SfS**: Moon-to-Mars Shape-from-Shading support. Two sites done so far, latest
   notes: `~/projects/sfs_BCT0717-BCT2124-MM/sfs_bct0717_bct2124_mm_notes.sh` and
   `~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh`.
-- **SLI-FUSION**: work with Shashank. Notes: `~/projects/sli_fusion_todo.sh`.
+- **SLI-FUSION** (Oleg says "Shashank work"): work with Shashank Bhushan (GSFC). Current
+  round notes: `~/projects/sli_fusion/l1b_gcp_prototype_notes.sh`. Done log for reporting:
+  `~/projects/sli_fusion_todo.sh`.
 - **SUMMIT**.
 - **Blue Origin Collab**: nothing started yet.
 

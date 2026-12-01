@@ -64,6 +64,12 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   review_clips/gallery_hyb/index.html. Waiting on Oleg: extras for coverage (~530 GB, 15 chunks held),
   SfS on hyb1, LOLA frame shift (2.2 m). Notes end of ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh.
 
+- SLI-FUSION / "Shashank work" (GSFC, Shashank Bhushan; Scott cc'd only): Dec 2026 round
+  STARTED 2026-12-01, 0.5 month, weeks of Dec 1 and Dec 22. L1B PlanetScope RPC -> lidar
+  basemap GCP + bundle_adjust prototype (Las Vegas data on pfe, access not yet verified).
+  Shared doc "December-SLI-effort" is Shashank's ledger. Notes, read FIRST:
+  ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items -> ~/projects/sli_fusion_todo.sh.
+
 ## Feedback / Lessons
 - [Load product skill before shipping](feedback-load-product-skill-before-shipping.md) — writing to a delivery/results dir means load the delivery skill first (alt-10 hillshade slip, 2026-10-14).
 - [Push authorization is per change](feedback-push-authorization-per-change.md) — a "push" covers only the change it was given for (per-anchor GSD slip, 2026-11-16).
