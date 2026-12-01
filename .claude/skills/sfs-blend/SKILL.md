@@ -76,7 +76,8 @@ clamp of the blend to [min, max] of the inputs (snaps shadowed floors back to th
 SfS mound). Harness: `~/projects/sfs_BCT0717-BCT2124-MM/review_clips/blend_experiments.py`.
 
 **STOPGAP (2026-12-01, Oleg):** until `--shadow-fill-max-depth` lands upstream, SfsPipeline
-`bin/sfs_blend.sh` defaults to `SHADOW_FILL_MODE=lola` and sfs_usage.rst recommends `lola`, because
+`bin/sfs_blend.sh` defaults to `SHADOW_FILL_MODE=lola`, and sfs_usage.rst and the sfs_blend tool page
+recommend `lola` (ASP 17dfdfcbe, fd20c1161, SfsPipeline 850914e), because
 the shipped `lola-curved` (no depth limit) makes the crater-in-crater pits. The tool default is
 still `lola-curved`. Revert both once max-depth ships.
 
