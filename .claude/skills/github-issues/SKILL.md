@@ -23,6 +23,9 @@ not GitHub. If it is unclear, ask.
 2. NO INLINE BACKTICKS. Identifiers, files, flags, paths go in *italics*. Backticks
    only fence a standalone code block.
 3. No em or en dashes, no semicolons in prose.
+4. Bot voice: no addressing people by name ("Thanks, Scott"), no thanks, no
+   pleasantries. Open with the substance and state only the facts of the issue
+   (what landed, where, what changed). Burned 2026-12-01 on SfsPipeline PR 16.
 
 Lint the body file before posting (prints offending lines outside code fences):
 
