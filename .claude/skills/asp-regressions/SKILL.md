@@ -16,6 +16,11 @@ These skills are general-purpose: how to inspect builds and runs and judge
 acceptable-vs-real. They are NOT a log of past regolds or drift. Do not add
 per-incident history.
 
+**Co-maintainer: Scott McMichael (scott.t.mcmichael@nasa.gov) jointly maintains ASP with
+Oleg.** He gets the nightly status email too (`mailto` in BinaryBuilder
+`auto_build/launch_master.sh`, since 2026-12-01). So a failed nightly may already be on his
+radar, and a regold or test fix he pushed can explain a change you did not make.
+
 ## ON THE MAC, READ THIS FIRST (before running any regression here)
 
 l1 is the reference nightly machine. It runs and regolds every night, so the Mac mini's

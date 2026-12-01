@@ -237,6 +237,12 @@ and errors. Use plain separators with no `?` and no leading `=` (e.g.
 
 - Email via msmtp: `Subject: ASP build <date> status is <Success|Fail>`, body is
   `status_master.txt`. Sending email yourself: see machines-tools / send_email_notes.
+  Recipients (`mailto` in launch_master.sh): Oleg and Scott McMichael (co-maintainer).
+- **No nightly email but the release is up = msmtp auth broke**, not the build. Check
+  `~/.msmtp.log` on l1 for `BadCredentials`/`EX_NOPERM`. Gmail revokes the app password
+  (`password` line in l1 `~/.msmtprc`) after a Google password change or security event:
+  Oleg makes a new one at myaccount.google.com/apppasswords. The nightly's msmtp is
+  `~/miniconda3/envs/gh/bin/msmtp` (not on the ssh PATH). Burned 2026-11-24..12-01.
 - On overall success: uploads a `<date>-daily-build` GitHub release (keeps last 2).
 
 ## Diagnose a failure
