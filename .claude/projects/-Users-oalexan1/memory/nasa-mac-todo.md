@@ -13,5 +13,4 @@ Open items only. Box facts (ssh, tunnel, gh, curl, keyboard, iTerm hooks) are in
 
 - Delete the Miniforge installer dir `/Users/oalexan1/Downloads/miniforge`
   (holds only Miniforge3-MacOSX-arm64.sh).
-- First real test of `bash ~/bin/tunnel.sh` on neon (direct to l1, needs the VPN).
 - Fix the asp_deps tarball curl CA path (open defect in [[build-env]]).
