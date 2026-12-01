@@ -277,8 +277,10 @@ plan on Google Drive. Names are what Oleg calls them in conversation.
   masking a bug. Verify, then state the outcome plainly.
 - **`~/projects/` is tracked by `~/projects/.git`** - always `git -C ~/projects`. Subdirs
   with their OWN `.git` (StereoPipeline, visionworkbench, ISIS3, BinaryBuilder, ale,
-  usgscsm, StereoPipelineTest) are NEVER added to the projects repo. "Commit what
-  changed" there means `.sh` notes, occasionally `.md`. ASK before a new `.txt`.
+  usgscsm, StereoPipelineTest, SfsPipeline, libelas) are NEVER added to the projects
+  repo. They show as `??` in its `git status` on every box. That is EXPECTED: ignore
+  it silently, never report it, never propose a .gitignore or exclude entry for it.
+  "Commit what changed" there means `.sh` notes, occasionally `.md`. ASK before a new `.txt`.
 - **When told to add/commit/push CLAUDE.md, do the same for the per-host MEMORY.md beside
   it** (`~/.claude/projects/<host>/memory/MEMORY.md` - `-Users-oalexan1` on Mac,
   `-home-oalexan1` on linux). They travel together. If that MEMORY.md does not exist on
