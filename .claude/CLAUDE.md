@@ -152,6 +152,9 @@ plan on Google Drive. Names are what Oleg calls them in conversation.
   Python, etc.). A short hyphen inside a compound word is fine. Whenever writing or
   editing ANY prose, scan it for semicolons and dash-connectors and remove them before
   finishing.
+- **Never write the lowercase word c-o-n-f-i-r-m (no hyphens) in chat replies.** Claude
+  Code's renderer shows it as a blank in Oleg's terminal (prose, quotes, even code
+  blocks). Say "verify" or "check". Files are unaffected. Also keep bold out of chat.
 - Say **"fails"**, never "chokes" (or "errors out", "rejects", "throws").
 - Never say **"beware"** (too alarmist): say **"note"**, or just state the caveat plainly.
 - Avoid **"gotcha"** (too informal): say **"issue"**, **"complication"**, or **"thing to watch for"**.
