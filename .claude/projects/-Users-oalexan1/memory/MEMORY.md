@@ -61,7 +61,7 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - BCU camera work (2026-11-21 00:45): BEST SET = hyb1, the free no-GCP re-solve jreg (jit_regen_nogcp) with 14
   wild images swapped for the 100 m guarded re-solve (jit_regen_nogcp_o100). Site misreg 0.03% (jreg 0.03%,
   shipped 0.15%), no wild streaks. SfS cam list lists/sfs334_cams_hyb1.txt on pfe. Local gallery
-  review_clips/gallery_hyb/index.html. Waiting on Oleg: extras for coverage (~530 GB, 15 chunks held),
+  review_clips/gallery_hyb/index.html. Waiting on Oleg: extras for coverage (~530 GB, the 15 held map_* chunk jobs were qdel'd by Oleg's order 2026-12-01, resubmit if wanted),
   SfS on hyb1, LOLA frame shift (2.2 m). Notes end of ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh.
 
 - SLI-FUSION / "Shashank work" (GSFC, Shashank Bhushan; Scott cc'd only): Dec 2026 round
