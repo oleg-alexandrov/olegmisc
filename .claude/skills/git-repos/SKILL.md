@@ -51,8 +51,8 @@ changes on master and push there.
 Full reference (paths, repo slugs, GraphQL/REST recipes, CI): `~/projects/github_notes.sh`.
 `gh` is NOT on PATH on any box; it lives in a dedicated `gh` conda env. Portable:
 `GH=$(ls -d $HOME/*conda3/envs/gh/bin/gh)`. Concrete paths: Mac mini
-`/Users/oalexan1/anaconda3/envs/gh/bin/gh`; lunokhod1
-`/home/oalexan1/miniconda3/envs/gh/bin/gh`. Do NOT waste calls running bare `gh`
+`/Users/oalexan1/anaconda3/envs/gh/bin/gh`; lunokhod1 and neon (nasa_mac)
+`$HOME/miniconda3/envs/gh/bin/gh`. Bare `gh` in bash is the `.bashrc` hillshade function. Do NOT waste calls running bare `gh`
 first (it is `command not found`) - go straight to the env path. **CRITICAL:** `gh
 issue/pr view` and `gh pr edit` error on the deprecated Projects-classic API -
 use `gh api` (REST) for any issue/PR body/comment/state/label fetch or edit; and

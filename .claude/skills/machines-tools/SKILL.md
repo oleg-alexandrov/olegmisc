@@ -62,10 +62,16 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   is not allowed assistive access"), and `pbcopy` over ssh does not reach the GUI
   clipboard. `~` is an olegmisc checkout and `~/projects` a projects clone, same
   layout as mac_arm. Conda is Miniforge (conda-forge only) in `~/miniconda3`,
-  loaded by `.zshrc` with no env activated, and `gh` is `~/miniconda3/envs/gh/bin/gh`.
+  loaded by `.zshrc` with no env activated, and `gh` is `~/miniconda3/envs/gh/bin/gh`
+  (logged in as oleg-alexandrov via the keyring, 2026-12-01). The first `curl` on PATH
+  is `asp_deps/bin/curl`, which fails with exit 77 on a stale CA path (a deps-tarball
+  defect, see [[build-env]]), so use `/usr/bin/curl` for web fetches.
   Homebrew (no admin) is a git clone in `~/homebrew` (put on PATH by `.zshrc` before
   conda), and cmake comes from it. `~/homebrew` MUST keep its own `.git`: without one,
   `brew update` runs git against the enclosing olegmisc repo.
+  iTerm2 (in `~/Applications`) once injected `it2 handle-agent-hook` hooks into the
+  shared `~/.claude/settings.json` (dropped 2026-12-01, breaks other boxes). If they
+  reappear, `git checkout` the file and decline iTerm2's Claude Code integration.
   Claude Code is the native install at `~/.local/bin/claude`. GitHub ssh uses `~/.ssh/id_rsa` (`oalexan1@neon`). Light
   work only, same rule as the Mac mini. ASP dev build (2026-11-18): `asp_deps` in
   `~/miniconda3/envs` from the published deps tarball, VW + ASP built into

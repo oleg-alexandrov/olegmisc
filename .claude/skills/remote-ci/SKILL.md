@@ -15,7 +15,8 @@ point is to skip the confusion of hunting for `gh` and go straight to the log.
 ## gh is NOT on PATH - use the conda-env path (never run bare `gh`)
 
 `gh` lives in a dedicated `gh` conda env on every box. Running bare `gh` gives
-`command not found` and wastes a call. Go straight to:
+`command not found` and wastes a call. In an interactive bash, bare `gh` is worse:
+`~/.bashrc` defines a `gh` function that runs `gdaldem hillshade`. Go straight to:
 
 ```bash
 gh=$(ls -d $HOME/*conda3/envs/gh/bin/gh | head -1)   # portable
