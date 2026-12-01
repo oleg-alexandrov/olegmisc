@@ -42,12 +42,14 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   command. Same for any Mac-run script.**
 
 - **NASA work MacBook Pro** (`ssh nasa_mac`, hostname `neon`, Apple M5, 24 GB, macOS
-  26, set up 2026-11-18). On the NASA VPN, so it connects to l1 DIRECTLY (not via
-  pfx): `bash ~/bin/tunnel.sh` on neon opens the reverse tunnel l1:5009 -> neon:22.
+  26, set up 2026-11-18). On the NASA VPN, so like l1 it reaches l1 AND pfx
+  DIRECTLY, never hopping through l1. `bash ~/bin/tunnel.sh` on neon opens the reverse
+  tunnel l1:5009 -> neon:22 and its own forward tunnel neon:6079 -> pfx:22 (via sfe,
+  one SecurID passcode), then points Host pfx at it with `set_pfx_target.py`.
   l1 alias: `HostName localhost`, `Port 5009`. mac_arm alias: same plus `ProxyJump
   l1` and `HostKeyAlias nasa_mac` (neon offers its ECDSA host key on that route).
-  neon's own `~/.ssh/config` has `l1` (direct), `pfx` (l1's 6078 forward, `ProxyJump
-  l1`) and `mac_arm` (`ProxyJump pfx`). Jamf's `/etc/ssh/ssh_config.d/0-asani-gssapi.conf`
+  neon's own `~/.ssh/config` has `l1` (direct), `pfx` (localhost:6079, no ProxyJump),
+  `mac_arm` (`ProxyJump pfx`), and the `sfe` + `*.nas.nasa.gov` blocks. Jamf's `/etc/ssh/ssh_config.d/0-asani-gssapi.conf`
   sets a global `PKCS11Provider` (PIV badge), which makes an interactive ssh ask for the
   badge PIN. Each of the three blocks therefore carries `PKCS11Provider none`,
   `IdentityFile ~/.ssh/id_rsa`, `IdentitiesOnly yes` (2026-11-18). neon's key is in l1, pfx and mac_arm
