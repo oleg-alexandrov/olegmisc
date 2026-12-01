@@ -72,7 +72,9 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 
 - usgscsm issue 544 (SAR partials, Mac vs Linux): root cause brentRoot missing per-iteration
   swap. Fix local and uncommitted in ~/projects/usgscsm (Mac + l1). Comment posted 2026-12-01,
-  PR offered, waiting on Adam. Notes: ~/projects/usgscsm_sar_partials_notes.sh.
+  PR offered, waiting on Adam. Notes: ~/projects/usgscsm_sar_partials_notes.sh. Logged
+  in ~/projects/csm_todo.sh (December 2026). Single clone layout: ~/projects/usgscsm on
+  Mac and l1 (conda env usgscsm), the old usgscsm3/refactor/logger dirs are gone.
 
 ## Feedback / Lessons
 - [Load product skill before shipping](feedback-load-product-skill-before-shipping.md) — writing to a delivery/results dir means load the delivery skill first (alt-10 hillshade slip, 2026-10-14).
