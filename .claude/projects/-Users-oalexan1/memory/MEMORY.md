@@ -70,6 +70,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Shared doc "December-SLI-effort" is Shashank's ledger. Notes, read FIRST:
   ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items -> ~/projects/sli_fusion_todo.sh.
 
+- usgscsm issue 544 (SAR partials, Mac vs Linux): root cause brentRoot missing per-iteration
+  swap. Fix local and uncommitted in ~/projects/usgscsm (Mac + l1). Comment posted 2026-12-01,
+  PR offered, waiting on Adam. Notes: ~/projects/usgscsm_sar_partials_notes.sh.
+
 ## Feedback / Lessons
 - [Load product skill before shipping](feedback-load-product-skill-before-shipping.md) — writing to a delivery/results dir means load the delivery skill first (alt-10 hillshade slip, 2026-10-14).
 - [Push authorization is per change](feedback-push-authorization-per-change.md) — a "push" covers only the change it was given for (per-anchor GSD slip, 2026-11-16).

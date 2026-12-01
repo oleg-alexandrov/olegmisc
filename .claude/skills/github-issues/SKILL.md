@@ -15,6 +15,19 @@ explicitly says so. Examples of explicit instructions: "file an issue", "post th
 comment", "create the PR". Phrases like "track this" or "log this" mean local notes,
 not GitHub. If it is unclear, ask.
 
+## HARD RULES, check every GitHub text against these before posting
+
+1. ONE LINE PER PARAGRAPH. Never insert a line break inside a paragraph, not even
+   at 80 columns. A paragraph is a single physical line in the body file. Separate
+   paragraphs with one blank line.
+2. NO INLINE BACKTICKS. Identifiers, files, flags, paths go in *italics*. Backticks
+   only fence a standalone code block.
+3. No em or en dashes, no semicolons in prose.
+
+Lint the body file before posting (prints offending lines outside code fences):
+
+    awk '/^```/{c=!c; next} !c' body.md | grep -n -E '`|—|–|;'
+
 ## Prose formatting
 
 This is the part Oleg keeps correcting. Follow it exactly.
@@ -80,6 +93,7 @@ if the guess was wrong.
 The gh CLI is not on PATH. Use the full path and target the correct repo. See the
 git-repos skill for the gh path:
 - Mac mini:  `/Users/oalexan1/anaconda3/envs/gh/bin/gh`
+- NASA MacBook (neon): `/Users/oalexan1/miniconda3/envs/gh/bin/gh`
 - lunokhod1: `/home/oalexan1/miniconda3/envs/gh/bin/gh`
 
 File against the upstream repo, for example DOI-USGS/ISIS3, not a fork. Write the body
