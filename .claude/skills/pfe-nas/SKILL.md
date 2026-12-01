@@ -33,7 +33,7 @@ one-at-a-time and prefer qsub for anything beyond a single quick mosaic.
 **Before any pfe work, read these notes files first:**
 - `~/projects/pleiades_notes.sh` - machine map, storage, ASP build layout, lfe access/safety, symlink-wipe procedure
 - `~/projects/qsub_rules.sh` - qsub arg rules, dry-run, umask, error codes
-- `~/projects/qsub_convention.sh` - allocations (e2305 ours, s3319 off-limits), checklist, runner template
+- `~/projects/qsub_convention.sh` - allocations (e2305 ours, s3319 SDB + sli_fusion only), checklist, runner template
 
 For lfe TAPE work load the dedicated skill instead - [[tape-archive]] to WRITE a project
 to tape, [[tape-extract]] to RESTORE - each owns its own deep notes.
@@ -42,13 +42,13 @@ to tape, [[tape-extract]] to RESTORE - each owns its own deep notes.
 | gid | Owner / purpose | Notes |
 |-----|-----------------|-------|
 | `e2305` | **Oleg personal** - SFS, SPOT5, Chandrayaan-2, CaSSIS, general ASP | 25000 SBU FY26; the default for non-SDB work |
-| `s3319` | **SDB / Monica Palaseanu-Lovejoy** - shallow-water bathymetry | 5000 SBU FY26. **OFF-LIMITS for non-SDB jobs.** SDB *and* sli_fusion (Shashank is on it) run here. bro_ele has been the node of choice |
+| `s3319` | **SDB / Monica Palaseanu-Lovejoy** - shallow-water bathymetry, AND **sli_fusion** (Shashank's GSFC work, he is on s3319) | 5000 SBU/yr. **OFF-LIMITS for anything else.** WATCH THE BURN (once overspent on SDB work): log every job's walltime/SBU in the project notes, check `acct_ytd` before any batch. If low, e2305 can cover sli_fusion with Oleg's OK |
 | `s2764` | **David Shean** - Earth: atlanta, KH9 Iceland, West Angeles mine, umbra | Also the shared storage group (~16 TB quota; owns many `/nobackupp19/oalexan1` dirs) |
 | `s7369` | SFS work | |
 | `s3160` | Casa Grande (Earth stereo) | **EXPIRED** (FY2025-only, 2000 SBU) |
 | `s2407`, `s2014`, `s1219` | old / expired / copied-template gids | do not use; `s1219` appears only in copied `#PBS` templates |
 
-Rule of thumb: **SDB work -> `s3319`; everything else of Oleg's -> `e2305`.** Never charge s3319 for non-SDB. `acct_ytd` on pfe prints the live table (the `<gid> hecc <FY> used %used total remaining` rows).
+Rule of thumb: **SDB and sli_fusion -> `s3319`; everything else of Oleg's -> `e2305`.** Never charge s3319 for anything else. `acct_ytd` on pfe prints the live table (the `<gid> hecc <FY> used %used total remaining` rows).
 
 **The working ASP build is at `~/projects/BinaryBuilder/StereoPipeline` (tools in `libexec/`,
 reached via a symlink a bare find will not descend). To set the runtime env to RUN its tools
