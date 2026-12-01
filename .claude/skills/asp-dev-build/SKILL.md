@@ -167,8 +167,13 @@ fails late with `PROJ: proj_create: Cannot find proj.db` surfacing as
 `Failed to parse: +proj=longlat ...` (e.g. jitter_solve `--save-cnet-as-gcp`).
 Earth `+datum=WGS84` or explicit `+a/+b` do NOT hit the db, so they mask it.
 
-So when running a raw dev binary (and in any dev test-run helper), export the
-correct paths up front:
+**The one fix: `source ~/bin/asp_dev_env.sh` first, on any box, in every non-interactive
+ssh and every script that runs the dev build** (sets ISISROOT, PATH, PROJ_DATA, PROJ_LIB,
+GDAL_DATA, and fails loudly if proj.db is missing). A non-interactive `ssh l1 'cmd'` reads
+no .zshrc, so nothing is set otherwise. The same gap breaks plain GDAL tools from the
+asp_deps env (`gdalwarp`, `gdalsrsinfo`): `proj_create_from_database: Open of
+.../share/proj failed` while `projinfo` still works (it has a compiled-in fallback). Hit
+2026-12-01 on l1. The manual form is:
 ```
 AE=~/anaconda3/envs/asp_deps   # mac_arm, on neon ~/miniconda3/envs/asp_deps
 export PROJ_DATA=$AE/share/proj GDAL_DATA=$AE/share/gdal PROJ_LIB=$AE/share/proj
