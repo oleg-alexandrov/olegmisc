@@ -71,10 +71,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - SLI-FUSION / "Shashank work" (GSFC, Shashank Bhushan; Scott cc'd only): Dec 2026 round
   STARTED 2026-12-01, 0.5 month, weeks of Dec 1 and Dec 22. L1B PlanetScope RPC -> lidar
   basemap GCP + bundle_adjust prototype. FOUND a ~1.9 m seam in the lidar (northing
-  ~3999300), Oleg emailed Shashank 12/1, waiting on the lidar block index. 9-scene
-  Athena run (dithered eval, mgm phase bias found) collecting results. Subpixel side task: parabola bias only ~0.02 px, real cause is
-  likely subpixel-mode 0 default or the Int32 D_sub.tif; ASP fix + ask Shashank LATER
-  (sli_fusion_workplan.sh item 2). Shared doc "December-SLI-effort" is Shashank's ledger.
+  ~3999300), Oleg emailed Shashank 12/1, waiting on the lidar block index. Overnight
+  12/1-12/2 DONE (healthy-quadrant A on 15 scenes + objective B, report updated, ~165 SBU
+  e2305, heartbeat deleted). sparse_disp subpixel bug FIXED in ASP 2c5b96fd1, LOCAL, NOT
+  pushed, awaiting Oleg. Shared doc "December-SLI-effort" is Shashank's ledger.
   Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
   ~/projects/sli_fusion_todo.sh.
 

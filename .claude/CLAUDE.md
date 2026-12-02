@@ -485,6 +485,12 @@ Co-Authored-By: Antigravity <noreply@google.com>
 - **NEVER run heavy compute on the Mac mini** - it OOMs and wedges the session. Any
   non-trivial `parallel_stereo`/`stereo`/`bundle_adjust` goes to pfe (qsub) or l1.
   Detail: machines-tools.
+- **EVERY login shell we ssh into is zsh (pfe/pfx, l1, the Macs), so an `ssh host '...'`
+  body is zsh, not bash.** zsh does not word-split an unquoted `$var` (a list of ids
+  reaches qsub or a tool as ONE argument), and a non-matching glob aborts the whole line.
+  Any remote body with a variable list, loop, or glob goes through bash: a script file
+  run as `ssh host 'bash /abs/script.sh'`, or `ssh host bash -s <<'EOF' ... EOF`. Burned
+  repeatedly, last 2026-12-02 (a qsub loop got all 7 scene ids as one argument).
 - **On a pfe/Athena head node run ONLY 1 thread / 1 process.** ASP/gdal tools default to
   ~8 threads and get REAPED (plus a NAS policy email): force `--threads 1` (mapproject
   also `--processes 1`), or qsub it. Never run a multi-step `.sh` inline on the head node

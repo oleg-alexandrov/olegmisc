@@ -28,6 +28,15 @@ head-node `dem_mosaic`. NOTE two assistants may share the user id on the same he
 so your single job can collide with the other's concurrent one - keep your own side to
 one-at-a-time and prefer qsub for anything beyond a single quick mosaic.
 
+## #2 RULE - pfe's LOGIN SHELL IS zsh: REMOTE BODIES WITH $var/LOOPS/GLOBS GO THROUGH bash
+
+`ssh pfx '...'` runs the body in zsh. zsh does NOT word-split an unquoted `$var`, so
+`ids="a b c"; qsub ... -- script.sh $ids` passes ONE joined argument (burned 2026-12-02: a
+qsub loop got all 7 scene ids as one arg). A non-matching glob also aborts the line. Put any
+remote logic with a variable list, loop, or glob in a script file and run
+`ssh pfx 'bash /abs/script.sh'`, or use `ssh pfx bash -s <<'EOF' ... EOF`. Detail in the
+zsh bullet below.
+
 ## NASA NAS / Pleiades Supercomputer
 
 **Before any pfe work, read these notes files first:**
