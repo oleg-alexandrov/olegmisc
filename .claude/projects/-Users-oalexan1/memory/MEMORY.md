@@ -13,7 +13,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - KH-9 2026-12-01: tasking now goes through ROSS (bridge to David), not David. Pending
   list (on us / on hold / on David) at end of ~/projects/kh9_fy27/kh9_fy27_notes.sh.
   Reply owed on the general orbit constraint (Scott implements, Oleg advises). Oleg on
-  Shean Dec weeks 2-3, Scott full Dec-Jan.
+  Shean Dec weeks 2-3, Scott full Dec-Jan. Ross plan 2026-12-02: David adds Oleg's
+  December tasks to the KH-9 plan doc Sun Dec 6, check it Mon Dec 7 and work from it.
+  Scott on SAR radargrammetry (FY27 overview doc section 3), Oleg advises only.
+  Record: ~/projects/kh9_fy27/dsi_coordination_record.sh.
 - KH-9 FY27 sprint (2026-11-18 late): per-sensor --intrinsics-to-share DONE (ASP
   a353801d1 + docs 515be374e/4873d1335 pushed, new nightly test
   ss_bundle_adjust_per_sensor_share pushed + gold seeded on l1, reply posted to

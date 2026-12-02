@@ -197,6 +197,17 @@ specific task, not the general recipe.)
      `~/anaconda3/pkgs`), md5 checked against the spec.
   3. Set `extracted_package_dir` and `link.source` in every `conda-meta/*.json` to
      `<pkgs>/<dist>` (back up conda-meta first). Pack: no "Uncached" warning.
+  4. BEFORE packing, run `audit_env_overlays.py` (PRE-PACK rule below). A tarball-born
+     env silently inherits the old pack's overlays, and a cache-aware pack DROPS them.
+     Burned 2026-12-02: the first republish lost the usgscsm 2.1.0 overlay (conda-meta
+     said 2.0.2, whose lib was absent), CI failed "Failed to find REQUIRED library
+     USGSCSM", rolled back by asset rename. Fix: install the matching real package
+     (`usgscsm-2.1.0-cassis_0_osx_arm64`, headers md5-identical to the overlay, rebuilt
+     as `.tar.bz2` from mac_arm's pkgs dir) with `--freeze-installed`, re-audit, repack.
+     On Mac the auditor also lists re-signed binaries (size differs) and noarch
+     `site-packages/` paths as missing: both are noise, read past them.
+  5. Keep the tarball content stable: `--exclude "plugins/stereo/elas/*"` (Mac tarballs
+     do not ship elas, the CI builds it).
 - **VERIFY RELOCATION before any deps publish.** Unpack at a DIFFERENT, shorter prefix
   (the CI unpacks at `/Users/runner/miniconda3/envs/asp_deps`, 38 chars, so the packed
   prefix must be at least that long), run conda-unpack and codesign, RENAME the live env
@@ -204,7 +215,12 @@ specific task, not the general recipe.)
   env), then `grep -rl <packed-prefix>` and `grep -rl <any old build prefix>` outside
   conda-meta must both be 0, and sqlite3, `curl -sI https://github.com`, gdalinfo,
   projinfo, python imports, `isd_generate --version` (env bin on PATH, it is
-  `#!/usr/bin/env python`) and the stereo plugins must run.
+  `#!/usr/bin/env python`) and the stereo plugins must run, and `usgscsm_cam_test
+  --model <csm json>` must load (a model state is in `~/projects/usgscsm/build/tests/`).
+  Also DIFF THE FILE LIST against the currently published asset (stream it, no save:
+  `curl -sL <url> | tar tzvf -`, drop dir entries ending in `/`). Every path only in
+  the old one must be explained. This is what catches a dropped overlay.
+- **Then rerun the platform's cloud CI and wait for pass before dropping the backup asset.**
 - **Publish with a rename-backup, not a delete.** Rename the current asset via
   `gh api -X PATCH repos/<o>/<r>/releases/assets/<id> -f name=backup_<date>_asp_deps.tar.gz`
   (CI fetches only exact names), then `gh release upload <tag> --clobber`. Rollback =
