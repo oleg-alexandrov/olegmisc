@@ -58,7 +58,13 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   rerun tunnel.sh on neon", not a dead Mac. Jamf-managed (jamf.arc.nasa.gov) and Oleg is NOT admin: installs into
   `/Applications` and any "PIN" (PIV badge) admin prompt fail. Use Self Service, or
   put apps in `~/Applications` and clear quarantine (`xattr -dr com.apple.quarantine
-  <app>`) so they do not run translocated. GUI scripting over ssh fails ("osascript
+  <app>`) so they do not run translocated. **VS Code on neon: use the user copy
+  `~/Applications/Visual Studio Code.app`.** The Jamf one in `/Applications` is broken
+  (576 root-only 0600 node-compile-cache files, Self Service "reinstall" is skipped as an
+  older version, fix needs IT). The neon block of `~/.zshrc` puts the user copy's `bin`
+  first on PATH, so `code <file>` opens the good one. From a shell that predates that
+  (or a Claude session), use `open -a "$HOME/Applications/Visual Studio Code.app" <file>`.
+  GUI scripting over ssh fails ("osascript
   is not allowed assistive access"), and `pbcopy` over ssh does not reach the GUI
   clipboard. `~` is an olegmisc checkout and `~/projects` a projects clone, same
   layout as mac_arm. Conda is Miniforge (conda-forge only) in `~/miniconda3`,

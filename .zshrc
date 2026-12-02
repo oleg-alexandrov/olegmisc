@@ -178,6 +178,9 @@ elif [[ "$(hostname)" == "neon"* ]]; then
     export HOMEBREW_NO_ANALYTICS=1
     # Miniforge in ~/miniconda3, no env auto-activated
     init_conda_zsh
+    # VS Code: the user copy in ~/Applications. The Jamf copy in /Applications has
+    # root-only cache files and does not work (needs IT to fix).
+    export PATH="$HOME/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
 fi
 
 
