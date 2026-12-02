@@ -176,13 +176,39 @@ specific task, not the general recipe.)
   benign `constructModelFromISD ... key 'geotransform' not found` ERROR before loading the
   model-state (exit still 0) - cosmetic, does NOT appear on ASP's normal model-state load
   path. Repro fixture: `~/projects/ls_csm_bug/`.
-- **KNOWN DEFECT (open, 2026-12-01): the osx-arm64 tarball's curl keeps the BUILD-env CA
-  path.** On neon, `asp_deps/bin/curl` fails with exit 77 ("error adding trust anchors from
-  file: .../ale_tarball_refresh/osx-arm64/env/ssl/cacert.pem"). `curl-config --ca` is
-  relocated, but the path string inside `lib/libcurl.4.dylib` is not, since conda-unpack
-  left that binary prefix alone. Add a `curl -sI https://github.com` check to the
-  fetch-back verify above, and fix the pack (rebuild the env at a prefix conda-pack
-  can rewrite, or confirm the curl package records its prefix). Workaround: `/usr/bin/curl`.
+- **conda-pack needs the PACKAGE CACHE, else it silently ships unrelocatable binaries.**
+  It finds each package's cache through `extracted_package_dir` / `link.source` in
+  `conda-meta/*.json`. An env born from a tarball (or with a cleaned pkgs dir) has these
+  empty, so conda-pack prints "Conda-managed packages were found without entries in the
+  package cache ... Uncached packages:" and packs EVERYTHING as unmanaged: text prefixes
+  get a heuristic rewrite, binary prefixes none. The tarball then works only at the exact
+  pack prefix. TREAT THAT WARNING AS FATAL. Bit us 2026-12-02: the 09-26
+  `asp_deps_mac_arm64_v4` p1 carried `/Users/oalexan1/ale_tarball_refresh/osx-arm64/env`
+  in 389 binaries (sqlite3 failed on libncurses, curl exit 77 on the CA path, fontconfig
+  cached there). Fixed and republished from neon the same day. Recipe for a
+  tarball-born env:
+  1. Foreign prefix already baked in: `scripts/fix_conda_prefix.py <env> <old-prefix>`
+     (null-padded binary replace, same as conda; prints changed Mach-O files to
+     re-sign with `codesign --force -s -`). New prefix must not be longer than old.
+  2. `conda list -p <env> --explicit --md5 > spec`, then
+     `conda create -p <scratch> --file spec --download-only` fills `~/miniconda3/pkgs`.
+     A package missing from its channel (404: `ale-1.2.0-asp_8_osx_arm64` is not on
+     nasa-ames-stereo-pipeline) must be copied from a box's pkgs cache (mac_arm
+     `~/anaconda3/pkgs`), md5 checked against the spec.
+  3. Set `extracted_package_dir` and `link.source` in every `conda-meta/*.json` to
+     `<pkgs>/<dist>` (back up conda-meta first). Pack: no "Uncached" warning.
+- **VERIFY RELOCATION before any deps publish.** Unpack at a DIFFERENT, shorter prefix
+  (the CI unpacks at `/Users/runner/miniconda3/envs/asp_deps`, 38 chars, so the packed
+  prefix must be at least that long), run conda-unpack and codesign, RENAME the live env
+  away so nothing resolves through it, `unset PROJ_DATA` (the shell may point at the live
+  env), then `grep -rl <packed-prefix>` and `grep -rl <any old build prefix>` outside
+  conda-meta must both be 0, and sqlite3, `curl -sI https://github.com`, gdalinfo,
+  projinfo, python imports, `isd_generate --version` (env bin on PATH, it is
+  `#!/usr/bin/env python`) and the stereo plugins must run.
+- **Publish with a rename-backup, not a delete.** Rename the current asset via
+  `gh api -X PATCH repos/<o>/<r>/releases/assets/<id> -f name=backup_<date>_asp_deps.tar.gz`
+  (CI fetches only exact names), then `gh release upload <tag> --clobber`. Rollback =
+  delete the new asset, rename the backup back. No download needed for the backup.
 - **conda-pack non-interactively: use `-p <PREFIX>`, not `-n <name>`.** A non-login
   shell has no `conda` on PATH, so `conda pack -n asp_deps` fails with "Failed to
   determine path to environment". Use `~/miniconda3/bin/conda-pack -p

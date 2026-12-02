@@ -30,7 +30,7 @@ differ (checked against each box's CMakeCache.txt, 2026-11-18):
 | box | env | compiler (in `$E/bin`) | cores |
 |---|---|---|---|
 | mac_arm (Mac mini) | `~/anaconda3/envs/asp_deps` | `arm64-apple-darwin20.0.0-clang`/`clang++` | 10 |
-| neon (nasa_mac) | `~/miniconda3/envs/asp_deps` (tarball, 2026-11-18) | same as mac_arm | 10 |
+| neon (nasa_mac) | `~/miniconda3/envs/asp_deps` (tarball, reinstalled and prefix-fixed 2026-12-02) | same as mac_arm | 10 |
 | l1 (Linux x86_64) | `~/miniconda3/envs/asp_deps` | `x86_64-conda-linux-gnu-cc`/`c++` | 16 |
 
 Activate: `source $E/bin/activate` works everywhere (on mac_arm also
@@ -65,8 +65,9 @@ change, they change there first.
    exist. CI recreates them if conda-pack dropped them. They were present on neon.
 5. Delete the two downloaded tarballs. The unpacked env is 4.4 GB, plus 0.4 GB for
    python_isis10.
-6. libelas: the tarball has no `plugins/stereo/elas` (the mgm/msmw plugins are
-   there). Clone `NeoGeographyToolkit/libelas` into `~/projects/libelas`, then in
+6. libelas: the osx-arm64 p1 republished 2026-12-02 ships a relocatable
+   `plugins/stereo/elas`, so check `$E/plugins/stereo/elas/bin/elas` runs and skip
+   this step. Older tarballs (and other platforms) lack it: clone `NeoGeographyToolkit/libelas` into `~/projects/libelas`, then in
    `build/` run
    `cmake .. -DTIFF_LIBRARY_RELEASE=$E/lib/libtiff.dylib -DTIFF_INCLUDE_DIR=$E/include -DCMAKE_CXX_FLAGS=-I$E/include`,
    then `make -j10`, then copy `elas` to `$E/plugins/stereo/elas/bin/elas`. It
