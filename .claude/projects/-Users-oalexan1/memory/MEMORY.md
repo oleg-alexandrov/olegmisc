@@ -62,6 +62,9 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   passes 0.03 by default since SfsPipeline 0711091; never set LOW_LIGHT=none. HELD by Oleg,
   do not push yet: sfs_blend.cc (5e06259ff). --fixed-image-list already pushed (0de185333).
 
+- BCU 2026-12-02 (neon session): Oleg OK'd hyb1 by eye, then hyb2 = hyb1 + M1258997540LE on bundle map, minus
+  M1127059004RE/M1157701256LE/M1377081742LE. Jobs bcuhyb2 25454521 + bcuoffg 25454522 (mapproj offset grid). Deliver
+  maxlit_cmp/maxlit_hyb2.tif + clips_hyb2/ + gallery_hyb2 to neon. neon reaches mac_arm via temp ssh alias mac_arm_hop.
 - BCU camera work (2026-11-21 00:45): BEST SET = hyb1, the free no-GCP re-solve jreg (jit_regen_nogcp) with 14
   wild images swapped for the 100 m guarded re-solve (jit_regen_nogcp_o100). Site misreg 0.03% (jreg 0.03%,
   shipped 0.15%), no wild streaks. SfS cam list lists/sfs334_cams_hyb1.txt on pfe. Local gallery
@@ -70,11 +73,11 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 
 - SLI-FUSION / "Shashank work" (GSFC, Shashank Bhushan; Scott cc'd only): Dec 2026 round
   STARTED 2026-12-01, 0.5 month, weeks of Dec 1 and Dec 22. L1B PlanetScope RPC -> lidar
-  basemap GCP + bundle_adjust prototype. FOUND a ~1.9 m seam in the lidar (northing
-  ~3999300), Oleg emailed Shashank 12/1, waiting on the lidar block index. Overnight
-  12/1-12/2 DONE (healthy-quadrant A on 15 scenes + objective B, report updated, ~165 SBU
-  e2305, heartbeat deleted). sparse_disp subpixel bug FIXED in ASP 2c5b96fd1, LOCAL, NOT
-  pushed, awaiting Oleg. Shared doc "December-SLI-effort" is Shashank's ledger.
+  basemap GCP + bundle_adjust prototype. The ~1.9 m "seam" was CORRUPTED LIDAR OVERVIEWS
+  (2 m shift south of 3999300), read by our gdal downsample. Our 3 m refs must be rebuilt
+  with -oo OVERVIEW_LEVEL=NONE and A/B rerun (~165 SBU), waiting on Oleg's go. Overnight
+  12/1-12/2 results are relative-valid only. sparse_disp subpixel fix PUSHED 2026-12-02
+  (ASP aff8d4b61, god + origin). Shared doc "December-SLI-effort" is Shashank's ledger.
   Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
   ~/projects/sli_fusion_todo.sh.
 
