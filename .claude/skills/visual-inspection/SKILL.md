@@ -104,6 +104,10 @@ For side-by-side panels, DON'T title each panel in-image; write one caption unde
 ... Right: ...". Same for stacked panels ("Top/Bottom: ..."). This keeps text legible, complete,
 and reflowable, and lets the wording be revised without regenerating the PNG. (Oleg has asked for
 this repeatedly; suppress `ax.set_title`, keep colorbars, describe in the figcaption.)
+- NO guide lines or overlays that pre-draw the conclusion (a dashed line on a suspected seam, an
+  arrow at the "problem"). In a figure meant to show a finding, the reader must SEE the pattern
+  unaided, or it looks like we are steering or faking it. Give the location in the caption
+  instead. (Oleg 2026-12-01, lidar seam figures for a sponsor doc.)
 - When comparing two things side by side, make the panels the SAME extent/scale so differences are
   real, and say which is which in the caption. Prefer PURE grayscale hillshade (no color) for a
   shift eyeball (color distracts from whether features move); a colorized version can go alongside.
