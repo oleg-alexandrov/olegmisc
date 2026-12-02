@@ -66,9 +66,12 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 
 - SLI-FUSION / "Shashank work" (GSFC, Shashank Bhushan; Scott cc'd only): Dec 2026 round
   STARTED 2026-12-01, 0.5 month, weeks of Dec 1 and Dec 22. L1B PlanetScope RPC -> lidar
-  basemap GCP + bundle_adjust prototype (Las Vegas data on pfe, access not yet verified).
-  Shared doc "December-SLI-effort" is Shashank's ledger. Notes, read FIRST:
-  ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items -> ~/projects/sli_fusion_todo.sh.
+  basemap GCP + bundle_adjust prototype, scene 20240707 in progress (l1 + Athena evals,
+  local HTML report next). Subpixel side task: parabola bias only ~0.02 px, real cause is
+  likely subpixel-mode 0 default or the Int32 D_sub.tif; ASP fix + ask Shashank LATER
+  (sli_fusion_workplan.sh item 2). Shared doc "December-SLI-effort" is Shashank's ledger.
+  Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
+  ~/projects/sli_fusion_todo.sh.
 
 - usgscsm issue 544 (SAR partials, Mac vs Linux): root cause brentRoot missing per-iteration
   swap. Fix local and uncommitted in ~/projects/usgscsm (Mac + l1). Comment posted 2026-12-01,

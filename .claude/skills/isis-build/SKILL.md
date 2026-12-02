@@ -160,7 +160,7 @@ command-line. If something hangs: `pkill -9 -x <app>` (e.g. `campt`).
 `gh issue view` and `gh pr view` error out with a GraphQL "Projects (classic)" deprecation
 message on DOI-USGS repos - unusable. Go via REST (gh is not on PATH; use its env path):
 ```
-gh=/Users/oalexan1/anaconda3/envs/gh/bin/gh
+gh=$(ls -d $HOME/*conda3/envs/gh/bin/gh | head -1)
 $gh api repos/DOI-USGS/ISIS3/issues/<N> --jq '{title, state, body, labels: [.labels[].name]}'
 $gh api repos/DOI-USGS/ISIS3/pulls/<N>  --jq '.body'
 ```

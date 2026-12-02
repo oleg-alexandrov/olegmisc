@@ -93,11 +93,13 @@ if the guess was wrong.
 
 ## Filing mechanics and GitHub CLI (gh) gotchas
 
-The gh CLI is not on PATH. Use the full path and target the correct repo. See the
-git-repos skill for the gh path:
-- Mac mini:  `/Users/oalexan1/anaconda3/envs/gh/bin/gh`
-- NASA MacBook (neon): `/Users/oalexan1/miniconda3/envs/gh/bin/gh`
-- lunokhod1: `/home/oalexan1/miniconda3/envs/gh/bin/gh`
+The gh CLI is not on PATH, and its conda dir differs per box (anaconda3 on the Mac mini,
+miniconda3 on neon and l1). Never hardcode it. Always start with this one line, which
+works on every box:
+
+    gh=$(ls -d $HOME/*conda3/envs/gh/bin/gh | head -1)
+
+Then use `$gh api ...` and target the correct repo.
 
 File against the upstream repo, for example DOI-USGS/ISIS3, not a fork. Write the body
 to a file and pass it with --body-file so the formatting survives.

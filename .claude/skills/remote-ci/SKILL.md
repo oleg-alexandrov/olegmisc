@@ -22,7 +22,7 @@ point is to skip the confusion of hunting for `gh` and go straight to the log.
 gh=$(ls -d $HOME/*conda3/envs/gh/bin/gh | head -1)   # portable
 ```
 Concrete paths:
-- Mac mini:  `/Users/oalexan1/anaconda3/envs/gh/bin/gh`
+- Mac mini:  `/Users/oalexan1/anaconda3/envs/gh/bin/gh` (prefer the portable line above)
 - lunokhod1: `/home/oalexan1/miniconda3/envs/gh/bin/gh`
 
 Authed as `oleg-alexandrov` (keyring). Full REST/GraphQL recipes and the

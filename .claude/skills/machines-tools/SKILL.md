@@ -121,6 +121,10 @@ see the defs in `~/projects/aliases_notes.sh`. Quick:
 - `sg` = `stereo_gui --window-size 1500 1000 --font-size 12` (view images/DEMs)
 - `swa` = `sg -w --hide-all` (single-window overlay, start hidden)
 - `sgm <min> <max> <files>` = stereo_gui colorbar view clamped to that range (geodiffs/DEMs)
+- VS Code on mac_arm: the RUNNING app is the per-user one, not /Applications. Open a file
+  in a new window with
+  `"$HOME/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" --new-window <file>`.
+  `code` is not on PATH.
 
 ## Sending Email to Oleg
 
