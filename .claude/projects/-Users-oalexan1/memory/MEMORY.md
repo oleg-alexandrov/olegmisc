@@ -10,6 +10,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   done. Drop this line after.
 - [nasa-mac-todo](nasa-mac-todo.md): OPEN nasa_mac leftovers (wipe the Miniforge installer,
   confirm claude/gh auth, first test of tunnel.sh on neon) once the tunnel is back.
+- KH-9 2026-12-01: tasking now goes through ROSS (bridge to David), not David. Pending
+  list (on us / on hold / on David) at end of ~/projects/kh9_fy27/kh9_fy27_notes.sh.
+  Reply owed on the general orbit constraint (Scott implements, Oleg advises). Oleg on
+  Shean Dec weeks 2-3, Scott full Dec-Jan.
 - KH-9 FY27 sprint (2026-11-18 late): per-sensor --intrinsics-to-share DONE (ASP
   a353801d1 + docs 515be374e/4873d1335 pushed, new nightly test
   ss_bundle_adjust_per_sensor_share pushed + gold seeded on l1, reply posted to
