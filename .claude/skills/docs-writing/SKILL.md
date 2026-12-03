@@ -28,11 +28,14 @@ log for warnings (below).
 **The `sphinx` env is mandatory** - the base/anaconda3 sphinx lacks
 `sphinxcontrib.bibtex` (declared in `docs/conf.py` `extensions`), and a build
 without it dies immediately with `Extension error: Could not import extension
-sphinxcontrib.bibtex`. The env lives at `~/anaconda3/envs/sphinx`; if
-`conda activate sphinx` is not set up in a non-interactive shell, invoke the
-binary directly: `~/anaconda3/envs/sphinx/bin/sphinx-build -b html . _build/html`
-from within `docs/`. Create it (once) per `building_asp.rst`:
-`conda create -n sphinx -c conda-forge sphinx sphinxcontrib-bibtex`.
+sphinxcontrib.bibtex`. The env is `sphinx`, under the box's conda dir (anaconda3 on
+mac_arm, miniconda3 on neon and l1), so find the binary portably and call it directly
+from within `docs/`:
+`S=$(ls -d ~/*conda3/envs/sphinx/bin/sphinx-build | head -1); $S -b html . _build/html`.
+Then grep the log for `WARNING|ERROR:|undefined label|citation not found` (empty =
+clean). If the env is missing, create it once per `building_asp.rst` (about a minute):
+`conda create -n sphinx -c conda-forge sphinx sphinxcontrib-bibtex` (neon got it
+2026-12-02, sphinx 9.2.0, full ASP doc build clean).
 
 **Documentation is NOT confined to `docs/`, and the content-vs-stub split runs BOTH ways
 depending on the file.** For some topics the real content is a root-level `.rst` and `docs/`

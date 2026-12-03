@@ -69,7 +69,7 @@ from the whitelist is silently dropped from the release.
   `docs/news.rst` (the real content; the root `NEWS.rst` is just a readthedocs
   stub, do NOT edit it), a brief claim plus `(:numref:`<tool>`)`.
 - Citations: BibTeX entry in `docs/bibliography.bib`, cite with `:cite:`key``.
-- Build to verify: `~/anaconda3/envs/sphinx/bin/sphinx-build -b html . _build/html`
+- Build to verify: `$(ls -d ~/*conda3/envs/sphinx/bin/sphinx-build | head -1) -b html . _build/html` (see [[docs-writing]])
   from `docs/`, then grep the log for `WARNING|undefined label|citation not found`.
 
 ## Regression test (StereoPipelineTest)
