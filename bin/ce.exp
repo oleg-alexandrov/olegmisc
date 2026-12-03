@@ -1,4 +1,8 @@
-#!/usr/bin/expect -f
+#!/bin/sh
+# Runs as sh first. Without expect, launch claude plainly. Tcl skips these
+# lines since a comment ending in a backslash continues onto the next line. \
+command -v expect >/dev/null 2>&1 || exec claude --dangerously-skip-permissions --allowedTools default --add-dir "$HOME" "$@" # \
+exec expect -f "$0" "$@"
 # Launch Claude Code in bypass mode and auto-accept the home-dir trust prompt.
 # The tty is handed to claude at once (so terminal query replies reach it),
 # and claude's output is watched for the prompt.
