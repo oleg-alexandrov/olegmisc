@@ -176,6 +176,17 @@ list zooms to it and puts it on top (keys `n`/`p` cycle). Steps:
    Uncheck a crop's box to see the mosaics under it, toggle mosaic A/B to compare.
 Example: BCU, review_clips/sg_spots.csv (2026-11-17).
 
+Rules Oleg set (2026-12-02, after a BCT round with 1.4 km and 600 m clips that needed too much
+zooming, and a BCU round of 141 clips that hit the 256 open-file limit):
+- 300 x 300 px clips, always.
+- Cut the clips FROM THE SAME MAX-LIT that is displayed with them, not from the SfS hillshade. Then
+  a clip blends into the full image and he sees at once where things stand, with no toggling of a
+  hillshade layer to see the max-lit under it. Hillshade clips only if he asks for them.
+- One clip per spot that matters (Ross fids, his own boxes, real problem spots). Diagnostic spots
+  stay out unless they show a real problem. Keep the list under ~100 files.
+- Sort by priority, worst first (by a misreg score), and hand a list file:
+  `swa $(cat sg_list_by_priority.txt)` with the max-lit first, then the clips in priority order.
+
 ## Visual Raster Inspection - "Claude has eyes"
 
 Claude can SEE images - use vision to verify rasters (orthos, DEMs, geodiffs,

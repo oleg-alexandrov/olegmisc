@@ -5,6 +5,10 @@ Durable engineering rules and workflows belong in skills (~/.claude/skills/)
 and CLAUDE.md per the auto-memory lifecycle policy.
 
 ## Immediate Reminders
+- ASP GCP sigma header follow-up (2026-12-02): PR 513 squash-merged (ba57353b3), issue 512
+  closed. NEXT: '# sigma_frame: neu' GCP header in VW reader + ASP writer/dem2gcp, throw on
+  header/flag mismatch in bundle_adjust/jitter_solve, VW unit test, push origin+god, then
+  follow-up comment on PR 513. Log: end of ~/projects/ostfl_2026_notes.sh.
 - ASP nightly with 816c431e5 (orbit + cost print) SHIPPED as 2026-11-21-daily-build
   (23:05 cron after the l1 power outage, all 4 pass). Tell Shean the build is out if not
   done. Drop this line after.
@@ -56,18 +60,16 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Notes: end of
   ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh.
 
-- BCT max-lit (2026-11-21): PICK = H2, maxlit_u80ref_drop3_423.tif (shipped minus M1124754913RE,
-  M1435428752LE, M1130366062LE), 0.24% site misreg > 1.5 px vs shipped 0.44%. Jitter re-solves E5/s10/E8 all
-  lost and their map sets were wiped (traces kept). s10 sits 2.3 px off the LOLA frame. Nothing running,
-  heartbeat stopped. Waiting on Oleg: accept H2, or a new solve within the shipped frame. Notes: end of
+- BCT max-lit (2026-12-02): FINAL = H2, maxlit_u80ref_drop3_423.tif (shipped minus 3), Oleg accepted, streak
+  screen clean (no H3). 190 priority-sorted 300 px clips review_clips/clips_h2/ + sg_list_h2_1/2.txt on neon
+  and pfe, waiting on Oleg's look. Wipe A+B done (0.53 TB). SfS rerun later. Nothing running. Notes: end of
   ~/projects/sfs_BCT0717-BCT2124-MM/sfs_bct0717_bct2124_mm_notes.sh.
 - NEXT SfS (any site): MUST use --low-light-threshold (Oleg 2026-11-17). launch_sfs_tiles.sh
   passes 0.03 by default since SfsPipeline 0711091; never set LOW_LIGHT=none. HELD by Oleg,
   do not push yet: sfs_blend.cc (5e06259ff). --fixed-image-list already pushed (0de185333).
 
-- BCU 2026-12-02 (neon session): Oleg OK'd hyb1 by eye, then hyb2 = hyb1 + M1258997540LE on bundle map, minus
-  M1127059004RE/M1157701256LE/M1377081742LE. Jobs bcuhyb2 25454521 + bcuoffg 25454522 (mapproj offset grid). Deliver
-  maxlit_cmp/maxlit_hyb2.tif + clips_hyb2/ + gallery_hyb2 to neon. neon reaches mac_arm via temp ssh alias mac_arm_hop.
+- BCU 2026-12-02 overnight (neon, cron b964efea every 3 h): drop+grow max-lit, extras maps 25456028..42, d1 eval 25456043. Notes OVERNIGHT RUN section.
+  Base is hyb3 (maxlit_cmp/maxlit_hyb3.tif). neon reaches mac_arm via temp ssh alias mac_arm_hop.
 - BCU camera work (2026-11-21 00:45): BEST SET = hyb1, the free no-GCP re-solve jreg (jit_regen_nogcp) with 14
   wild images swapped for the 100 m guarded re-solve (jit_regen_nogcp_o100). Site misreg 0.03% (jreg 0.03%,
   shipped 0.15%), no wild streaks. SfS cam list lists/sfs334_cams_hyb1.txt on pfe. Local gallery
@@ -77,9 +79,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - SLI-FUSION / "Shashank work" (GSFC, Shashank Bhushan; Scott cc'd only): Dec 2026 round
   STARTED 2026-12-01, 0.5 month, weeks of Dec 1 and Dec 22. L1B PlanetScope RPC -> lidar
   basemap GCP + bundle_adjust prototype. The ~1.9 m "seam" was CORRUPTED LIDAR OVERVIEWS
-  (2 m shift south of 3999300), read by our gdal downsample. Our 3 m refs must be rebuilt
-  with -oo OVERVIEW_LEVEL=NONE and A/B rerun (~165 SBU), waiting on Oleg's go. Overnight
-  12/1-12/2 results are relative-valid only. sparse_disp subpixel fix PUSHED 2026-12-02
+  (2 m shift south of 3999300), read by our gdal downsample. Refs rebuilt, lean pass on 4
+  scenes DONE 2026-12-02 (A works to ~0.1 m, sparse_disp GCPs = dense, B adds nothing with
+  lidar), old work wiped (2.8T freed). Open: ~1 m x step north of 3999330 (lidar itself?),
+  ask Shashank. Trim scenes_fr (463G) on Oleg's OK. sparse_disp subpixel fix PUSHED 2026-12-02
   (ASP aff8d4b61, god + origin). Shared doc "December-SLI-effort" is Shashank's ledger.
   Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
   ~/projects/sli_fusion_todo.sh.

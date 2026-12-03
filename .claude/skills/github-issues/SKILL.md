@@ -26,6 +26,11 @@ not GitHub. If it is unclear, ask.
 4. Bot voice: no addressing people by name ("Thanks, Scott"), no thanks, no
    pleasantries. Open with the substance and state only the facts of the issue
    (what landed, where, what changed). Burned 2026-12-01 on SfsPipeline PR 16.
+   Holds for review comments on SOMEONE ELSE'S PR too (a draft for Scott's ASP PR
+   513 opened with "Thanks", 2026-12-02). That is bot work, so such a comment ends
+   with *Done with Claude/AI assistance.* A short review verdict is fine and good:
+   open a review of a PR we accept with "Looks good." (Oleg, 2026-12-02). It is
+   an assessment, not a pleasantry.
 
 Lint the body file before posting (prints offending lines outside code fences):
 

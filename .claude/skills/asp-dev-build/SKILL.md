@@ -112,6 +112,13 @@ cd ~/projects/StereoPipeline/build && make -j10 && make install
 - A comment-only edit does not change the binary, so a binary built before the
   comment edit is still valid to test. Rebuild only when logic changed.
 
+Stale Build ID after a pull: `--version` can print the OLD sha even though cmake
+regenerated `build/src/asp/asp_date_config.h`. VW and ASP share the install prefix, so
+`-I install/include` comes before `build/src` and the compile reads the previously
+installed `install/include/asp/asp_date_config.h`. `make install` then refreshes it,
+so after any pull: `touch src/asp/Core/AspProgramOptions.cc src/asp/Core/AspLog.cc`,
+then `make` and `make install` again, and check `--version` (hit on neon 2026-12-02).
+
 Binaries land in `~/projects/StereoPipeline/install/bin` (VW: its own install).
 Confirm you are running the fresh one:
 

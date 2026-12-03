@@ -55,7 +55,7 @@ Full reference (paths, repo slugs, GraphQL/REST recipes, CI): `~/projects/github
 `$HOME/miniconda3/envs/gh/bin/gh`. Bare `gh` in bash is the `.bashrc` hillshade function. Do NOT waste calls running bare `gh`
 first (it is `command not found`) - go straight to the env path. **CRITICAL:** `gh
 issue/pr view` and `gh pr edit` error on the deprecated Projects-classic API -
-use `gh api` (REST) for any issue/PR body/comment/state/label fetch or edit. To merge a PR, use `gh api -X PUT repos/O/R/pulls/N/merge -f merge_method=rebase` (Oleg wants linear history, a merge commit makes a diamond that had to be force-pushed away on 2026-12-01); and
+use `gh api` (REST) for any issue/PR body/comment/state/label fetch or edit. To merge a PR, ALWAYS SQUASH: `gh api -X PUT repos/O/R/pulls/N/merge -f merge_method=squash`. NEVER `merge_method=merge` and never the default merge button: a merge commit makes a DIAMOND in history, which had to be force-pushed away on 2026-12-01. Oleg's rule (2026-12-02): squash, always, never a diamond. Also:
 - editing a PR body: `gh api -X PATCH repos/OWNER/REPO/pulls/N -F body=@file`
   (issue body: `.../issues/N`; `-F body=@file` reads the text from a file). `gh
   pr edit --body-file` exits 1 on the Projects-classic GraphQL error and the
