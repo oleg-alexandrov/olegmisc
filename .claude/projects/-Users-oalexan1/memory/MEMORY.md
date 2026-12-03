@@ -5,10 +5,9 @@ Durable engineering rules and workflows belong in skills (~/.claude/skills/)
 and CLAUDE.md per the auto-memory lifecycle policy.
 
 ## Immediate Reminders
-- ASP GCP sigma header follow-up (2026-12-02): PR 513 squash-merged (ba57353b3), issue 512
-  closed. NEXT: '# sigma_frame: neu' GCP header in VW reader + ASP writer/dem2gcp, throw on
-  header/flag mismatch in bundle_adjust/jitter_solve, VW unit test, push origin+god, then
-  follow-up comment on PR 513. Log: end of ~/projects/ostfl_2026_notes.sh.
+- ASP GCP sigma frame (2026-12-02): DONE and pushed (ASP 721b06cb6, VW 9873a15c), PR 513
+  follow-up comment posted. Check the 2026-12-02 nightly passes (docs not built on neon),
+  then drop this line. Log: end of ~/projects/ostfl_2026_notes.sh.
 - ASP nightly with 816c431e5 (orbit + cost print) SHIPPED as 2026-11-21-daily-build
   (23:05 cron after the l1 power outage, all 4 pass). Tell Shean the build is out if not
   done. Drop this line after.
