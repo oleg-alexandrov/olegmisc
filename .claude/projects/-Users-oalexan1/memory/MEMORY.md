@@ -90,9 +90,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   in ~/projects/csm_todo.sh (December 2026). Single clone layout: ~/projects/usgscsm on
   Mac and l1 (conda env usgscsm), the old usgscsm3/refactor/logger dirs are gone.
 
-- asp_deps_mac_arm64_v4 p1 REPUBLISHED 2026-12-02 from neon (baked ale_tarball_refresh prefix fixed,
-  elas added). Old asset kept on the release as backup_2026_09_26_asp_deps.tar.gz. Check the next mac
-  arm64 cloud build passes, then drop the backup asset. Log: end of ~/projects/mac_arm_deps_tarball.sh.
+- asp_deps_mac_arm64_v4 p1 REPUBLISHED 2026-12-02 from neon (baked prefix fixed, usgscsm packaged as
+  2.1.0 asp_jul17). Manual CI pass (run 47004193358). After the 2026-12-02 23:05 nightly passes on
+  cloudMacArm64, delete release asset backup_2026_09_26_asp_deps.tar.gz. Log: end of
+  ~/projects/mac_arm_deps_tarball.sh.
 
 ## Feedback / Lessons
 - [Load product skill before shipping](feedback-load-product-skill-before-shipping.md) — writing to a delivery/results dir means load the delivery skill first (alt-10 hillshade slip, 2026-10-14).

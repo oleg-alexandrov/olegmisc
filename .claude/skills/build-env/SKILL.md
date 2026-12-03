@@ -201,9 +201,14 @@ specific task, not the general recipe.)
      env silently inherits the old pack's overlays, and a cache-aware pack DROPS them.
      Burned 2026-12-02: the first republish lost the usgscsm 2.1.0 overlay (conda-meta
      said 2.0.2, whose lib was absent), CI failed "Failed to find REQUIRED library
-     USGSCSM", rolled back by asset rename. Fix: install the matching real package
-     (`usgscsm-2.1.0-cassis_0_osx_arm64`, headers md5-identical to the overlay, rebuilt
-     as `.tar.bz2` from mac_arm's pkgs dir) with `--freeze-installed`, re-audit, repack.
+     USGSCSM", rolled back by asset rename. Matching HEADERS do NOT prove the same build:
+     the second try installed `usgscsm-2.1.0-cassis_0` (headers identical) and CI failed
+     again (groundToImage off ~2500 px). Three different `libusgscsm.2.1.0.dylib` builds
+     exist (Jul 14 cassis_0, Jul 17 in the 09-26 tarball, Sep 3 in mac_arm's env). Fix
+     that held: wrap the EXACT shipped overlay files in a local package (copy a real
+     package dir, swap the file, update `info/paths.json` sha256/size and the
+     `index.json` build string, `tar cjf` it), install with `--freeze-installed`. Now
+     shipped: `usgscsm-2.1.0-asp_jul17_osx_arm64`.
      On Mac the auditor also lists re-signed binaries (size differs) and noarch
      `site-packages/` paths as missing: both are noise, read past them.
   5. Keep the tarball content stable: `--exclude "plugins/stereo/elas/*"` (Mac tarballs
@@ -217,9 +222,13 @@ specific task, not the general recipe.)
   projinfo, python imports, `isd_generate --version` (env bin on PATH, it is
   `#!/usr/bin/env python`) and the stereo plugins must run, and `usgscsm_cam_test
   --model <csm json>` must load (a model state is in `~/projects/usgscsm/build/tests/`).
-  Also DIFF THE FILE LIST against the currently published asset (stream it, no save:
-  `curl -sL <url> | tar tzvf -`, drop dir entries ending in `/`). Every path only in
-  the old one must be explained. This is what catches a dropped overlay.
+  Also COMPARE CONTENT, not just names, against the currently published asset: extract
+  both raw (no conda-unpack) and run `scripts/compare_env_trees.py <old> <new>`. It
+  md5-compares every file, sets aside files that differ only where a prefix or
+  placeholder sits, and lists symlink and real content diffs. Real content diffs must
+  be 0 or each explained. A name-only diff passed the cassis_0 build that broke CI.
+  Known pre-existing (09-26 and now): libnabo/libpointmatcher/libegm2008 carry an
+  absolute rpath to mac_arm's anaconda3 env, harmless so far.
 - **Then rerun the platform's cloud CI and wait for pass before dropping the backup asset.**
 - **Publish with a rename-backup, not a delete.** Rename the current asset via
   `gh api -X PATCH repos/<o>/<r>/releases/assets/<id> -f name=backup_<date>_asp_deps.tar.gz`
