@@ -228,7 +228,23 @@ specific task, not the general recipe.)
   placeholder sits, and lists symlink and real content diffs. Real content diffs must
   be 0 or each explained. A name-only diff passed the cassis_0 build that broke CI.
   Known pre-existing (09-26 and now): libnabo/libpointmatcher/libegm2008 carry an
-  absolute rpath to mac_arm's anaconda3 env, harmless so far.
+  absolute LC_RPATH `/Users/oalexan1/anaconda3/envs/asp_deps/lib` (mac_arm's env), and
+  641 `lib/python3.13` files hold that path as text. These were hand-built and copied
+  in, never conda packages, so neither conda-unpack nor fix_conda_prefix.py touches
+  them (the prefix is not the packed one). It works ONLY because the lib also sits next
+  to its users via `@rpath` / `@loader_path` entries: on any box without that dir the
+  absolute entry is just a dead search path. It becomes a real bug the day a lib is
+  found ONLY through it, or on mac_arm itself, where it silently resolves into the live
+  env instead of the unpacked one (a relocation test on mac_arm proves nothing). Check
+  on every deps tarball, every platform: `otool -l <lib> | grep -A2 LC_RPATH` (Linux:
+  `patchelf --print-rpath`) on every non-conda lib, and grep for ANY home-dir prefix,
+  not just the packed one. Honest fix: rebuild them as conda packages (the overlay rule
+  below), or at minimum `install_name_tool -delete_rpath` the absolute entry and
+  re-sign. Not yet done on any platform. The mac x64 tarball is unchecked for the
+  baked-prefix defect.
+  The `usgscsm-2.1.0-asp_jul17_osx_arm64` package exists ONLY in neon's
+  `~/miniconda3/pkgs` (not on any channel). Never wipe that pkgs dir while it is the
+  only copy: a repack needs it.
 - **Then rerun the platform's cloud CI and wait for pass before dropping the backup asset.**
 - **Publish with a rename-backup, not a delete.** Rename the current asset via
   `gh api -X PATCH repos/<o>/<r>/releases/assets/<id> -f name=backup_<date>_asp_deps.tar.gz`
