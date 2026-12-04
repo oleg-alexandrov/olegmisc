@@ -58,6 +58,7 @@
         "abilty",
         "affineepipolar",
         "Agisoft",
+        "AKAZE",
         "ALESPICEROOT",
         "alexandrov",
         "antialiasing",
@@ -207,6 +208,7 @@
         "kaguya",
         "Kakadu",
         "Kanade",
+        "KAZE",
         "keypoint",
         "keypoints",
         "KPLO",
@@ -359,6 +361,7 @@
         "scatterplot",
         "Schenk",
         "SCHUR",
+        "scipy",
         "shapefile",
         "shapefiles",
         "Shashank",
@@ -628,5 +631,10 @@
     "claudeCode.useCtrlEnterToSend": true,
     "geminicodeassist.project": "solid-hawk-3z4b2",
     "geminicodeassist.inlineSuggestions.enableAuto": true,
-    "geminicodeassist.displayInlineContextHint": false
+    "geminicodeassist.displayInlineContextHint": false,
+    "editor.overviewRulerLanes": 0,
+    "editor.overviewRulerBorder": false,
+    "editor.hideCursorInOverviewRuler": true,
+    "cSpell.useCustomDecorations": true,
+    "cSpell.showInRuler": false
 }
