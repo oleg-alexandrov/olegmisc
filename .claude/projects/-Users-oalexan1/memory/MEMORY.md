@@ -24,6 +24,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   2026-12-03 at the end of ~/projects/kh9_fy27/dsi_coordination_record.sh. Nov<->Dec
   cross-link + REPORTING CHECKLIST (report must cover both docs) at the end of
   kh9_fy27_notes.sh. Log each December item there as it lands.
+  SPONSOR REPORT for David: ~/projects/dsi_shean_report.sh (Nov seeded, Dec open), MPR
+  12/2026 STV/DSI block added to mpr_todo.sh (2026-12-04).
   TWO DAVID DOCS: (1) KH-9 plan doc (task list, Nov work + Dec "Next steps"):
   https://docs.google.com/document/d/11Bma6mJAfQnHGPWSYlVTqDSnjpf6c93oATWMEiUieck
   (2) FY27 overview "DSI24 ASP work for FY27: priorities" (sec 2 Oleg Dec, sec 3 Scott SAR):
