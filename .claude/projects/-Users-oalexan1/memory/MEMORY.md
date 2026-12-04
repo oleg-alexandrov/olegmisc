@@ -15,11 +15,19 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   confirm claude/gh auth, first test of tunnel.sh on neon) once the tunnel is back.
 - KH-9 2026-12-01: tasking now goes through ROSS (bridge to David), not David. Pending
   list (on us / on hold / on David) at end of ~/projects/kh9_fy27/kh9_fy27_notes.sh.
-  Reply owed on the general orbit constraint (Scott implements, Oleg advises). Oleg on
+  Orbit constraint v2 is now OLEG's (overview doc, 2026-12-03), not Scott's. Oleg on
   Shean Dec weeks 2-3, Scott full Dec-Jan. Ross plan 2026-12-02: David adds Oleg's
   December tasks to the KH-9 plan doc Sun Dec 6, check it Mon Dec 7 and work from it.
   Scott on SAR radargrammetry (FY27 overview doc section 3), Oleg advises only.
-  Record: ~/projects/kh9_fy27/dsi_coordination_record.sh.
+  Oleg's Dec items = overview doc section 2 (orbit constraint v2 first, then 5 small
+  KH-9/optical bar items, ASP 3.8.0 release, DSI-21 report). Task split recorded
+  2026-12-03 at the end of ~/projects/kh9_fy27/dsi_coordination_record.sh. Nov<->Dec
+  cross-link + REPORTING CHECKLIST (report must cover both docs) at the end of
+  kh9_fy27_notes.sh. Log each December item there as it lands.
+  TWO DAVID DOCS: (1) KH-9 plan doc (task list, Nov work + Dec "Next steps"):
+  https://docs.google.com/document/d/11Bma6mJAfQnHGPWSYlVTqDSnjpf6c93oATWMEiUieck
+  (2) FY27 overview "DSI24 ASP work for FY27: priorities" (sec 2 Oleg Dec, sec 3 Scott SAR):
+  https://docs.google.com/document/d/1lm8qfFuHW4bYOkzbK-SyOvdGENknBgvDpOPy7AXzYcY
 - KH-9 FY27 sprint (2026-11-18 late): per-sensor --intrinsics-to-share DONE (ASP
   a353801d1 + docs 515be374e/4873d1335 pushed, new nightly test
   ss_bundle_adjust_per_sensor_share pushed + gold seeded on l1, reply posted to
@@ -67,7 +75,7 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   passes 0.03 by default since SfsPipeline 0711091; never set LOW_LIGHT=none. HELD by Oleg,
   do not push yet: sfs_blend.cc (5e06259ff). --fixed-image-list already pushed (0de185333).
 
-- BCU 2026-12-02 overnight (neon, cron b964efea every 3 h): drop+grow max-lit, extras maps 25456028..42, d1 eval 25456043. Notes OVERNIGHT RUN section.
+- BCU 2026-12-03 overnight drop+grow: d2 (hyb3 - 3) + 70 screened extras = g2 (398 maps), g2 eval 25456603 ran while the pfx tunnel was down. Cron deleted. Left: g2 check + final clips (RESUME line at 00:47 in the notes OVERNIGHT RUN section).
   Base is hyb3 (maxlit_cmp/maxlit_hyb3.tif). neon reaches mac_arm via temp ssh alias mac_arm_hop.
 - BCU camera work (2026-11-21 00:45): BEST SET = hyb1, the free no-GCP re-solve jreg (jit_regen_nogcp) with 14
   wild images swapped for the 100 m guarded re-solve (jit_regen_nogcp_o100). Site misreg 0.03% (jreg 0.03%,
@@ -80,8 +88,12 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   basemap GCP + bundle_adjust prototype. The ~1.9 m "seam" was CORRUPTED LIDAR OVERVIEWS
   (2 m shift south of 3999300), read by our gdal downsample. Refs rebuilt, lean pass on 4
   scenes DONE 2026-12-02 (A works to ~0.1 m, sparse_disp GCPs = dense, B adds nothing with
-  lidar), old work wiped (2.8T freed). Open: ~1 m x step north of 3999330 (lidar itself?),
-  ask Shashank. Trim scenes_fr (463G) on Oleg's OK. sparse_disp subpixel fix PUSHED 2026-12-02
+  lidar), old work wiped (2.8T freed). 2026-12-03: ps_ tools + walkthrough + 47-scene
+  scale-up DONE and pushed (A to 0.05 m, no lidar step, report wt/report.html local).
+  Next: non-rigid correction for the ~2 m edge warp, Oleg's call. 2026-12-03: approach A
+  worked page done (Oleg posted it as a child doc for Shashank), pfe build refreshed with
+  the GCP loss fix. Joint 47-scene run DONE 18:20 (lidar offset median 0.08/0.13 m,
+  pairs 1.17 -> 0.76 m), page wt/joint.html local, tools pushed b0d91406. Open: dry-dir wipes. Check SBU daily (acct_ytd), log it in the notes. Trim scenes_fr (463G) on Oleg's OK. sparse_disp subpixel fix PUSHED 2026-12-02
   (ASP aff8d4b61, god + origin). Shared doc "December-SLI-effort" is Shashank's ledger.
   Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
   ~/projects/sli_fusion_todo.sh.
