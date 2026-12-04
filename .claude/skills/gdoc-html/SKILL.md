@@ -7,7 +7,8 @@ description: Writing a plain, self-contained HTML report for EXTERNAL consumptio
 
 Oleg periodically wants a **plain HTML write-up for external consumption** - goal,
 method, verification, results, plans - that he **pastes into a Google Doc** himself
-(he mirrors it; you do NOT edit Google Docs). This is the OPPOSITE of the styled,
+(he mirrors it; you edit a Google Doc yourself only when he hands you one, see "Filling
+a Google Doc directly" below). This is the OPPOSITE of the styled,
 CSS-heavy Artifact reports: here the constraint is Google-Docs paste fidelity, so
 keep it PLAIN. Deliver a local `.html` file and `open` it in the browser for him to
 copy-paste. Prior examples: `sdb_2026_08/wvgreen_ccd_report_plain.html`.
@@ -51,6 +52,27 @@ flowing prose from his dictation, clean it up, be honest about caveats.
 
 Then `open file.html` so it renders in his browser; he copies into the Google Doc.
 No `<!doctype>`/`<head>` needed for paste, but a plain standalone file is fine.
+
+## Filling a Google Doc directly (Docs API, no paste)
+
+When Oleg makes a doc (often a copy of a parent doc, so sharing is inherited) and gives
+the link, wipe its body and refill it from the HTML with the Google Docs MCP
+(`update_doc` = documents.batchUpdate). The doc id, link and sharing stay the same, and
+the old text stays in version history. Tool: `~/projects/sli_fusion/l1b_gcp/bin/html2gdoc.py`
+(handles h1/h2/p/pre/i/table, link bullets under the title). Done 2026-12-04, worked.
+- Pass 1: one batch deletes the body `[1, end-1)` (the final newline cannot be deleted)
+  and inserts all text, with a `TABLE_n` placeholder line per table, then sets headings,
+  grey-shaded Courier blocks for `<pre>`, italics, and links. Reset paragraph and text
+  style over the whole range first, since inserted text inherits the old first paragraph.
+- Pass 2: read the doc, replace each placeholder (last first) with `insertTable`.
+- Pass 3: read again, fill cells in DESCENDING index order so no insert shifts a later
+  one. Split into ~160 requests per call. Then read back and compare every cell.
+- Style after: 8 pt table text and a bold header row over each table's range. Fewer
+  digits (2 decimals) is what stops the cell wrapping, more than the font size.
+- Later number fixes go in place with `replaceAllText` on whole strings like
+  "1.020 m (0.340 px)", no rebuild. The API has no regex backreferences.
+- `read_doc` output over the token cap is saved to a file: query it with jq.
+- Images need a public URL, so this route suits text and table pages.
 
 ## Gotchas
 - Do NOT use the Artifact tool for these - that publishes a styled web page; this is a

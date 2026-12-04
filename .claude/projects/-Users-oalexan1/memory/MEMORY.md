@@ -93,7 +93,7 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Next: non-rigid correction for the ~2 m edge warp, Oleg's call. 2026-12-03: approach A
   worked page done (Oleg posted it as a child doc for Shashank), pfe build refreshed with
   the GCP loss fix. Joint 47-scene run DONE 18:20 (lidar offset median 0.08/0.13 m,
-  pairs 1.17 -> 0.76 m), page wt/joint.html local, tools pushed b0d91406. Open: dry-dir wipes. Check SBU daily (acct_ytd), log it in the notes. Trim scenes_fr (463G) on Oleg's OK. sparse_disp subpixel fix PUSHED 2026-12-02
+  pairs 1.17 -> 0.76 m), page wt/joint.html local, tools pushed b0d91406. 2026-12-04: joint writeup is its own Google Doc (1ZpvRPe1og0TO1xunZ8A3q-jXsqA_I19dDN6tCOqYUEY), filled via bin/html2gdoc.py. TBDs moved from the main doc to an OPEN TBD list at the end of the notes. Check SBU daily (acct_ytd), log it in the notes. Trim scenes_fr (463G) on Oleg's OK. sparse_disp subpixel fix PUSHED 2026-12-02
   (ASP aff8d4b61, god + origin). Shared doc "December-SLI-effort" is Shashank's ledger.
   Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
   ~/projects/sli_fusion_todo.sh.
