@@ -70,7 +70,9 @@ the old text stays in version history. Tool: `~/projects/sli_fusion/l1b_gcp/bin/
 - Style after: 8 pt table text and a bold header row over each table's range. Fewer
   digits (2 decimals) is what stops the cell wrapping, more than the font size.
 - Later number fixes go in place with `replaceAllText` on whole strings like
-  "1.020 m (0.340 px)", no rebuild. The API has no regex backreferences.
+  "1.020 m (0.340 px)", no rebuild. The API has no regex backreferences. Round from
+  the full-precision data, not from the text in the doc: rounding 3 decimals to 2
+  shifted 38 cells by one unit, fixed by deleting and reinserting those cells.
 - `read_doc` output over the token cap is saved to a file: query it with jq.
 - Images need a public URL, so this route suits text and table pages.
 
