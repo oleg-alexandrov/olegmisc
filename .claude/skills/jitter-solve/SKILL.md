@@ -13,7 +13,9 @@ description: >-
 pre vs post, the per-image MAX in `run-orientation_offsets.txt`, map-vs-map NCC) and eyeball the
 max-lit for wild-jitter streaks BEFORE reporting the set as good. Free padding knots past the image
 ends can swing km and drag the image ends. A ~100 m `--orientation-uncertainty` guards that, 20 m
-fought legit center moves and stalled convergence (BCU, 2026-11-20).
+fought legit center moves and stalled convergence (BCU, 2026-11-20). Also a lit-outside-footprint
+check (jitter map lit where the bundle-cam map of the same image is empty = flung lines). Before
+combining GCP, anchors and heights, read "Who holds the absolute FRAME" below.
 
 `jitter_solve` resamples a CSM linescan's position and orientation samples and
 optimizes them against tie points, a reference DEM (`--heights-from-dem`), anchor
@@ -155,6 +157,37 @@ matched or beat it, so it is left OUT of production and is unproven at scale. Re
 if finer knots throw frames you cannot prune and dense anchors + gcp-robust do not hold them
 (use a value similar to `--anchor-dem-uncertainty`). It also writes a per-camera
 `-orientation_offsets.txt` (orientation change as ground meters) that is useful on any run.
+UPDATE (BCU, 2026-12): at ~1000 images with fresh dense matches and NO guard, a few image ends
+swung and FLUNG lines km away (sparse dotted streaks in the max-lit, missed by NCC tile scans;
+the bundle-cam map of the same image had zero lit pixels there). Guard 100 on ALL images fixed
+the flings but bent a few images (it fights legit rotation). Next try: guard ~300 on all.
+
+## Who holds the absolute FRAME (read before mixing GCP, anchors, heights)
+
+Verified in source (JitterSolvePoseConstraints.cc, 2026-12-04):
+- `--heights-from-dem` is a FULL 3D xyz constraint (`weightedXyzError`, 3 residuals, weight
+  1/uncertainty) to a FIXED DEM point found from the START cameras, with a Cauchy loss at
+  `--heights-from-dem-robust-threshold` (default 0.1, on the weighted residual). So it holds
+  the start frame HORIZONTALLY too, not only heights.
+- Anchors also fix ground points from the START cameras, so they hold the start frame as well.
+- GCP use a TrivialLoss (non-robust) unless `--gcp-robust-threshold` is set.
+- With no GCP the solve stays in the start frame (BCU: no-GCP re-solve 0.05 px from the
+  bundle max-lit, 2.2 m from the GCP-tied delivery). GCP set the frame, tie points set the
+  internal consistency, they are separate levers.
+- Rough balance when a GCP must MOVE the frame by d: each term pulls like count / sigma^2.
+  E.g. 1M GCP at sigma 5 (40k) vs 1.2M heights at 20 (3k) vs 3M anchors at 50 (1.2k) closes
+  ~90% of d. Heavy anchors (unc 20, ratio 3) leave more. Measure the result (image_align of the
+  new max-lit vs a frame-true one), do not trust the estimate.
+- GCP sigma ~ GSD (1 m) makes a GCP weigh like a tie point, so per-image errors in the GCP
+  source get COPIED into the cams (ghosting comes back). Use sigma ~5 to set the frame only,
+  tighten (2-3) only if the frame does not close. Guard against non-robust GCP outliers at
+  build time (`dem2gcp --max-disp`, drop known-bad images).
+
+**Building a GCP with dem2gcp: the cameras used to BUILD it must be consistent with the warped
+DEM** (the cams that made that SfS DEM), else each pixel ray lands where the wrong cams think and
+the GCP just freezes their frame. The cameras the SOLVE starts from are independent of that (the
+GCP is raw-pixel to ground, valid for any cams). Recipe: shipped SfS DEM + the shipped jitter cams
+that made it + SfS->LOLA disparity + raw-image matches, sigma 5, then solve from the bundle cams.
 
 **SCALE the tri and anchor point counts with the site.** `--max-num-tri-points` and the
 anchor budget (`--num-anchor-points` times `--max-anchor-points-to-tri-points-ratio`) must GROW

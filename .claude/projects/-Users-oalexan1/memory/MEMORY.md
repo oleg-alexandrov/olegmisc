@@ -69,15 +69,14 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Notes: end of
   ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh.
 
-- BCT max-lit (2026-12-02): FINAL = H2, maxlit_u80ref_drop3_423.tif (shipped minus 3), Oleg accepted, streak
-  screen clean (no H3). 190 priority-sorted 300 px clips review_clips/clips_h2/ + sg_list_h2_1/2.txt on neon
-  and pfe, waiting on Oleg's look. Wipe A+B done (0.53 TB). SfS rerun later. Nothing running. Notes: end of
+- BCT max-lit (2026-12-04): H2 = maxlit_u80ref_drop3_423.tif, streak-free (Oleg eyeballed the streak hunt). OPEN: double rims at oleg_fid18 and ross_fid111, Oleg to pick the images from review_clips/spot_study/dbl/sg_list_fid{18,111}_suspects.txt, then H3 = H2 minus them and M1435428752RE.
+  Clips review_clips/clips_h2/ + sg_list_h2_1/2.txt. SfS rerun later. Nothing running. Notes: end of
   ~/projects/sfs_BCT0717-BCT2124-MM/sfs_bct0717_bct2124_mm_notes.sh.
 - NEXT SfS (any site): MUST use --low-light-threshold (Oleg 2026-11-17). launch_sfs_tiles.sh
   passes 0.03 by default since SfsPipeline 0711091; never set LOW_LIGHT=none. HELD by Oleg,
   do not push yet: sfs_blend.cc (5e06259ff). --fixed-image-list already pushed (0de185333).
 
-- BCU 2026-12-03 overnight drop+grow: d2 (hyb3 - 3) + 70 screened extras = g2 (398 maps), g2 eval 25456603 ran while the pfx tunnel was down. Cron deleted. Left: g2 check + final clips (RESUME line at 00:47 in the notes OVERNIGHT RUN section).
+- BCU max-lit 2026-12-04: best hybrid g3 (maxlit_cmp/maxlit_g3.tif, 397 maps, 2.2 m off LOLA frame, no GCP). NEW PLAN (Oleg OK 15:10): one replicable jitter re-solve jit_gcp5_g300 (dem2gcp GCP sigma 5 from shipped sfs_dem + shipped cams, guard 300 on all, anchor ratio 2-3, new matches), inventory + wipe first. 3 h cron 24c7fb1c. Notes end of sfs_bcu2314_bdu1224_mm_notes.sh.
   Base is hyb3 (maxlit_cmp/maxlit_hyb3.tif). neon reaches mac_arm via temp ssh alias mac_arm_hop.
 - BCU camera work (2026-11-21 00:45): BEST SET = hyb1, the free no-GCP re-solve jreg (jit_regen_nogcp) with 14
   wild images swapped for the 100 m guarded re-solve (jit_regen_nogcp_o100). Site misreg 0.03% (jreg 0.03%,
