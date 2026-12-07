@@ -187,6 +187,30 @@ zooming, and a BCU round of 141 clips that hit the 256 open-file limit):
 - Sort by priority, worst first (by a misreg score), and hand a list file:
   `swa $(cat sg_list_by_priority.txt)` with the max-lit first, then the clips in priority order.
 
+### HIGH PRIORITY: the priority-sorted clip review is THE default way to hand Oleg a mosaic to judge
+
+Oleg (2026-12-04): "I really like the methodology with little clips sorted by priority." Use it
+for EVERY mosaic or max-lit handed over for review, unasked. The deliverable is always:
+1. The full mosaic plus 300 px clips cut from that SAME mosaic, in list files of under ~100 entries.
+   Each list starts with the full mosaic, then the clips, worst first.
+2. Spots, all of them: his own boxes and fids, the reviewer's fids (Ross), my scan suspects (worst
+   misregistration windows, wild-map tiles, eye-pass oddities). Names say the source
+   (`oleg_fid18_ghosting`, `ross_fid111`, `scan07`, `eye01_wispy`).
+3. Score per spot = a measured badness, not a guess. On SfS max-lits, use the max-lit share won by
+   maps more than 1 px misregistered (per-window offender scan) plus the bad wild-map tiles near the
+   clip. Ties keep the group order. Write a scores file next to the lists.
+4. Give ONE command block: `cd <work dir>` then `swa $(cat <list>_1.txt)`, plus the second list.
+Reference tool (BCT 2026-12-02, to be promoted to `~/bin`):
+`review_clips/spot_study/priority_clips.py maxlit.tif spots.csv offenders.csv wild.csv outDir listPrefix`
+in the BCT0717 project. Example output: review_clips/sg_list_h2_1.txt, sg_list_h2_scores.txt.
+
+Follow-up when he flags a clip (for example, "double rims at fid18"): cut every map at that clip,
+and build a DROP-ONE set: the max-lit, the max-lit minus each of the top ~6 winners, and each
+winner's own map, all GeoTIFFs. Hand it as one more swa list, so he can flip and see which removal
+fixes it. The pairwise phase-correlation metric is often too weak at a single 300 m clip (shifts
+under 1 px, low peaks), so the eye decides. Tools (BCT): review_clips/spot_study/dbl/cut_spot_maps.sh
+(pfe, one gdal_translate at a time) and drop_one_tifs.py (Mac).
+
 ## Visual Raster Inspection - "Claude has eyes"
 
 Claude can SEE images - use vision to verify rasters (orthos, DEMs, geodiffs,

@@ -69,8 +69,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Notes: end of
   ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh.
 
-- BCT max-lit (2026-12-04): H2 = maxlit_u80ref_drop3_423.tif, streak-free (Oleg eyeballed the streak hunt). OPEN: double rims at oleg_fid18 and ross_fid111, Oleg to pick the images from review_clips/spot_study/dbl/sg_list_fid{18,111}_suspects.txt, then H3 = H2 minus them and M1435428752RE.
-  Clips review_clips/clips_h2/ + sg_list_h2_1/2.txt. SfS rerun later. Nothing running. Notes: end of
+- BCT (2026-12-04 night): H3 max-lit OK'd. SfS rerun on H3 images DONE (sfs_dem_drop5_tiles.tif, dh -0.245 dv 0.033),
+  blended on neon (sfs_dem_drop5_tiles_blend_w60mb10d3.tif). Blend fix helps at 6 deep-shadow craters only, drop5 moves
+  the DEM by cm. Clips review_clips/sg_list_blend4_*.txt, top lists sg_list_blendfix_top6.txt, sg_list_drop5_top6.txt.
+  Waiting on Oleg's look and which DEM to ship. sfs_blend fix NOT pushed: neon 857bc5069, mac_arm 0f9a5cca9. Notes: end of
   ~/projects/sfs_BCT0717-BCT2124-MM/sfs_bct0717_bct2124_mm_notes.sh.
 - NEXT SfS (any site): MUST use --low-light-threshold (Oleg 2026-11-17). launch_sfs_tiles.sh
   passes 0.03 by default since SfsPipeline 0711091; never set LOW_LIGHT=none. HELD by Oleg,
@@ -96,6 +98,11 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   the GCP loss fix. Joint 47-scene run DONE 18:20 (lidar offset median 0.08/0.13 m,
   pairs 1.17 -> 0.76 m), page wt/joint.html local, tools pushed b0d91406. 2026-12-04: joint writeup is its own Google Doc (1ZpvRPe1og0TO1xunZ8A3q-jXsqA_I19dDN6tCOqYUEY), filled via bin/html2gdoc.py. TBDs moved from the main doc to an OPEN TBD list at the end of the notes. Check SBU daily (acct_ytd), log it in the notes. Trim scenes_fr (463G) on Oleg's OK. sparse_disp subpixel fix PUSHED 2026-12-02
   (ASP aff8d4b61, god + origin). Shared doc "December-SLI-effort" is Shashank's ledger.
+  2026-12-04 night: TBD 1, 2, 4 done (sparse_disp placement fix, modes 3/20/21/22,
+  --left-right-tol, asp_bm masked prefilter eval), report wt/sd_subpix.html local. ALL
+  UNCOMMITTED: ASP sparse_disp + docs/tools/sparse_disp.rst + docs/news.rst, VW
+  PreFilter.cc/h, CorrelationView.cc, TestPreFilter.cxx (Mac and l1). VW zero fill should
+  not ship as is (shared-hole blunders), masked cost is Oleg's call.
   Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
   ~/projects/sli_fusion_todo.sh.
 

@@ -285,6 +285,13 @@ production is a qsub job (heavy 143-pair runs belong on pfe/l1, never the Mac). 
 validate a new stereo engine, reuse an existing replica, move its old mosaicked DEM and
 max-tri-err aside, inject only the new stereo step, and expect the same DEM.
 
+**CTX DATUM (Jay's find, verified + fixed 2026-12-07, CassisPipeline aa18ca2)**: the controlled
+CTX STAC items carry only a 'dtm' asset, with heights above the MOLA AREOID while the WKT says the
+3396190 m sphere (DTM minus MOLA shots ~ +3.4 km at 22N). cassis_ctx_blend.sh now runs
+`dem_geoid --geoid mola --reverse-adjustment` before blur5 (keeps `<tag>_ctx_18m_areoid.tif`). Every
+reference built before aa18ca2 is on the areoid: re-blend + reprocess from stage 1. Never mix it with
+sphere MOLA. The old km-scale "vertical-dominated" stage-1 shift was largely this datum offset.
+
 **CTX reference coverage**: the reference is a mosaic of USGS controlled CTX DTMs (STAC
 collection `mro_ctx_controlled_usgs_dtms`). The controlled inventory is sparse in places,
 and a generous snapped bounding box does NOT imply good coverage. Check the CTX valid-pixel
