@@ -105,7 +105,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   UNCOMMITTED: ASP sparse_disp + docs/tools/sparse_disp.rst + docs/news.rst, VW
   PreFilter.cc/h, CorrelationView.cc, TestPreFilter.cxx (Mac and l1). VW zero fill should
   not ship as is (shared-hole blunders), masked cost is Oleg's call.
-  PUSH the ASP sparse_disp work (placement fix + modes) on 2026-12-08, Oleg said tomorrow.
+  2026-12-08: placement fix PUSHED 44a559384 (origin + god). Offshoots deleted.
+  Rest PARKED on origin-only branches: ASP sparse_disp_subpixel_modes, VW masked_prefilter.
   Shashank mode 1 doc: wt/lock_m1/sparse_disp_m1_locking.html.
   Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
   ~/projects/sli_fusion_todo.sh.
