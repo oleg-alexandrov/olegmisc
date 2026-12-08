@@ -16,8 +16,9 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   confirm claude/gh auth, first test of tunnel.sh on neon) once the tunnel is back.
 - KH-9 DEC LIST 2026-12-07 (live): 12 UW tasks in doc B section 2 "December 7 to 18" + UW repo
   kh9pc_stereo branch feat/control-surface docs/oleg_tasks_2026-12-07.md. Logged in the last section
-  of ~/projects/kh9_fy27/kh9_fy27_notes.sh ("DECEMBER 7 TASK LIST (UW)"). OPEN: who owns the GitHub
-  bug fixes (Dec 3 said Scott), scope cut for 2 weeks. Supersedes the older lines below.
+  of ~/projects/kh9_fy27/kh9_fy27_notes.sh ("DECEMBER 7 TASK LIST (UW)"). "What is next this round"
+  = ROUND STATUS table in the PLAN INDEX at the top of that file (Oleg works top to bottom, no
+  self-management, Scott has 514 + 515). Supersedes the older lines below.
 - KH-9 2026-12-01: tasking now goes through ROSS (bridge to David), not David. Pending
   list (on us / on hold / on David) at end of ~/projects/kh9_fy27/kh9_fy27_notes.sh.
   Orbit constraint v2 is now OLEG's (overview doc, 2026-12-03), not Scott's. Oleg on
