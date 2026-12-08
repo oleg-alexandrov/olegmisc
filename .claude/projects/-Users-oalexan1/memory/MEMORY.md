@@ -45,6 +45,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   registration). Blend done on pfe devel, top-100 spots std vs LOLA 0.72 -> 0.43 m.
 - NEXT: Oleg's review, then manual artifact touch-up. ASP sfs_blend default is now lola
   (pushed ab2284b45).
+- 2026-12-08: per-hole shadow pool fix on clips (review_clips/pool_fix/pool_pick.py, gallery
+  review_clips/pool_fix/index.html). Waiting on Oleg's OK to patch it into the full blend.
 
 ### M2M SfS BCU2314 (Mons Mouton north). Notes: ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh
 - NOW: max-lit registration, jitter guard ladder with GCP sigma 5 (holds the LOLA frame).

@@ -37,6 +37,31 @@ lens + old stereo engine). A colleague reproducing from the default `main` got d
 numbers, and the branch split wasted a long debugging detour. Fix was to fast-forward
 `main` to `dev` and delete `dev`. Had the work just stayed on `main`, none of it happens.
 
+## Merging someone else's PR (ASP, VW, etc.): NO diamond, ever
+
+Never use the GitHub merge button or a plain `git merge` that makes a merge commit.
+Land the PR as linear history on master:
+- `git -C <repo> fetch god` and fetch the PR head:
+  `git -C <repo> fetch https://github.com/<user>/<repo>.git <branch>`.
+- If `git log FETCH_HEAD..god/master` is EMPTY (PR sits on current master):
+  `git -C <repo> merge --ff-only <pr_sha>`. Otherwise rebase the PR commits onto
+  god/master locally (`git rebase god/master` on a temp checkout of FETCH_HEAD), build,
+  then ff master to that.
+- `git push god master` then `git push origin master`. Verify all three heads match.
+- GitHub auto-closes the PR as merged when the PR head sha lands on master (ff case).
+  Post the review comment (e.g. "Looks good. Inspected by Oleg and Claude.") via the
+  REST recipe in [[github-issues]]. In the rebase case the sha changes, so close it by
+  hand (`state=closed`) after the comment.
+Done this way for VW PR 70 (2026-12-08).
+
+## Branch policy for ASP / VW: master is the sync line, our WIP is a side branch
+
+- `master` on `god` and `origin` stays IDENTICAL: only finished, shippable work.
+- Our own not-ready work (e.g. VW `masked_prefilter`, ASP `sparse_disp_subpixel_modes`)
+  lives on a named side branch pushed to `origin` ONLY, never to `god`. Leave it there
+  until Oleg decides. It does not block merging other people's PRs onto master.
+- These side branches are Oleg-approved exceptions to the no-new-branch rule below.
+
 ## Wiping files that live in a repo-tracked dir (commit first, check after)
 
 Before a bulk wipe or cleanup in a directory the repo tracks, remember some files are
