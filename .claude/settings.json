@@ -22,6 +22,7 @@
   "tui": "default",
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
+  "terminalProgressBarEnabled": false,
   "hooks": {
     "PreToolUse": [
       {
