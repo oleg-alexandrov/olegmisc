@@ -5,6 +5,7 @@ Durable engineering rules and workflows belong in skills (~/.claude/skills/)
 and CLAUDE.md per the auto-memory lifecycle policy.
 
 ## Immediate Reminders
+- mac_arm is no longer a work machine (Oleg 2026-12-08): do not track or remind about its unpushed state.
 - ASP GCP sigma frame (2026-12-02): DONE and pushed (ASP 721b06cb6, VW 9873a15c), PR 513
   follow-up comment posted. Check the 2026-12-02 nightly passes (docs not built on neon),
   then drop this line. Log: end of ~/projects/ostfl_2026_notes.sh.
@@ -36,7 +37,7 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Shean). Option C effectively closed (no gain at 1/16). NEXT: orbit constraint
   prep (Task 4, Oleg promised). Waiting: shared-velocity DEM comparison, build
   tests, Task 5 spec, Task 7 slide. PUSHED 2026-11-20: cost print 8d5983188 + orbit 816c431e5
-  (god + origin). sfs_blend 0f9a5cca9 local, the SfS bot's, held by Oleg.
+  (god + origin).
   THIS BOT OWNS ALL KH-9 WORK (Oleg 2026-11-19), only sfs_blend is not ours. REMIND
   Doc posts DONE by Oleg 2026-11-20 (cost print + orbit blurb), await Shean.
   2026-11-19: Shean confirmed 8 items in the doc, 4 resolved, no blockers, no reply
@@ -69,10 +70,11 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Notes: end of
   ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh.
 
-- BCT (2026-12-04 night): H3 max-lit OK'd. SfS rerun on H3 images DONE (sfs_dem_drop5_tiles.tif, dh -0.245 dv 0.033),
-  blended on neon (sfs_dem_drop5_tiles_blend_w60mb10d3.tif). Blend fix helps at 6 deep-shadow craters only, drop5 moves
-  the DEM by cm. Clips review_clips/sg_list_blend4_*.txt, top lists sg_list_blendfix_top6.txt, sg_list_drop5_top6.txt.
-  Waiting on Oleg's look and which DEM to ship. sfs_blend fix NOT pushed: neon 857bc5069, mac_arm 0f9a5cca9. Notes: end of
+- BCT (2026-12-07 22:00): low-light 0.005 full rerun STOPPED (0.005 = effectively off, 2 tiles 75x slow). Oleg: keep
+  SfS as before (shadow 0.005, low-light 0.03 per doc), only fix max-lit registration. Ship candidate =
+  sfs_dem_drop5_tiles_blend_lola.tif (drop5 SfS, shipped blend params, plain lola fill, pfe devel 2.5 min).
+  Clips: swa $(cat review_clips/sg_list_blend_lola_1.txt). Waiting on Oleg's look, then manual artifact touch-up.
+  ASP sfs_blend default now lola (pushed ab2284b45). Notes end of
   ~/projects/sfs_BCT0717-BCT2124-MM/sfs_bct0717_bct2124_mm_notes.sh.
 - NEXT SfS (any site): MUST use --low-light-threshold (Oleg 2026-11-17). launch_sfs_tiles.sh
   passes 0.03 by default since SfsPipeline 0711091; never set LOW_LIGHT=none. HELD by Oleg,
@@ -103,6 +105,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   UNCOMMITTED: ASP sparse_disp + docs/tools/sparse_disp.rst + docs/news.rst, VW
   PreFilter.cc/h, CorrelationView.cc, TestPreFilter.cxx (Mac and l1). VW zero fill should
   not ship as is (shared-hole blunders), masked cost is Oleg's call.
+  PUSH the ASP sparse_disp work (placement fix + modes) on 2026-12-08, Oleg said tomorrow.
+  Shashank mode 1 doc: wt/lock_m1/sparse_disp_m1_locking.html.
   Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
   ~/projects/sli_fusion_todo.sh.
 
