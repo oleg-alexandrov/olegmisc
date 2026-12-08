@@ -107,6 +107,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   not ship as is (shared-hole blunders), masked cost is Oleg's call.
   2026-12-08: placement fix PUSHED 44a559384 (origin + god). Offshoots deleted.
   Rest PARKED on origin-only branches: ASP sparse_disp_subpixel_modes, VW masked_prefilter.
+  PAUSED 2026-12-08. RESUME the week of Dec 21 (FY27 sheet: Oleg SLI Dec weeks 1 and 4,
+  Apr 0.5. Scott SLI Feb, May, Aug). Shashank at AGU then on vacation, discuss in new year.
+  Resume block "2026-12-08 PAUSE" at the end of the SLI notes. Check the Dec 9 nightly
+  (ss_sparse_disp_matches will need regold after the fix).
   Shashank mode 1 doc: wt/lock_m1/sparse_disp_m1_locking.html.
   Notes, read FIRST: ~/projects/sli_fusion/l1b_gcp_prototype_notes.sh. Done items ->
   ~/projects/sli_fusion_todo.sh.
