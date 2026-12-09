@@ -252,6 +252,13 @@ Bare minimum to remember without reading:
   files in someone else's directory or loose files at the root (verified 2026-10-02: scanned
   `/nobackupp19/*` across other groups, finding 0 files owned by `oalexan1` outside
   `/nobackupp19/oalexan1`). All data lives legitimately under `/nobackupp19/oalexan1/projects/`.
+- **NO git ops in pfe's `~/projects` checkout (no pull/checkout/reset, and by habit no fetch either).**
+  Its project subdirs are SYMLINKS to `/nobackupp19/...`. Git does not follow a symlinked dir, so
+  a checkout touching tracked files under one fails "beyond a symbolic link" or replaces the
+  symlink with a real dir, breaking the link to the data. pfe gets files by rsync of a dir's
+  CONTENTS into the existing pfe dir (`rsync -au ~/projects/<proj>/ pfx:projects/<proj>/`, trailing
+  slashes, so the link stays intact), never by git. pfe home (`/home6/oalexan1`) is not a git repo
+  either: refresh scripts the same way (`rsync -au ~/bin/ pfx:bin/`, no `--delete`) (2026-12-08).
 - **Mac and pfe are kept in sync at the SAME HOME-RELATIVE PATH `~/projects/<proj>/...` (only
   the absolute home prefix differs).** A project is at `~/projects/<proj>` on BOTH machines:
   on the Mac `/Users/oalexan1/projects/<proj>` is the real dir; on pfe `/home6/oalexan1/projects/<proj>`
