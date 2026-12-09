@@ -107,5 +107,18 @@ $T reply <doc_id> <comment_id> "text"
   - Workflow for doc B: reply into an existing thread, or new comment on an existing
     anchor, with +email mentions for whoever should be notified. Or put a
     status line in the body as a tracked suggestion (Docs MCP *update_doc*, writeMode SUGGEST).
+- NEW comment on fresh text: use the BROWSER (claude-in-chrome skill, Chrome extension,
+  session started with *claude --chrome*). TESTED 2026-12-08 on "Comment test 2": open the
+  doc in an MCP tab, triple-click the line to select it, key cmd+alt+m, type the text with
+  @email, click the person in the mention picker, click Comment. A mention of someone
+  without access pops "Someone needs access": "Share with people" as Commenter, then
+  Comment. Result is a normal anchored comment (API list shows a kix anchor). Verify
+  with *list* afterwards. For doc B, ask before any share dialog that adds a new person.
+- EDIT an existing comment (one Oleg's account wrote, even in the browser): Drive v3
+  *comments().update(fileId, commentId, body={"content": text}, fields=...)* WORKS
+  (2026-12-08, rejoined stray line breaks in the doc B A1 comment). The comment id is
+  the FULL id as *list* prints it, *doco.* prefix included (without it: 404). Write a
+  mention as *+email* in the new content, and the mailto chip survives.
+  Browser-pasted comments can carry hard newlines from a terminal copy, check *content*.
 - Comment text follows the house prose rules (no semicolons, no dash connectors). Draft it
   in chat and post only when Oleg says to post: a comment in a shared doc is outward-facing.
