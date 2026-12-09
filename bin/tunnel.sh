@@ -98,7 +98,7 @@ NASA_MAC_TO_PFX=${NASA_MAC_TO_PFX:-6079}
 L1_HOST=lunokhod1.ndc.nasa.gov
 
 # pfx = our specific pfe node. All tunnels go here. Don't use generic "pfe".
-# When that node is down, pick another on all machines, e.g. PFX_HOST=pfe25.nas.nasa.gov.
+# When that node is down, pick another on all machines, e.g. PFX_HOST=pfe21.nas.nasa.gov.
 PFX_HOST=${PFX_HOST:-pfe25.nas.nasa.gov}
 
 # Keep tunnels alive. ServerAliveInterval 60 + CountMax 120 tolerates ~2h of network
