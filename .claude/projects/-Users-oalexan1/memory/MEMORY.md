@@ -79,11 +79,18 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   721b06cb6, VW 9873a15c). jitter_solve at-scale: the open item is VW-bound DEM reads
   (Oleg's look), notes end of ~/projects/sfs_BCU2314-BDU1224-MM/jitter_analytic_eval_notes.sh.
 
+### CSM (USGS ASC) / JunoCam CSM fix. Notes: ~/projects/csm_todo.sh (JunoCam block, 2026-12-08 STATUS)
+- NOW: usgscsm PR 547 open (JUNOCAM distortion type), waiting on USGS review.
+- DONE (Dec 8): branches moved mac_arm -> neon, usgscsm rebased onto DOI-USGS main, 354/354 tests pass.
+- NEXT: after 547 merges, rebase ale juno_distortion (276e2b6, neon only, not pushed),
+  rerun cam_test, open the ale PR linking 547.
+
 ### Other
 - [nasa-mac-todo](nasa-mac-todo.md): open neon leftovers (Miniforge installer, curl CA path).
 - sfs_south: ~/projects/sfs_south/overnight_plan.sh. SfsPipeline/bin synced to pfe 2026-11-16.
 - SDB (DSI Palaseanu): ~/projects/sdb/, TODO ~/projects/sdb_todo.sh.
 - mac_arm is no longer a work machine (2026-12-08): do not track its unpushed state.
+  Docker/asp_deps_x64 stay there for now (Linux ARM builds).
 - Any NEXT SfS run MUST use --low-light-threshold 0.03 (launch_sfs_tiles.sh default since
   SfsPipeline 0711091). Never LOW_LIGHT=none or 0.005 (in effect OFF).
 
