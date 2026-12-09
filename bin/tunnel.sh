@@ -10,6 +10,14 @@
 # lfe, athfe01) reuse with no prompt until reboot or a network drop. Reset a stale
 # master with: ssh -O exit sfe
 
+# NAS password auto-fill: sfe asks "Password:" then "Enter PASSCODE:". This
+# script exports SSH_ASKPASS=~/bin/nas_askpass.sh, which answers the password
+# from ~/.muttrc and at the passcode prompt takes the 6-digit tokencode and puts
+# the SecurID PIN from ~/.muttrc in front. Works on the Macs and l1 (OpenSSH 8.4+).
+# Outside this script: alias nas='SSH_ASKPASS=~/bin/nas_askpass.sh
+#   SSH_ASKPASS_REQUIRE=force ssh'
+# Set NAS_ASKPASS=0 to get the plain prompts.
+
 # The chain:
 #   Mac --> pfx (pfe21) --> lunokhod1
 
@@ -99,6 +107,13 @@ PFX_HOST=${PFX_HOST:-pfe21.nas.nasa.gov}
 # brief blip killed it with nothing to restart it). TCPKeepAlive adds OS-level dead-peer
 # detection; ExitOnForwardFailure makes ssh exit cleanly if a forward port cannot bind.
 SSH_ALIVE="-o ServerAliveInterval=60 -o ServerAliveCountMax=120 -o TCPKeepAlive=yes -o ExitOnForwardFailure=yes"
+
+# Fill the NAS password from ~/.muttrc (see the header). The sfe block in
+# ~/.ssh/config sets NumberOfPasswordPrompts 1, so a stale password is tried
+# once and cannot lock the account.
+if [ "${NAS_ASKPASS:-1}" = "1" ] && [ -x ~/bin/nas_askpass.sh ]; then
+  export SSH_ASKPASS=~/bin/nas_askpass.sh SSH_ASKPASS_REQUIRE=force
+fi
 
 HOST=$(hostname)
 

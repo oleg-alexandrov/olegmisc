@@ -193,3 +193,9 @@ alias claude='env -u CLAUDE_CODE_CHILD_SESSION claude'
 
 # Added by Antigravity CLI installer
 export PATH="/Users/oalexan1/.local/bin:$PATH"
+
+# NAS (sfe) logins: ssh fills the NAS password from ~/.muttrc and adds the
+# SecurID PIN to a typed 6-digit tokencode. Non-NAS prompts are unaffected.
+if [ -x ~/bin/nas_askpass.sh ]; then
+  export SSH_ASKPASS=~/bin/nas_askpass.sh SSH_ASKPASS_REQUIRE=force
+fi
