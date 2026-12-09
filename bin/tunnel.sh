@@ -12,8 +12,7 @@
 
 # NAS password auto-fill: sfe asks "Password:" then "Enter PASSCODE:". This
 # script exports SSH_ASKPASS=~/bin/nas_askpass.sh, which answers the password
-# from ~/.muttrc and at the passcode prompt takes the 6-digit tokencode and puts
-# the SecurID PIN from ~/.muttrc in front. Works on the Macs and l1 (OpenSSH 8.4+).
+# from ~/.muttrc. The SecurID passcode from the RSA app is still typed by hand.
 # Outside this script: alias nas='SSH_ASKPASS=~/bin/nas_askpass.sh
 #   SSH_ASKPASS_REQUIRE=force ssh'
 # Set NAS_ASKPASS=0 to get the plain prompts.

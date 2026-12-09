@@ -1,8 +1,7 @@
 #!/bin/bash
 # SSH_ASKPASS helper for the NAS sfe gateway, which asks "Password:" then
-# "Enter PASSCODE:". The password comes from ~/.muttrc. At the passcode prompt
-# type only the 6-digit tokencode, and the SecurID PIN from ~/.muttrc is put in
-# front. Anything else typed there (a full PIN+tokencode) is sent as is.
+# "Enter PASSCODE:". The password comes from ~/.muttrc. The passcode (from the
+# RSA SecurID app) is typed at the terminal and sent as is.
 # Only prompts naming a nas.nasa.gov host get the NAS secrets. Other prompts
 # are asked on the terminal as usual. Enabled in ~/.zshrc and by tunnel.sh.
 # NAS_ASKPASS_LOG=file logs each prompt (never an answer). NAS_ASKPASS_TEST=1
@@ -34,16 +33,10 @@ case "$prompt" in
   *PASSCODE*)
     [ -n "$NAS_ASKPASS_TEST" ] && exit 1
     [ "$nas" = "0" ] && exit 1
-    printf '%s' "Tokencode (6 digits, PIN added) or full PASSCODE: " > /dev/tty
+    printf '%s' "$prompt" > /dev/tty
     read -r -s code < /dev/tty
     printf '\n' > /dev/tty
-    # The line is: "# Super <pin>"
-    pin=$(sed -n 's/^# Super \([0-9][0-9]*\)$/\1/p' "$rc" | head -1)
-    if [[ "$code" =~ ^[0-9]{6}$ && -n "$pin" ]]; then
-      printf '%s%s\n' "$pin" "$code"
-    else
-      printf '%s\n' "$code"
-    fi
+    printf '%s\n' "$code"
     ;;
   *)
     [ -n "$NAS_ASKPASS_TEST" ] && exit 1
