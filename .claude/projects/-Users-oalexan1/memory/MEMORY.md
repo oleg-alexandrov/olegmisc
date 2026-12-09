@@ -84,8 +84,9 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 
 ### CSM (USGS ASC) / JunoCam CSM fix. Notes: ~/projects/csm_todo.sh (JunoCam block, 2026-12-08 STATUS)
 - NOW: usgscsm PR 547 open (JUNOCAM distortion type), waiting on USGS review.
-  CI fails match main (commented). Found the flaky NaN = PROJ use-after-free, fix = usgscsm PR 548
-  (open, waiting on USGS review).
+  CI fails match main (commented). usgscsm PR 548 (open, waiting on USGS review): PROJ
+  use-after-free + uninitialized PJ_COORD (the true macos-intel NaN cause, fabb951 pushed
+  12-09, Intel CI now passes). ARM SAR tolerance fail left to USGS.
 - DONE (Dec 8): branches moved mac_arm -> neon, usgscsm rebased onto DOI-USGS main, 354/354 tests pass.
 - NEXT: after 547 merges, rebase ale juno_distortion (276e2b6, neon only, not pushed),
   rerun cam_test, open the ale PR linking 547.
