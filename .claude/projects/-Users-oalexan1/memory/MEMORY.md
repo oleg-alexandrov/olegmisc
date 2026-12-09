@@ -19,7 +19,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - NOW: Round 3, Dec 7 list, Oleg's weeks Dec 8-18 (0.4 month). Mode: no self-management,
   work the list top to bottom per spec, doc B comment on each, rest rolls over to David.
   Reporting rule: when an item lands, PROMPT Oleg for a doc B status comment (google-workspace).
-  "What is next" = ROUND STATUS table in the PLAN INDEX. Next row: A3 (Task 6).
+  "What is next" = ROUND STATUS table in the PLAN INDEX. A3 (Task 6) committed ASP b629b2079
+  on neon 12-09, NOT pushed, waiting on Oleg review. Next row after: B1 (Task 7, ASTER orbit).
   A1 DONE Dec 8: ASP 31902fce0..fbb283cd1 pushed, PR 518 + 516 + 517 closed. Open: UW
   reruns the 48-run stress test on the Dec 9 daily. Doc B comment on A1 posted.
 - DONE: 514 closed Dec 8 (Scott's ASP PR 519 + VW PR 70, Oleg reviewed and landed).
@@ -86,7 +87,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - NOW: usgscsm PR 547 open (JUNOCAM distortion type), waiting on USGS review.
   CI fails match main (commented). usgscsm PR 548 (open, waiting on USGS review): PROJ
   use-after-free + uninitialized PJ_COORD (the true macos-intel NaN cause, fabb951 pushed
-  12-09, Intel CI now passes). ARM SAR tolerance fail left to USGS.
+  12-09, follow-up comment posted, Intel CI passes, one Intel job runner infra fail).
+  ARM SAR tolerance fail left to USGS. No ale PR yet. PR INDEX in the notes JunoCam block.
 - DONE (Dec 8): branches moved mac_arm -> neon, usgscsm rebased onto DOI-USGS main, 354/354 tests pass.
 - NEXT: after 547 merges, rebase ale juno_distortion (276e2b6, neon only, not pushed),
   rerun cam_test, open the ale PR linking 547.
