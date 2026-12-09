@@ -1,7 +1,7 @@
 ---
 name: google-workspace
 description: >-
-  Plan and operational runbook for Google Workspace REST API automation (Gmail drafts, Google Docs editing and viewing, Google Drive integration) using personal OAuth credentials and local Python tools. Load whenever resuming work on Google Workspace / Docs / Gmail draft automation or setting up credentials.json.
+  Google Workspace REST API automation with Oleg's own OAuth credentials and local Python tools - ADDING, LISTING, or REPLYING TO COMMENTS in a Google Doc (e.g. a status comment in David's doc B, which the Google Docs MCP connector cannot do), creating a Doc in his Drive, plus the plan for Gmail drafts and Docs editing. Load whenever asked to comment on, read comments of, or reply in a Google Doc, or when setting up or refreshing credentials.json / token.json.
 ---
 
 # Google Workspace Automation Runbook and Plan
@@ -69,3 +69,43 @@ Create helper scripts under *~/.claude/skills/google-workspace/scripts/* (or in 
 - **Google Docs API structural complexity**: Unlike local text files, Google Docs are tree-structured objects. Editing arbitrary paragraphs requires calculating exact UTF-16 character indices. Appending to the end of a document is straightforward; inline editing requires caution with index offsets.
 - **Gmail draft creation**: The Gmail API requires base64url-encoded RFC 2822 MIME messages. Proper handling of UTF-8 encoding in headers and body text is required.
 - **Token security**: Never commit *credentials.json* or *token.json* to any git repository. Store them under *~/.config/google-workspace/* with permissions set to *0600*.
+
+## Doc comments (the working tool)
+
+The Google Docs MCP connector can read comments (*read_doc* with *commentsIncluded*) and
+edit body text (also as a suggestion), but it CANNOT create or reply to comments. For that
+use the local tool, which calls the Drive v3 comments API as Oleg's gmail account:
+
+```bash
+T=~/.claude/skills/google-workspace/scripts/gdoc_comment.py
+$T auth                                   # one-time browser consent, caches token.json
+$T create-doc "Comment test"              # prints doc id + URL
+$T add <doc_id> "text" --anchor kix.xxx   # new comment, VISIBLE only with an existing anchor
+$T list <doc_id>                          # id, time, author, open/resolved, replies
+$T reply <doc_id> <comment_id> "text"
+```
+
+- The doc id is the long string in the URL after */d/*.
+- Env: conda *gworkspace* (the script's shebang points at it).
+- Scopes: full *drive* (needed to comment on docs the app did not create) plus *documents*.
+- Setup (done once, 2026-12-08): existing GCP project GeminAmesStereoPipeline (gmail), Drive
+  and Docs APIs on, External consent screen in testing mode with the gmail as test user,
+  Desktop OAuth client saved as *~/.config/google-workspace/credentials.json* (0600).
+- TESTED 2026-12-08 on a scratch doc ("Comment test" in Oleg's Drive):
+  - REPLY to an existing comment (one made in the browser): WORKS, shows in the thread.
+  - NEW comment REUSING the kix anchor of an existing (browser-made) comment: WORKS, shows
+    highlighted on that comment's text ("Third test"). Get anchors from *list* fields.
+  - NEW comment with no anchor, quote only, or a kix id from a Docs named range: stored
+    (list shows it) but NEVER displayed in the Docs page. Known Google limit.
+  - *+email* becomes a real @-mention chip AND does notify, same as a browser mention.
+    Google BATCHES the emails, about 15-20 min late, one "New activity" digest per doc
+    (the NASA inbox got one at ~17:40 listing every API comment and reply, even the
+    comment hidden in the page). Do not judge "no email" before ~20 min.
+    A second, separate account (andy.x.andersen) shared on the doc also got the digest
+    with the API reply that mentioned it, so API mentions reach other people. Its digest
+    left out the hidden comment, so hidden comments are useless for anyone new.
+  - Workflow for doc B: reply into an existing thread, or new comment on an existing
+    anchor, with +email mentions for whoever should be notified. Or put a
+    status line in the body as a tracked suggestion (Docs MCP *update_doc*, writeMode SUGGEST).
+- Comment text follows the house prose rules (no semicolons, no dash connectors). Draft it
+  in chat and post only when Oleg says to post: a comment in a shared doc is outward-facing.

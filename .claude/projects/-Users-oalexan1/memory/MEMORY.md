@@ -18,8 +18,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 ### DSI Shean / KH-9 (David). Notes: ~/projects/kh9_fy27/kh9_fy27_notes.sh (PLAN INDEX at top)
 - NOW: Round 3, Dec 7 list, Oleg's weeks Dec 8-18 (0.4 month). Mode: no self-management,
   work the list top to bottom per spec, doc B comment on each, rest rolls over to David.
-  "What is next" = ROUND STATUS table in the PLAN INDEX. Next row: A1 (516, 517, PR 518).
-- DONE: Scott/Oleg GitHub split settled Dec 7 (Scott 514 + 515, Oleg 516/517/518).
+  "What is next" = ROUND STATUS table in the PLAN INDEX. Next row: A1 (516, 517, PR 518),
+  all three still open on GitHub as of Dec 8 evening.
+- DONE: 514 closed Dec 8 (Scott's ASP PR 519 + VW PR 70, Oleg reviewed and landed).
+  Scott/Oleg GitHub split settled Dec 7 (Scott 514 + 515, Oleg 516/517/518).
   Tasking goes through Ross since Dec 1. Pattern and history recorded in
   ~/projects/kh9_fy27/dsi_coordination_record.sh (pushed 2026-12-08).
 - NEXT: after A1, A3 (Task 6), B1 orbit/ASTER, B2-B4, C1-C4. David reviews after Dec 9
@@ -47,7 +49,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   (pushed ab2284b45).
 - 2026-12-08: results_v2 dir on pfe (drop5 SfS, H3 max-lit, 10-spot bowl blend, geodiff, dh/dv), page
   review_clips/delivery_v1_vs_v2.html. Sitewide crater-floor fix (23 floors) ->
-  sfs_dem_drop5_tiles_blend_lola_bowl_crater.tif, gallery review_clips/crater_scan/index.html, NOT yet in v2.
+  v5 (88 biharmonic crater-floor fixes on the plain lola blend) = sfs_dem_blend_v5.tif, now in results_v2.
+  Gallery review_clips/v5_gallery/index.html. Undo: sfs_dem_drop5_tiles_blend_lola_bowl.tif.
   Work dir wiped (1.14 TB freed). Waiting on Oleg. No jitter work on BCT (Oleg).
 
 ### M2M SfS BCU2314 (Mons Mouton north). Notes: ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh
