@@ -108,7 +108,7 @@ $T reply <doc_id> <comment_id> "text"
     anchor, with +email mentions for whoever should be notified. Or put a
     status line in the body as a tracked suggestion (Docs MCP *update_doc*, writeMode SUGGEST).
 - NEW comment on fresh text: use the BROWSER (claude-in-chrome skill, Chrome extension,
-  session started with *claude --chrome*). TESTED 2026-12-08 on "Comment test 2": open the
+  session started with *ce*, which passes --chrome via ~/bin/ce.exp). TESTED 2026-12-08 on "Comment test 2": open the
   doc in an MCP tab, triple-click the line to select it, key cmd+alt+m, type the text with
   @email, click the person in the mention picker, click Comment. A mention of someone
   without access pops "Someone needs access": "Share with people" as Commenter, then
