@@ -116,6 +116,20 @@ fi
 
 HOST=$(hostname)
 
+# Debug logs for tunnel drops. ssh -E logs carry no timestamps, so a dated
+# header marks each start, and the log mtime marks the last event (the drop).
+TUNNEL_LOG=~/.ssh/tunnel_$(hostname -s).log
+PROXY_LOG=~/.ssh/tunnel_$(hostname -s)_proxy.log
+for f in "$TUNNEL_LOG" "$PROXY_LOG"; do
+  echo "=== tunnel.sh start $(date '+%Y-%m-%d %H:%M:%S %Z') PFX_HOST=$PFX_HOST" >> "$f"
+done
+LOG_OPTS=(-E "$TUNNEL_LOG" -o LogLevel=VERBOSE)
+
+# The tunnel gets its own sfe connection (ControlPath none), not the shared
+# sfe master, so a master drop does not take the tunnel down with it. This
+# costs one SecurID passcode per tunnel start.
+NAS_PROXY=(-o "ProxyCommand=ssh -S none -E $PROXY_LOG -o LogLevel=VERBOSE -oKexAlgorithms=+diffie-hellman-group1-sha1 -c aes128-ctr -m hmac-sha2-256 -ax -oCompression=no sfe ssh-proxy %h")
+
 kill_port() {
   local port=$1
   local pids
@@ -164,7 +178,7 @@ case "$HOST" in
     echo "  Local:  localhost:$L1_SSHD_ON_PFX -> pfx:$L1_SSHD_ON_PFX (forward, chains to l1)"
     echo "  Remote: pfx:$MAC_SSHD_ON_PFX -> Mac:22 (reverse)"
 
-    ssh $PFX_HOST -N -f $SSH_ALIVE \
+    ssh $PFX_HOST -N -f $SSH_ALIVE "${LOG_OPTS[@]}" "${NAS_PROXY[@]}" \
       -L ${MAC_TO_PFX}:127.0.0.1:22 \
       -L ${L1_SSHD_ON_PFX}:127.0.0.1:${L1_SSHD_ON_PFX} \
       -R ${MAC_SSHD_ON_PFX}:127.0.0.1:22
@@ -206,7 +220,7 @@ case "$HOST" in
 
     kill_port $L1_TO_PFX
 
-    ssh $PFX_HOST -N -f $SSH_ALIVE \
+    ssh $PFX_HOST -N -f $SSH_ALIVE "${LOG_OPTS[@]}" "${NAS_PROXY[@]}" \
       -R ${L1_SSHD_ON_PFX}:127.0.0.1:22 \
       -L ${L1_TO_PFX}:127.0.0.1:22
 
@@ -241,7 +255,7 @@ case "$HOST" in
     pkill -f "R ${NASA_MAC_SSHD_ON_L1}:" 2>/dev/null && sleep 1
 
     echo "  Reverse: l1:$NASA_MAC_SSHD_ON_L1 -> nasa_mac:22"
-    ssh $L1_HOST -N -f $SSH_ALIVE \
+    ssh $L1_HOST -N -f $SSH_ALIVE "${LOG_OPTS[@]}" \
       -R ${NASA_MAC_SSHD_ON_L1}:127.0.0.1:22
 
     if [ $? -ne 0 ]; then
@@ -255,7 +269,7 @@ case "$HOST" in
 
     kill_port $NASA_MAC_TO_PFX
 
-    ssh $PFX_HOST -N -f $SSH_ALIVE \
+    ssh $PFX_HOST -N -f $SSH_ALIVE "${LOG_OPTS[@]}" "${NAS_PROXY[@]}" \
       -L ${NASA_MAC_TO_PFX}:127.0.0.1:22
 
     if [ $? -ne 0 ]; then
