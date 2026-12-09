@@ -95,8 +95,9 @@ or trying non-existent local tokens.
   current text. Never push a body from memory (burned 2026-12-08: his edits were overwritten).
 - `get_draft` returns plain text HARD-WRAPPED at about 76 characters. Those breaks are Gmail's
   rendering, not Oleg's. Do not copy them back: rejoin each paragraph into one flowing line before
-  `update_draft`, or the sent mail gets real breaks mid-paragraph. Keep the quoted original (the
-  `>` lines) as is, one line per quoted line.
+  `update_draft`, or the sent mail gets real breaks mid-paragraph.
+- For a REPLY draft, do NOT put the quoted original (the `>` lines) in the body. Gmail appends the
+  quote itself, so including it shows the quote twice. Send only the new text above the quote.
 - To check you and Oleg see the same draft, compare a phrase only he added (he may ask you to
   remove a marker word). `list_drafts` with a subject keyword finds the draft id.
 
