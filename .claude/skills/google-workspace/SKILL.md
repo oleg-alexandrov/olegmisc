@@ -1,7 +1,7 @@
 ---
 name: google-workspace
 description: >-
-  Google Workspace REST API automation with Oleg's own OAuth credentials and local Python tools - ADDING, LISTING, or REPLYING TO COMMENTS in a Google Doc (e.g. a status comment in David's doc B, which the Google Docs MCP connector cannot do), creating a Doc in his Drive, plus the plan for Gmail drafts and Docs editing. Load whenever asked to comment on, read comments of, or reply in a Google Doc, or when setting up or refreshing credentials.json / token.json.
+  Google Workspace REST API automation with Oleg's own OAuth credentials and local Python tools - ADDING, LISTING, or REPLYING TO COMMENTS in a Google Doc (e.g. a status comment in David's doc B, which the Google Docs MCP connector cannot do), creating a Doc in his Drive, plus the plan for Gmail drafts and Docs editing. Load whenever asked to add a comment to, comment on, flag as done in, read comments of, or reply in a Google Doc (new comments go through the Chrome browser tools), or when setting up or refreshing credentials.json / token.json.
 ---
 
 # Google Workspace Automation Runbook and Plan
@@ -70,6 +70,19 @@ Create helper scripts under *~/.claude/skills/google-workspace/scripts/* (or in 
 - **Gmail draft creation**: The Gmail API requires base64url-encoded RFC 2822 MIME messages. Proper handling of UTF-8 encoding in headers and body text is required.
 - **Token security**: Never commit *credentials.json* or *token.json* to any git repository. Store them under *~/.config/google-workspace/* with permissions set to *0600*.
 
+## ADD A COMMENT TO A DOC - default procedure (read this first)
+
+When Oleg says "add a comment to doc X on item Y" (e.g. "flag A3 as done in doc B"):
+1. Draft the text in chat (house prose rules, @mentions of who should know), get his go.
+2. Thread already on that line? (*gdoc_comment.py list*) -> *reply* to it via the API.
+3. Otherwise post a NEW comment in the browser: claude-in-chrome tools (session started
+   with *ce*), recipe in the BROWSER bullet below. Ask first if a share dialog would add
+   someone new to the doc.
+4. Verify with *list*. Mention emails arrive as a Google digest ~15-20 min later.
+5. Log it in the project notes (e.g. the KH-9 round status row).
+Usual addresses: Oleg oleg.alexandrov@nasa.gov and oleg.alexandrov@gmail.com, Scott
+scott.t.mcmichael@nasa.gov, David dshean@uw.edu. Doc B id in MEMORY.md (DSI block).
+
 ## Doc comments (the working tool)
 
 The Google Docs MCP connector can read comments (*read_doc* with *commentsIncluded*) and
@@ -108,8 +121,8 @@ $T reply <doc_id> <comment_id> "text"
     anchor, with +email mentions for whoever should be notified. Or put a
     status line in the body as a tracked suggestion (Docs MCP *update_doc*, writeMode SUGGEST).
 - NEW comment on fresh text: use the BROWSER (claude-in-chrome skill, Chrome extension,
-  session started with *ce*, which passes --chrome via ~/bin/ce.exp). TESTED 2026-12-08 on "Comment test 2": open the
-  doc in an MCP tab, triple-click the line to select it, key cmd+alt+m, type the text with
+  session started with *ce*, which passes --chrome via ~/bin/ce.exp). TESTED 2026-12-08
+  on "Comment test 2": open the doc in an MCP tab, triple-click the line to select it, key cmd+alt+m, type the text with
   @email, click the person in the mention picker, click Comment. A mention of someone
   without access pops "Someone needs access": "Share with people" as Commenter, then
   Comment. Result is a normal anchored comment (API list shows a kix anchor). Verify
