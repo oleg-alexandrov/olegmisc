@@ -18,7 +18,7 @@
 # Set NAS_ASKPASS=0 to get the plain prompts.
 
 # The chain:
-#   Mac --> pfx (pfe21) --> lunokhod1
+#   Mac --> pfx (pfe25) --> lunokhod1
 
 #   l1 creates an outbound SSH to pfx with -R (reverse tunnel), so pfx
 #   can reach l1 through the already-established connection. No inbound
@@ -38,7 +38,7 @@
 #   "pfe" is a load-balanced relay that lands you on pfe21, pfe22, etc.
 #   Reverse tunnels live on ONE specific node. If you SSH to "pfe" and
 #   land on a different node, localhost:PORT won't work. We use "pfx"
-#   as our alias for pfe21. All machines must use the SAME node.
+#   as our alias for pfe25. All machines must use the SAME node.
 
 # Auth setup (one-time):
 #   The reverse tunnel terminates at l1's sshd, so the connecting side
@@ -99,7 +99,7 @@ L1_HOST=lunokhod1.ndc.nasa.gov
 
 # pfx = our specific pfe node. All tunnels go here. Don't use generic "pfe".
 # When that node is down, pick another on all machines, e.g. PFX_HOST=pfe25.nas.nasa.gov.
-PFX_HOST=${PFX_HOST:-pfe21.nas.nasa.gov}
+PFX_HOST=${PFX_HOST:-pfe25.nas.nasa.gov}
 
 # Keep tunnels alive. ServerAliveInterval 60 + CountMax 120 tolerates ~2h of network
 # disruption before giving up (the old CountMax 3 tore the tunnel down after only ~90s, so a
