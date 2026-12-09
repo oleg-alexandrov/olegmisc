@@ -18,6 +18,7 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 ### DSI Shean / KH-9 (David). Notes: ~/projects/kh9_fy27/kh9_fy27_notes.sh (PLAN INDEX at top)
 - NOW: Round 3, Dec 7 list, Oleg's weeks Dec 8-18 (0.4 month). Mode: no self-management,
   work the list top to bottom per spec, doc B comment on each, rest rolls over to David.
+  Reporting rule: when an item lands, PROMPT Oleg for a doc B status comment (google-workspace).
   "What is next" = ROUND STATUS table in the PLAN INDEX. Next row: A3 (Task 6).
   A1 DONE Dec 8: ASP 31902fce0..fbb283cd1 pushed, PR 518 + 516 + 517 closed. Open: UW
   reruns the 48-run stress test on the Dec 9 daily. Doc B comment on A1 posted.
