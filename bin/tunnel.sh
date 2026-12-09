@@ -254,12 +254,24 @@ case "$HOST" in
     # The l1-side listener belongs to the previous tunnel process, if any.
     pkill -f "R ${NASA_MAC_SSHD_ON_L1}:" 2>/dev/null && sleep 1
 
+    # A tunnel that died on this side (sleep, VPN drop) leaves its sshd on l1
+    # holding the port. Such a -N session shows as a bare "sshd: <user>" (no
+    # @pts or @notty). Kill it, but only if the port is still taken.
+    ssh -o ConnectTimeout=15 $L1_HOST \
+      "ss -tln | grep -q ':${NASA_MAC_SSHD_ON_L1} ' && pkill -u \$USER -f '^sshd: '\$USER' *\$' && echo '  Killed a stale tunnel sshd on l1' && sleep 1" \
+      2>/dev/null
+
     echo "  Reverse: l1:$NASA_MAC_SSHD_ON_L1 -> nasa_mac:22"
     ssh $L1_HOST -N -f $SSH_ALIVE "${LOG_OPTS[@]}" \
       -R ${NASA_MAC_SSHD_ON_L1}:127.0.0.1:22
 
     if [ $? -ne 0 ]; then
-      echo "ERROR: Failed to connect to l1. Is the VPN up?"
+      if tail -3 "$TUNNEL_LOG" | grep -q "remote port forwarding failed"; then
+        echo "ERROR: l1 port $NASA_MAC_SSHD_ON_L1 is still taken by another sshd."
+        echo "Find it on l1 with: pgrep -u $USER -a sshd"
+      else
+        echo "ERROR: Failed to connect to l1. Is the VPN up? Log: $TUNNEL_LOG"
+      fi
       exit 1
     fi
 
