@@ -213,6 +213,32 @@ they could not load. The same mistake left our isis on macOS minos 15.0.
 - Below 2.17 there is no fix (Monica's INGV node is glibc 2.12, Oct 2026). Point such
   users at an Apptainer/Singularity container or a newer node.
 
+## Conda quirk: a package installs fine but a lib is missing at run time
+
+Conda only installs what the package's `run` deps (written or picked up via run_exports)
+declare. It never checks the shared libs the binaries actually link. So a missing run
+dep gives a clean install and then `error while loading shared libraries` at run time.
+Seen with our isis 10.0.0 asp_4 on pfe (env `isis10asp`, found 2026-10-29, cause traced
+2026-12-09): `ldd libisis.so` shows `libLinearMath-float64`, `libBulletCollision-float64`,
+`libBulletDynamics-float64` (bullet 3.25) and `libgsl.so.25` (gsl 2.6) not found. The
+USGS isis env `isis10` on the same box has them.
+- Cause: our isis recipe has bullet and gsl in `host` but trims `run` to a short list,
+  trusting run_exports to fill in the rest. conda-forge `bullet` is a metapackage
+  (bullet-cpp + pybullet) with no run_exports, and gsl 2.6 adds none either, so neither
+  reached the run deps. The USGS isis recipe lists them (and libboost, proj, kakadu,
+  nlohmann_json, inja, plio, ...) explicitly in `run`, so it works. Not a conda bug, our
+  recipe's gap.
+- History: the original isis recipe (Dec 2025) had the full ISIS run list, bullet and gsl
+  included. A June 2026 bot rewrite (isis-feedstock a270ebb, isis asp_0) moved the list
+  into `host` and trimmed `run`, trusting run_exports. Every spin since inherited it.
+  Lesson: never trim `run` to lean on run_exports for a package that links many libs.
+- Fixed in the recipe 2026-12-09 (not built yet, goes into the unbuilt asp_5): `run` now
+  mirrors `host` (bullet, bullet-cpp, gsl, libboost, proj stack, ...) with our `=asp*`
+  pins, plus a linux test that fails if `ldd libisis.so` shows any `not found`.
+- Check for EVERY package before upload: install it into a fresh env from the channel,
+  then `ldd` (Mac: `otool -L`) its main libs and a few binaries, and require zero
+  `not found`. Compare `conda search --info` deps with the upstream package's.
+
 ## Recipe vs channel, 2026-12-09 (latest asp build on the channel, all 4 platforms)
 
 | Package | Recipe | Channel |
