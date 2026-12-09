@@ -90,6 +90,24 @@ The default production wrapper is `~/projects/SfsPipeline/bin/sfs_blend.sh`
 bounds requirement: both DEMs must be on the same half-integer 1 m grid (see the
 [[sfs]] skill, make_ref_dem, and the terrain-bounds section of sfs_usage.rst).
 
+## Post-blend crater-floor fix (BCT0717 v5, 2026-12-08, Oleg: "really great")
+
+After a plain `lola` blend, small shadowed crater floors (15-100 m) can look like a liquid pool, pop
+up, or show a double dip. Fix them after the blend, per floor, not inside sfs_blend:
+- Fill = BIHARMONIC over the dark floor grown by 0.3 D px (5-12). It matches height AND slope of the
+  walls, so it continues them into one bowl. A Laplace membrane spanned at the floor edge then sunk (the
+  first attempt) makes a raised inner rim and a dip: the floor edge lies partway down the wall.
+- Judge with curvature: the Laplacian of the gauss-2 DEM. A ring of negative curvature (a crest) inside
+  the crater is the double dip, and is also a detector.
+- Leave doubt alone: require wall slope (median >= 0.11 around the floor), a lit wall in the max-lit,
+  and a depression. Never raise (no px > 1 m up), cap the depth at 0.2 D below the lowest rim.
+- Merge: one patch per edited area padded more than the priority blending length, one dem_mosaic
+  --priority-blending-length pass, then verify the merged DEM equals parent + edit and cut review clips
+  from the MERGED DEM.
+Tools and the full recipe: `~/projects/sfs_BCT0717-BCT2124-MM/review_clips/pool_fix/crater_fix.py`,
+`patches_from_edit.py`, `patch_job.sh`, `v5_gallery.py`. The BCT notes (2026-12-08 RECIPE) are an example
+log.
+
 ## Default parameters (the production recipe)
 
 ```
