@@ -75,6 +75,9 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   DSI SAR now, so these are likely stalled.
 
 ### OSTFL24 (ASP grant). Notes: ~/projects/ostfl_2026_notes.sh. See [[ostfl]].
+- ASP 3.8.0 release prep (Dec): skill asp-release (new 2026-12-09, not pushed). 16 feedstocks
+  cloned on neon ~/projects/*-feedstock. Not releasing yet. Open: usgscsm pin mismatch,
+  plan to drop ALL inline builds from stereopipeline-feedstock build.sh (see skill).
 - NEXT: check the Dec 9 nightly (also covers the Dec 2 GCP sigma frame docs, ASP
   721b06cb6, VW 9873a15c). jitter_solve at-scale: the open item is VW-bound DEM reads
   (Oleg's look), notes end of ~/projects/sfs_BCU2314-BDU1224-MM/jitter_analytic_eval_notes.sh.
@@ -92,7 +95,7 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - sfs_south: ~/projects/sfs_south/overnight_plan.sh. SfsPipeline/bin synced to pfe 2026-11-16.
 - SDB (DSI Palaseanu): ~/projects/sdb/, TODO ~/projects/sdb_todo.sh.
 - mac_arm is no longer a work machine (2026-12-08): do not track its unpushed state.
-  Docker/asp_deps_x64 stay there for now (Linux ARM builds).
+  It stays as the conda package build box for releases (all 4 targets, Docker), see asp-release.
 - Any NEXT SfS run MUST use --low-light-threshold 0.03 (launch_sfs_tiles.sh default since
   SfsPipeline 0711091). Never LOW_LIGHT=none or 0.005 (in effect OFF).
 

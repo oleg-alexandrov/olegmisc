@@ -336,6 +336,8 @@ Detail: `~/projects/asp_glibc_floor_notes.sh`.
 
 ## ASP Release Packaging
 
+The full release checklist and the feedstock map live in **[[asp-release]]**.
+
 ```bash
 cd ~/projects/BinaryBuilder
 ./make-dist.py ~/projects/StereoPipeline/install \
