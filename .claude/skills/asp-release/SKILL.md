@@ -235,6 +235,15 @@ USGS isis env `isis10` on the same box has them.
 - Fixed in the recipe 2026-12-09 (not built yet, goes into the unbuilt asp_5): `run` now
   mirrors `host` (bullet, bullet-cpp, gsl, libboost, proj stack, ...) with our `=asp*`
   pins, plus a linux test that fails if `ldd libisis.so` shows any `not found`.
+- Why nobody using conda ASP noticed: the stereo-pipeline recipe itself lists bullet and
+  gsl in run (added 2026-03-30, c0bf014, with the whole ISIS 10.x environment.yml list).
+  So `conda install stereo-pipeline` brought them in and libisis found them. Only isis
+  installed alone (pfe `isis10asp`) failed. An earlier cautious addition hid a later
+  careless removal.
+- Cleanup for next time (with the feedstock split): each package declares exactly the
+  run deps its own binaries link, no relying on a neighbor to bring them in. Then prune
+  from stereo-pipeline the deps it only carries because ISIS needs them (bullet, gsl,
+  likely more), unless ASP code links them directly (check with ldd on the ASP libs).
 - Check for EVERY package before upload: install it into a fresh env from the channel,
   then `ldd` (Mac: `otool -L`) its main libs and a few binaries, and require zero
   `not found`. Compare `conda search --info` deps with the upstream package's.
