@@ -18,13 +18,14 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 ### DSI Shean / KH-9 (David). Notes: ~/projects/kh9_fy27/kh9_fy27_notes.sh (PLAN INDEX at top)
 - NOW: Round 3, Dec 7 list, Oleg's weeks Dec 8-18 (0.4 month). Mode: no self-management,
   work the list top to bottom per spec, doc B comment on each, rest rolls over to David.
-  "What is next" = ROUND STATUS table in the PLAN INDEX. Next row: A1 (516, 517, PR 518),
-  all three still open on GitHub as of Dec 8 evening.
+  "What is next" = ROUND STATUS table in the PLAN INDEX. Next row: A3 (Task 6).
+  A1 DONE Dec 8: ASP 31902fce0..fbb283cd1 pushed, PR 518 + 516 + 517 closed. Open: UW
+  reruns the 48-run stress test on the Dec 9 daily. Doc B comment on A1 not yet added.
 - DONE: 514 closed Dec 8 (Scott's ASP PR 519 + VW PR 70, Oleg reviewed and landed).
   Scott/Oleg GitHub split settled Dec 7 (Scott 514 + 515, Oleg 516/517/518).
   Tasking goes through Ross since Dec 1. Pattern and history recorded in
   ~/projects/kh9_fy27/dsi_coordination_record.sh (pushed 2026-12-08).
-- NEXT: after A1, A3 (Task 6), B1 orbit/ASTER, B2-B4, C1-C4. David reviews after Dec 9
+- NEXT: A3 (Task 6), B1 orbit/ASTER, B2-B4, C1-C4. David reviews after Dec 9
   (AGU). Also Dec: ASP 3.8.0 release, DSI-21 report review. Sponsor report
   ~/projects/dsi_shean_report.sh (Dec open), MPR 12/2026 block in mpr_todo.sh.
 - Docs: doc A (Nov, CLOSED) https://docs.google.com/document/d/11Bma6mJAfQnHGPWSYlVTqDSnjpf6c93oATWMEiUieck
