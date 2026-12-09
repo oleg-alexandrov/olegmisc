@@ -88,6 +88,18 @@ This runs Claude with the Gmail MCP attached, queries the mailbox, and returns t
 plain-text message content directly. Do not spend time searching local disk caches
 or trying non-existent local tokens.
 
+## Editing a draft Oleg also edits (update_draft replaces the body)
+
+- `update_draft` REPLACES the whole body. Recipients survive if omitted, the text does not. Before
+  every update of a draft Oleg may have opened, `get_draft` it and build the new body on top of his
+  current text. Never push a body from memory (burned 2026-12-08: his edits were overwritten).
+- `get_draft` returns plain text HARD-WRAPPED at about 76 characters. Those breaks are Gmail's
+  rendering, not Oleg's. Do not copy them back: rejoin each paragraph into one flowing line before
+  `update_draft`, or the sent mail gets real breaks mid-paragraph. Keep the quoted original (the
+  `>` lines) as is, one line per quoted line.
+- To check you and Oleg see the same draft, compare a phrase only he added (he may ask you to
+  remove a marker word). `list_drafts` with a subject keyword finds the draft id.
+
 ## Sending mail to Oleg
 
 For SENDING (not reading), the msmtp path is in the machines-tools skill; this skill is
