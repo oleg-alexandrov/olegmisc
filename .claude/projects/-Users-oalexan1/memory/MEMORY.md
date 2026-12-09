@@ -13,22 +13,20 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - Detail lives in the per-project notes file, not here. Keep each block to ~6 lines.
 - Paused efforts keep a block with a RESUME date. Finished efforts drop out.
 
-## In flight (updated 2026-12-08)
+## In flight (updated 2026-12-09)
 
 ### DSI Shean / KH-9 (David). Notes: ~/projects/kh9_fy27/kh9_fy27_notes.sh (PLAN INDEX at top)
-- NOW: Round 3, Dec 7 list, Oleg's weeks Dec 8-18 (0.4 month). Mode: no self-management,
-  work the list top to bottom per spec, doc B comment on each, rest rolls over to David.
-  Reporting rule: when an item lands, PROMPT Oleg for a doc B status comment (google-workspace).
-  "What is next" = ROUND STATUS table in the PLAN INDEX. A3 (Task 6) DONE 12-09: ASP 2d18f2628
-  pushed, doc B comment posted, test regolded (StereoPipelineTest aee61b9). Next row after: B1 (Task 7, ASTER orbit).
-  A1 DONE Dec 8: ASP 31902fce0..fbb283cd1 pushed, PR 518 + 516 + 517 closed. Open: UW
-  reruns the 48-run stress test on the Dec 9 daily. Doc B comment on A1 posted.
+- NOW: Round 3, Dec 7 list. 10 days for David (0.5 month, Oleg's call), 8 LEFT Dec 10-18.
+  PLAN OF WORK + THE TABLE (forced 8 days / realistic 16, Status column) in the notes PLAN
+  INDEX: give Oleg the table whenever asked, with "how we are doing". Order: B1 steps 1-4
+  (ASTER orbit), B4, B3, ASP 3.8.0 release (by end of Dec, beats B1), DSI-21 report.
+  Done Dec 8-9: A1, A3 (2d18f2628), B2 (0035c7e7b cam_gen --linescan-crop), C1-C4 replied.
+  Scope guard: no new asks from David inside the window. Oleg cannot edit doc B at all.
 - DONE: 514 closed Dec 8 (Scott's ASP PR 519 + VW PR 70, Oleg reviewed and landed).
   Scott/Oleg GitHub split settled Dec 7 (Scott 514 + 515, Oleg 516/517/518).
   Tasking goes through Ross since Dec 1. Pattern and history recorded in
   ~/projects/kh9_fy27/dsi_coordination_record.sh (pushed 2026-12-08).
-- NEXT: A3 (Task 6), B1 orbit/ASTER, B2-B4, C1-C4. David reviews after Dec 9
-  (AGU). Also Dec: ASP 3.8.0 release, DSI-21 report review. Sponsor report
+- NEXT: B1 step 1 (ASTER baseline on l1). David away to Dec 16. Sponsor report
   ~/projects/dsi_shean_report.sh (Dec open), MPR 12/2026 block in mpr_todo.sh.
 - Docs: doc A (Nov, CLOSED) https://docs.google.com/document/d/11Bma6mJAfQnHGPWSYlVTqDSnjpf6c93oATWMEiUieck
   doc B (FY27 overview, live list) https://docs.google.com/document/d/1lm8qfFuHW4bYOkzbK-SyOvdGENknBgvDpOPy7AXzYcY
