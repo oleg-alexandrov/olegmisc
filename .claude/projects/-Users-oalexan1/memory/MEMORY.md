@@ -19,8 +19,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - NOW: Round 3, Dec 7 list, Oleg's weeks Dec 8-18 (0.4 month). Mode: no self-management,
   work the list top to bottom per spec, doc B comment on each, rest rolls over to David.
   Reporting rule: when an item lands, PROMPT Oleg for a doc B status comment (google-workspace).
-  "What is next" = ROUND STATUS table in the PLAN INDEX. A3 (Task 6) committed ASP b629b2079
-  on neon 12-09, NOT pushed, waiting on Oleg review. Next row after: B1 (Task 7, ASTER orbit).
+  "What is next" = ROUND STATUS table in the PLAN INDEX. A3 (Task 6) DONE 12-09: ASP 2d18f2628
+  pushed, doc B comment posted, test regolded (StereoPipelineTest aee61b9). Next row after: B1 (Task 7, ASTER orbit).
   A1 DONE Dec 8: ASP 31902fce0..fbb283cd1 pushed, PR 518 + 516 + 517 closed. Open: UW
   reruns the 48-run stress test on the Dec 9 daily. Doc B comment on A1 posted.
 - DONE: 514 closed Dec 8 (Scott's ASP PR 519 + VW PR 70, Oleg reviewed and landed).
