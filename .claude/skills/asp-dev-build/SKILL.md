@@ -30,7 +30,7 @@ differ (checked against each box's CMakeCache.txt, 2026-11-18):
 | box | env | compiler (in `$E/bin`) | cores |
 |---|---|---|---|
 | mac_arm (Mac mini) | `~/anaconda3/envs/asp_deps` | `arm64-apple-darwin20.0.0-clang`/`clang++` | 10 |
-| neon (nasa_mac) | `~/miniconda3/envs/asp_deps` (tarball, reinstalled and prefix-fixed 2026-12-02) | same as mac_arm | 10 |
+| neon (nasa_mac) | `~/miniconda3/envs/asp_deps` (tarball, reinstalled and prefix-fixed 2026-12-02, ale asp_8 -> asp_9 on 2026-12-10, see [[asp-deps-tarball]]) | same as mac_arm | 10 |
 | l1 (Linux x86_64) | `~/miniconda3/envs/asp_deps` | `x86_64-conda-linux-gnu-cc`/`c++` | 16 |
 
 Activate: `source $E/bin/activate` works everywhere (on mac_arm also
@@ -46,6 +46,7 @@ tarball recipe with the Linux tag (`asp_deps_linux_v2` for x86_64, set in
 ## Fresh Mac: set up from the published deps tarball
 
 This is the fast way (about 15 minutes total). Do not build the deps with conda.
+The tarballs themselves (contents, known defects such as ale asp_8): [[asp-deps-tarball]].
 Use the same tarball the cloud CI uses. The CI recipe this follows is
 `StereoPipeline/.github/workflows/build_test.sh`, so if the tag or asset names
 change, they change there first.

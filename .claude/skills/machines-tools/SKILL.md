@@ -77,7 +77,12 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   `/Applications` and any "PIN" (PIV badge) admin prompt fail. **NEVER run a debugger on
   neon (lldb, gdb, dtruss):** attaching pops a "Developer Tools Access" PIN dialog that
   Oleg cannot grant and that blocks his screen. Debug crashes on mac_arm or l1 instead
-  (2026-12-10, an lldb backtrace of a crashing spiceinit). Use Self Service, or
+  (2026-12-10, an lldb backtrace of a crashing spiceinit). In-process tools need no
+  PIN and work on neon: a small `DYLD_INSERT_LIBRARIES` dylib whose SIGTRAP/SIGSEGV
+  handler prints `backtrace_symbols_fd`, plus Guard Malloc
+  (`/usr/lib/libgmalloc.dylib`). neon is an M5 with hardware memory tagging, so it
+  traps on heap corruption that other Macs silently survive. A random rc 133 there
+  means a real memory bug, see [[asp-deps-tarball]] (ale asp_8). Use Self Service, or
   put apps in `~/Applications` and clear quarantine (`xattr -dr com.apple.quarantine
   <app>`) so they do not run translocated. **VS Code on neon: use the user copy
   `~/Applications/Visual Studio Code.app`.** The Jamf one in `/Applications` is broken

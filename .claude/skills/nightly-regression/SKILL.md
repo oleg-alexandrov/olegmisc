@@ -41,7 +41,7 @@ Key facts that trip people up:
   a separate script. localLinux uses neither - it builds against l1's local env,
   which is why localLinux can pass while all three cloud builds fail (and vice
   versa).
-- Cloud deps are conda-pack tarballs (`asp_deps_p1.tar.gz` [+ `p2` if split] +
+- Cloud deps (owned by [[asp-deps-tarball]]) are conda-pack tarballs (`asp_deps_p1.tar.gz` [+ `p2` if split] +
   `python_isis10.tar.gz`) fetched from the BinaryBuilder release by the workflow
   `.sh`. make-dist.py needs the `python_isis10` env; an empty/partial deps
   download there = a "Cannot find python" make-dist failure (see remote-ci).

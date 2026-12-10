@@ -17,7 +17,7 @@ Source of truth for the steps is the ASP doc itself:
 `~/projects/StereoPipeline/docs/building_asp.rst` (sections `asp_release_guide`,
 `conda_build`, `packages_to_build`, `build_binaries`, `build_asp_doc`, `zenodo`). Reread
 it at release time, it may have moved on. This skill condenses it and adds the feedstock
-map and what the doc does not say. Related: [[build-env]] (deps tarballs, make-dist,
+map and what the doc does not say. Related: [[asp-deps-tarball]] (deps tarballs, repack with ale asp_9 before 3.8.0), [[build-env]] (make-dist,
 channel cleanup, glibc floor), [[nightly-regression]] (daily builds and tests),
 [[docker-asp-build]] (linux-aarch64 packages on the Mac mini), [[asp-geoids]] (geoid
 package), [[docs-writing]] (doc build), [[repo-sync]] (tags and pushes).
@@ -113,6 +113,42 @@ The conda-forge VW feedstock (`conda-forge/visionworkbench-feedstock`, rattler
   on the channel.
 - visionworkbench: `version` (git_rev follows it, so the tag must be on god first).
 - geoid, isis, ale, usgscsm, spiceql only if their source moved since the last spin.
+
+## RULE: required dep variants (check on all 4 platforms, every release and env update)
+
+1. ceres-solver with BOTH sparse and dense solvers. Sparse = SuiteSparse (CHOLMOD),
+  dense = LAPACK. ASP uses SPARSE_SCHUR (bundle_adjust, jitter_solve, sfs, pc_align) and
+  DENSE_SCHUR, Theia needs SuiteSparse. conda-forge `cpulgpl*`/`gpulgpl*` builds have NO
+  suitesparse, and the solver silently picks them when ISIS's `suitesparse <7.7.0` pin
+  collides with newer ceres. Pin the exact 2.2.0 `_2` hash (suitesparse 5.10.1, LAPACK)
+  in ASP, theia, and any recipe or env linking ceres: osx-arm64 h036b7f2_2, osx-64
+  haa0d064_2, linux-64 h30ec75d_2, linux-aarch64 hae81a69_2 (rechecked on conda-forge
+  2026-12-10). If ISIS ever lifts the suitesparse pin, the `_5` builds (suitesparse
+  7.8.3) are the next candidates. Verify in the installed env:
+  `include/ceres/internal/config.h` must NOT define `CERES_NO_SUITESPARSE` or
+  `CERES_NO_LAPACK`.
+2. OpenCV with contrib AND nonfree. VW interest point method 3 and rig_calibrator's
+  Detector use `cv::xfeatures2d::SURF`, which needs `OPENCV_ENABLE_NONFREE=ON`. SIFT is in
+  core features2d since 4.4, ORB is free, so only SURF needs this. conda-forge opencv
+  builds contrib but NEVER sets nonfree and has no variant for it (checked 2026-12-10,
+  the 4.12.0 qt6 _612 build in neon asp_deps prints "This algorithm is patented and is
+  excluded in this configuration"). So we ship our own: an opencv-feedstock (fork of
+  conda-forge's at its 4.12.0 commit) adding `-DOPENCV_ENABLE_NONFREE=ON`, same version
+  as ISIS uses (4.12.0), build string `asp_N`, uploaded as libopencv + opencv +
+  py-opencv. Pin `libopencv 4.12.0 *asp*` in VW, ASP, isis, theia, and in asp_deps (the
+  tarballs ship asp_deps's opencv). Verify: `grep OPENCV_ENABLE_NONFREE
+  include/opencv4/opencv2/opencv_modules.hpp` shows a define, not `#undef`, and
+  `python -c "import cv2; cv2.xfeatures2d.SURF_create()"` succeeds.
+3. Compatible with the latest ISIS dev conda package
+  (`conda search -c usgs-astrogeology/label/dev isis --info`, weekly `YYYY.MM.DD`
+  builds), even though we ship our own isis, ale, usgscsm built from their latest
+  upstream. Match its pins for gdal, proj, boost, qt6, protobuf, python, opencv,
+  suitesparse, pcl, geos, embree, hdf5, bullet, gsl. Diff its deps against asp_deps
+  before every release. As of 2026-12-10 asp_deps matches dev label 2026.11.22 on all of
+  these. The gaps are ours: ISIS dev requires ale >=2,<3 since ISIS3 cf1f85fd4
+  (2026-12-02, PR 6190), ale 2.0.0 released 2026-11-12, while we ship ale 1.2.0 with the
+  pre-726 ABI, and spiceql 1.9.0 upstream vs our pinned 1.3.0. ISIS3 is cloned on neon
+  at ~/projects/ISIS3 (blobless, origin DOI-USGS, plus oleg).
 
 ## RULE: audit every tag, version, and build number before ANY release
 

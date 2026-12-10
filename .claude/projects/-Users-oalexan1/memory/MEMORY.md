@@ -80,6 +80,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - ASP 3.8.0 release prep (Dec): skill asp-release (new 2026-12-09, not pushed). 16 feedstocks
   cloned on neon ~/projects/*-feedstock. Not releasing yet. Open: usgscsm pin mismatch,
   plan to drop ALL inline builds from stereopipeline-feedstock build.sh (see skill).
+  NEW 12-10: the osx-arm64 asp_deps tarball ships ale asp_8 (bad libale ABI, random
+  spiceinit traps on M5). Repack with asp_9 before release. neon env fixed. See build-env.
 - NEXT: check the Dec 9 nightly (also covers the Dec 2 GCP sigma frame docs, ASP
   721b06cb6, VW 9873a15c). jitter_solve at-scale: the open item is VW-bound DEM reads
   (Oleg's look), notes end of ~/projects/sfs_BCU2314-BDU1224-MM/jitter_analytic_eval_notes.sh.
@@ -92,7 +94,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   by Adam Paquette.
 - NEXT: 768 CI passes. Order is 768 first, then a usgscsm external/ale submodule bump PR
   (frame model reads coeffs via ale::getDistortionCoeffs). Bodies + 547 comment fixed 12-10.
-  cam_test rerun to do on mac_arm (neon spiceinit crashes, never debug on neon).
+  cam_test PASS on mac_arm AND neon 12-10 (280 px -> 2.4e-4 px). Adam's review on 768
+  (distortion mixin) done in 1552bf3, replied.
   cam_test on the real image not rerun on neon (needs ISIS Juno kernels + ASP on 547 usgscsm).
 
 ### Other

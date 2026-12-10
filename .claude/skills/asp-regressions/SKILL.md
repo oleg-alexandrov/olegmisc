@@ -377,7 +377,7 @@ bit-identical). (Done 2026-08-23: local `aspIsCsmIsd` in CsmModel.cc.)
   iterations.
 
 ## Pointers
-- Mechanics, cloud-tarball format, regold/republish runbook: **build-env** skill and
+- Mechanics, regold/republish runbook: **build-env** skill (deps tarballs: **asp-deps-tarball**) and
   `~/projects/nightly_regression.sh`, `~/projects/asp_regression_tests.sh`.
 - Tile notches / why a local_epi tile fails: **local-epi-debug** skill.
 - DEM-vs-DEM dh/dv/dz depth: **dem-comparison** skill.
