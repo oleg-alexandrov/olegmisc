@@ -17,8 +17,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 
 ### DSI Shean / KH-9 (David). Notes: ~/projects/kh9_fy27/kh9_fy27_notes.sh (PLAN INDEX at top)
 - NOW: Round 3, Dec 7 list. 10 days for David (0.5 month, Oleg's call), 8 LEFT Dec 10-18.
-  PLAN OF WORK + THE TABLE (forced 8 days / realistic 16, Status column, revised after the
-  code homework: forced = half of realistic) in the notes PLAN INDEX: give Oleg the table
+  PLAN OF WORK + THE TABLE (optimistic 8 days = the plan / full estimate 16 = ceiling, Status
+  column, revised after the code homework, "forced" wording dropped 12-10) in the notes PLAN INDEX: give Oleg the table
   whenever asked, with "how we are doing". Step 4 = rig mechanics only (ASTER rig blocked
   by camera timing, out of window). Order: B1 steps 1-4
   (ASTER orbit), B4, B3, ASP 3.8.0 release (by end of Dec, beats B1), DSI-21 report.
@@ -57,11 +57,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Work dir wiped (1.14 TB freed). Waiting on Oleg. No jitter work on BCT (Oleg).
 
 ### M2M SfS BCU2314 (Mons Mouton north). Notes: ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh
-- NOW (2026-12-09 night, autonomous, 3 h heartbeat cron): jitter recipe sweep for GCP frame + g3 crispness.
-  Runs ja20, jag1, jai1, g3s10/g3s100 (start from sanitized g3 cams), jps2/jps10 (anchor 40, heights 40).
-  Each: solve -> lists/mkeval.sh (or mkja20/mkjag1/mkjai1) -> scorecard in notes.
-- DONE: jd12 (drop 12 bent) closes frame, crispness only = shipped. Found jreg flung end knots (sanitize_flung_knots.py).
-- NEXT: pick winner, drop/replace offenders with azimuth coverage, shipped-vs-best gallery, then SfS on Oleg's go.
+- NOW (2026-12-10, autonomous, 3 h heartbeat cron): pose guard is THE knob. g3s3 (guard 3, sanitized g3 start)
+  1.37% >1 px, 1 bent image, frame closed (beats jo100 1.99% on the 334 eval). Running g3s1, jag3, jag10.
+- DONE: build ruled out (jo100r = jo100), anchors, iterations, GCP sigma, start cams all minor.
+- NEXT: pick winner, drop/replace offenders with azimuth coverage, score on 397, shipped-vs-best gallery, SfS on Oleg's go.
 
 ### Scott's M2M SfS sites (Oleg reviews, Scott runs, pfe user smcmich1)
 - BIG ~/projects/BDS0912-BDS1819-Nobile_NW_Rim/bds0912_bds1819_nobile_nw_rim_notes.sh:
@@ -79,15 +78,14 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   721b06cb6, VW 9873a15c). jitter_solve at-scale: the open item is VW-bound DEM reads
   (Oleg's look), notes end of ~/projects/sfs_BCU2314-BDU1224-MM/jitter_analytic_eval_notes.sh.
 
-### CSM (USGS ASC) / JunoCam CSM fix. Notes: ~/projects/csm_todo.sh (JunoCam block, 2026-12-08 STATUS)
-- NOW: usgscsm PR 547 open (JUNOCAM distortion type), waiting on USGS review.
-  CI fails match main (commented). usgscsm PR 548 (open, waiting on USGS review): PROJ
-  use-after-free + uninitialized PJ_COORD (the true macos-intel NaN cause, fabb951 pushed
-  12-09, follow-up comment posted, Intel CI passes, one Intel job runner infra fail).
-  ARM SAR tolerance fail left to USGS. No ale PR yet. PR INDEX in the notes JunoCam block.
-- DONE (Dec 8): branches moved mac_arm -> neon, usgscsm rebased onto DOI-USGS main, 354/354 tests pass.
-- NEXT: after 547 merges, rebase ale juno_distortion (276e2b6, neon only, not pushed),
-  rerun cam_test, open the ale PR linking 547.
+### CSM (USGS ASC) / JunoCam CSM fix. Notes: ~/projects/csm_todo.sh (JunoCam block, PR INDEX)
+- NOW: usgscsm PR 547 (JUNOCAM distortion type) open, waiting on USGS review.
+  ale PR 768 (JunoCam driver: distortion + framelet detector center) opened 2026-12-10,
+  body asks to merge 547 first or together. Juno tests 4/4, full suite same as main.
+- DONE: usgscsm PR 548 (PROJ use-after-free + uninitialized PJ_COORD) MERGED 2026-12-10
+  by Adam Paquette.
+- NEXT: watch 768 CI, wait on USGS review of 547 and 768. Both complete as is.
+  cam_test on the real image not rerun on neon (needs ISIS Juno kernels + ASP on 547 usgscsm).
 
 ### Other
 - [nasa-mac-todo](nasa-mac-todo.md): open neon leftovers (Miniforge installer, curl CA path).
