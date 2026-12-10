@@ -321,6 +321,16 @@ Bare minimum to remember without reading:
   Total wall-clock throughput is identical because all cores stay busy, memory consumption remains
   strictly bounded (4 to 6 GB per image instead of 120+ GB), and execution progress is clean,
   linear, and verifiable.
+  **EXCEPTION, SMALL ITEMS (Oleg 2026-12-10): the "all cores stay busy" premise fails when one
+  item cannot fill the node.** A small stereo pair (ASTER, ~5000 x 4800 px) used only ~1/3 of a
+  40-core node (Eff 28 %, load 13 of 40): correlation makes few tiles, preprocessing, filtering
+  and point2dem are partly serial. Then run N items at once, each with NCPUS/N threads, if memory
+  allows (measure one item's RAM first; there ~9 GB each, 5 at once on a 190 GB node). Bash
+  pattern: a function per item, launched in the background, `while [ $(jobs -rp | wc -l) -ge $N ];
+  do wait -n; done` before each launch, one log per item, `wait` at the end, then check every
+  product exists. For more items than one node holds, launch the same script on subsets of the
+  ids (one job per node) and do the merge step once at the end. Example:
+  `~/projects/aster_rig/rig10_stereo.sh` (NPAR, SKIP_EVAL). Always read the Eff after a batch.
 - **Bash `set -e` arithmetic trap: `count=$((count + 1))`, never `((count++))`.**
   In GNU Bash under `set -e`, when `count=0`, the postfix expression `((count++))` evaluates to `0`.
   In bash arithmetic evaluation, a value of 0 is treated as a logical failure (exit code 1).

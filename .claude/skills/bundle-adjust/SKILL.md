@@ -162,6 +162,22 @@ Before a re-run with changed IP/matching options, delete the old matches or use 
 
 ## After any solve (esp. --solve-intrinsics): inspect the residual pointmap SPATIALLY
 
+TERMS (Oleg 2026-12-10): call these the pointmap.csv residuals (and anchor_points.csv for
+jitter anchors), consistent with the ASP doc. Do NOT call the points "tie points": they
+are TRIANGULATED POINTS. The matches (tie points) are merged into a joint control network,
+where one triangulated point can collect several tie points across images, then each
+triangulated point is projected back into every camera that sees it and the pixel
+residuals are averaged into its one mean_residual.
+
+PLOTTING POLICY: draw the pointmap/anchor CSVs over a hillshaded reference DEM, in the
+DEM's projected coordinates (reproject the lon, lat columns first). If there is no DEM,
+still use a projected frame (local UTM or stereographic), never raw lon/lat: the CSVs are
+stored in lon/lat, which distorts badly near the poles. Plasma for the residual with a
+fixed range (e.g. 0 to 0.5 px), the same range and extent for before/after pairs,
+largest residuals drawn last. Dot size and thinning per [[match-plot]]. Example tool:
+`~/projects/aster_rig/rig10_pointmaps.py` (reads only the hillshade window around the
+points, so it stays light on the pfe head node).
+
 bundle_adjust writes `<pfx>-{initial,final}_residuals_pointmap.csv` (lon, lat, height,
 mean_residual_px, num_obs) and `-*_residuals_stats.txt`; also convergence_angles,
 camera_offsets, triangulation_offsets. Judge by the MEDIAN (the mean is outlier-driven),
