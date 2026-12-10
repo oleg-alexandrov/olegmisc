@@ -13,7 +13,7 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - Detail lives in the per-project notes file, not here. Keep each block to ~6 lines.
 - Paused efforts keep a block with a RESUME date. Finished efforts drop out.
 
-## In flight (updated 2026-12-09)
+## In flight (updated 2026-12-10)
 
 ### DSI Shean / KH-9 (David). Notes: ~/projects/kh9_fy27/kh9_fy27_notes.sh (PLAN INDEX at top)
 - NOW: Round 3, Dec 7 list. 10 days for David (0.5 month, Oleg's call), 8 LEFT Dec 10-18.
@@ -28,7 +28,13 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Scott/Oleg GitHub split settled Dec 7 (Scott 514 + 515, Oleg 516/517/518).
   Tasking goes through Ross since Dec 1. Pattern and history recorded in
   ~/projects/kh9_fy27/dsi_coordination_record.sh (pushed 2026-12-08).
-- NEXT: B1 step 1 (ASTER baseline on l1). David away to Dec 16. Sponsor report
+- NOW (12-10): B1 step 1 = ASTER rig10 run on pfe (10 central Nevada pairs, s2764),
+  notes ~/projects/aster_rig/aster_rig_notes.sh "RIG10 RUN": A bundle (done, positions
+  leashed 50,50 after a 1.9 km nadir drift) -> B stereo (running) -> C align -> D jitter
+  -> E stereo -> 3-column report. Item 2 along-track term prototyped: ASP branch
+  orbit_along_track (Mac + l1, not committed), unit tests pass, l1 smoke test running.
+  Tomorrow: true ASTER times (HDF ObservationTime), then rest of item 2. Full strip deferred.
+- NEXT: David away to Dec 16. Sponsor report
   ~/projects/dsi_shean_report.sh (Dec open), MPR 12/2026 block in mpr_todo.sh.
 - Docs: doc A (Nov, CLOSED) https://docs.google.com/document/d/11Bma6mJAfQnHGPWSYlVTqDSnjpf6c93oATWMEiUieck
   doc B (FY27 overview, live list) https://docs.google.com/document/d/1lm8qfFuHW4bYOkzbK-SyOvdGENknBgvDpOPy7AXzYcY
