@@ -57,15 +57,11 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Work dir wiped (1.14 TB freed). Waiting on Oleg. No jitter work on BCT (Oleg).
 
 ### M2M SfS BCU2314 (Mons Mouton north). Notes: ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh
-- NOW: max-lit registration, jitter guard ladder with GCP sigma 5 (holds the LOLA frame).
-  g300 (jgg) and g500 (jg5) both bend the same ~dozen images. g1000 (jgk) eval chain
-  running on pfe 2026-12-08 morning. No SfS rerun yet.
-- DONE: GCP sigma 5 closed the 2.2 m frame offset. Best map so far g3 (maxlit_cmp/maxlit_g3.tif, 0.80% > 1 px).
-- NEXT: if jgk still bends, the guard is ruled out. Options for Oleg: (a) GCP sigma 10/20
-  with guard 300, (b) g3 + one rigid 2.2 m camera shift to the LOLA frame. Then SfS with
-  shadow 0.005 + low-light 0.03, blend with plain lola fill. sfs_blend smooth-min is in
-  ASP master (857bc5069, pushed, checked 2026-12-08). Re-blend each WHOLE site once the
-  cameras land.
+- NOW (2026-12-09 night, autonomous, 3 h heartbeat cron): jitter recipe sweep for GCP frame + g3 crispness.
+  Runs ja20, jag1, jai1, g3s10/g3s100 (start from sanitized g3 cams), jps2/jps10 (anchor 40, heights 40).
+  Each: solve -> lists/mkeval.sh (or mkja20/mkjag1/mkjai1) -> scorecard in notes.
+- DONE: jd12 (drop 12 bent) closes frame, crispness only = shipped. Found jreg flung end knots (sanitize_flung_knots.py).
+- NEXT: pick winner, drop/replace offenders with azimuth coverage, shipped-vs-best gallery, then SfS on Oleg's go.
 
 ### Scott's M2M SfS sites (Oleg reviews, Scott runs, pfe user smcmich1)
 - BIG ~/projects/BDS0912-BDS1819-Nobile_NW_Rim/bds0912_bds1819_nobile_nw_rim_notes.sh:

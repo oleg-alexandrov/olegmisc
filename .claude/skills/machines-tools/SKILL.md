@@ -42,31 +42,38 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   command. Same for any Mac-run script.**
 
 - **NASA work MacBook Pro** (`ssh nasa_mac`, hostname `neon`, Apple M5, 24 GB, macOS
-  26, set up 2026-11-18). On the NASA VPN, so like l1 it reaches l1 AND pfx
-  DIRECTLY, never hopping through l1. `bash ~/bin/tunnel.sh` on neon opens the reverse
-  tunnel l1:5009 -> neon:22 and its own forward tunnel neon:6079 -> pfx:22 (via sfe,
-  one SecurID passcode), then points Host pfx at it with `set_pfx_target.py`.
+  26, set up 2026-11-18). On the NASA VPN, so it reaches l1
+  DIRECTLY. `bash ~/bin/tunnel.sh` on neon opens only the free reverse tunnel l1:5009 ->
+  neon:22 and points Host pfx at `localhost:6078` + `ProxyJump l1` (`set_pfx_target.py
+  l1 6078`), reusing l1's own multi-day pfx tunnel: no SecurID, and a VPN drop costs
+  only the l1 leg (since 2026-12-10, the old neon:6079 sfe tunnel was removed). Never kill l1's
+  pfx tunnel from neon.
   l1 alias: `HostName localhost`, `Port 5009`. mac_arm alias: same plus `ProxyJump
   l1` and `HostKeyAlias nasa_mac` (neon offers its ECDSA host key on that route).
-  neon's own `~/.ssh/config` has `l1` (direct), `pfx` (localhost:6079, no ProxyJump),
+  neon's own `~/.ssh/config` has `l1` (direct), `pfx` (localhost:6078, ProxyJump l1),
   `mac_arm` (`ProxyJump pfx`), and the `sfe` + `*.nas.nasa.gov` blocks. Jamf's `/etc/ssh/ssh_config.d/0-asani-gssapi.conf`
   sets a global `PKCS11Provider` (PIV badge), which makes an interactive ssh ask for the
   badge PIN. Each of the three blocks therefore carries `PKCS11Provider none`,
   `IdentityFile ~/.ssh/id_rsa`, `IdentitiesOnly yes` (2026-11-18). neon's key is in l1, pfx and mac_arm
   `authorized_keys`, and mac_arm's key is in neon's. The tunnel dies on reboot,
   sleep, VPN drop or network change, so a refused connection means "ask Oleg to
-  rerun tunnel.sh on neon", not a dead Mac. **A Cisco VPN drop ALWAYS takes the whole
-  tunnel down (l1 reverse + pfx forward + sfe proxy), and that is as good as it gets:**
-  nothing survives it and no auto-restart is possible (sfe needs a SecurID passcode).
+  rerun tunnel.sh on neon", not a dead Mac. **A Cisco VPN drop ALWAYS takes neon's
+  tunnels down, and that is as good as it gets:** nothing on neon survives it. l1's own
+  pfx tunnel is unaffected, which is why neon reaches pfx through l1 by default.
   Seen 2026-12-10: VPN dropped ~24 h after connecting, all ssh died with `client_loop:
   send disconnect: Broken pipe` (client side, i.e. local path gone, not a server kill),
   and `/opt/cisco/secureclient/bin/vpn state` said Disconnected. Display-off alone does
   NOT kill it (survived 10 h overnight, sleep is off). Fix: reconnect VPN, rerun
-  tunnel.sh. To diagnose a drop, read `~/.ssh/tunnel_neon.log` and
+  tunnel.sh (no passcode in the default via-l1 mode). To diagnose a drop, read `~/.ssh/tunnel_neon.log` and
   `~/.ssh/tunnel_neon_proxy.log` (tunnel.sh writes a dated header per start, log mtime =
   drop time, `Transferred ... in N seconds` = uptime), then `vpn state` and
   `pmset -g log | grep Notification`. The unified log shows nothing for Cisco, the
-  disconnect reason is in the Cisco GUI under Statistics / Message History. Jamf-managed (jamf.arc.nasa.gov) and Oleg is NOT admin: installs into
+  disconnect reason is in the Cisco GUI under Statistics / Message History. After the
+  VPN came back, macOS kept a cached failed lookup for lunokhod1 (`host` resolved it,
+  ssh/nc did not, flushing needs sudo). So neon's `Host l1 lunokhod1
+  lunokhod1.ndc.nasa.gov` block uses `HostName 143.232.65.116` + `HostKeyAlias
+  lunokhod1.ndc.nasa.gov` (2026-12-10). This also covers tunnel.sh, which calls ssh with
+  the full name. If l1 ever changes IP, update that line. Jamf-managed (jamf.arc.nasa.gov) and Oleg is NOT admin: installs into
   `/Applications` and any "PIN" (PIV badge) admin prompt fail. Use Self Service, or
   put apps in `~/Applications` and clear quarantine (`xattr -dr com.apple.quarantine
   <app>`) so they do not run translocated. **VS Code on neon: use the user copy

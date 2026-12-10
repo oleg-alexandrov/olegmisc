@@ -65,10 +65,11 @@
 #   3102 - pfx's sshd exposed on Mac (forward tunnel from Mac)
 #   3079 - Mac's sshd exposed on pfx (reverse tunnel from Mac)
 #   5009 - nasa_mac's sshd exposed on l1 (reverse tunnel from nasa_mac)
-#   6079 - pfx's sshd exposed on nasa_mac (forward tunnel from nasa_mac)
 #
-# NASA work Mac (nasa_mac, hostname neon): it is on the NASA VPN, so like l1
-# it connects to l1 and to pfx directly (pfx through sfe, needs SecurID). From
+# NASA work Mac (nasa_mac, hostname neon): it is on the NASA VPN and connects to
+# l1 directly. By default it reaches pfx through l1 (ProxyJump l1 to l1's
+# localhost:6078), so a VPN drop only costs the free l1 tunnel and l1's pfx
+# tunnel keeps running. From
 # l1 use "ssh nasa_mac" (localhost:5009). From mac_arm use "ssh nasa_mac" with
 # "ProxyJump l1". neon's ~/.ssh/config needs the sfe and *.nas.nasa.gov blocks.
 #
@@ -94,7 +95,6 @@ L1_TO_PFX=${L1_TO_PFX:-6078}
 MAC_SSHD_ON_PFX=${MAC_SSHD_ON_PFX:-3079}
 MAC_TO_PFX=${MAC_TO_PFX:-3102}
 NASA_MAC_SSHD_ON_L1=${NASA_MAC_SSHD_ON_L1:-5009}
-NASA_MAC_TO_PFX=${NASA_MAC_TO_PFX:-6079}
 L1_HOST=lunokhod1.ndc.nasa.gov
 
 # pfx = our specific pfe node. All tunnels go here. Don't use generic "pfe".
@@ -275,26 +275,17 @@ case "$HOST" in
       exit 1
     fi
 
-    echo ""
-    echo "Connecting to $PFX_HOST directly (VPN, via sfe):"
-    echo "  Forward: localhost:$NASA_MAC_TO_PFX -> pfx:22"
-
-    kill_port $NASA_MAC_TO_PFX
-
-    ssh $PFX_HOST -N -f $SSH_ALIVE "${LOG_OPTS[@]}" "${NAS_PROXY[@]}" \
-      -L ${NASA_MAC_TO_PFX}:127.0.0.1:22
-
-    if [ $? -ne 0 ]; then
-      echo "ERROR: Failed to connect to pfx. Check SecurID, keys, and the VPN."
+    # Reach pfx through l1, reusing l1's own long-lived forward tunnel
+    # (l1:$L1_TO_PFX -> pfx:22). It survives neon VPN drops and needs no SecurID.
+    ~/bin/set_pfx_target.py l1 $L1_TO_PFX
+    if ! ssh -o ConnectTimeout=20 -o BatchMode=yes pfx true 2>/dev/null; then
+      echo "ERROR: ssh pfx via l1 failed. Is l1's tunnel up? On l1: bash ~/bin/tunnel.sh"
       exit 1
     fi
 
-    # Point Host pfx at the forward tunnel and drop any ProxyJump l1.
-    ~/bin/set_pfx_target.py tunnel $NASA_MAC_TO_PFX
-
     echo ""
     echo "Done. From l1: ssh nasa_mac. From mac_arm: ssh nasa_mac (via l1)."
-    echo "From here: ssh l1 directly, ssh pfx via the pfx tunnel,"
+    echo "From here: ssh l1 directly, ssh pfx via l1's pfx tunnel,"
     echo "ssh mac_arm via pfx (needs tunnel.sh running on the Mac mini)."
     ;;
 
