@@ -114,6 +114,32 @@ The conda-forge VW feedstock (`conda-forge/visionworkbench-feedstock`, rattler
 - visionworkbench: `version` (git_rev follows it, so the tag must be on god first).
 - geoid, isis, ale, usgscsm, spiceql only if their source moved since the last spin.
 
+## POLICY (TOP PRIORITY): solve the full unified dep set BEFORE building any package
+
+The recurring failure, every past round: build 11 of 12 packages, conda install them,
+build the 12th, and the solve fails on some dependency. Then rebuild several, chase
+pins across recipes, repeat. Dependency hell. The fix is to settle the whole set first.
+1. Pick the ISIS dev base first. A specific ISIS dev commit (or dev label build
+  `YYYY.MM.DD`) is the core. Its environment.yml / recipe pins are the starting set.
+2. Grow the UNION on top of it, on paper and in a dry solve, before building anything:
+  ISIS deps + ALL our packages' deps (ale, usgscsm, spiceql, isis, VW, ASP, theia,
+  MultiView remainder, voxblox, texrecon, cgal_tools, PDAL, libnabo, libpointmatcher, s2p,
+  geoid, opencv nonfree), with the required variants below (ceres SuiteSparse+LAPACK,
+  opencv nonfree). Packages we rebuild ourselves (isis, ale, usgscsm, spiceql, opencv)
+  are built WITHIN those same constraints, never pulling a pin away from the set.
+3. Write the resolved set down as ONE shared pin list (exact version + build where it
+  matters) and use it in every recipe and in asp_deps. Prove it by solving the full env
+  `conda create --dry-run` on all 4 platforms with conda-forge stand-ins for our
+  packages, and only then build, in dependency order.
+4. Any pin change mid-round means re-solving the whole set before the next build.
+Heaviest dep sources to inspect, in order: ISIS, then MultiView and theia (ceres, opencv,
+protobuf, rocksdb, vlfeat, flann, glog/gflags, rapidjson, tbb, suitesparse, plus vendored
+akaze and other in-tree libs, check for vendored cereal etc.), then PCL/PDAL, then s2p
+(fftw, easy). The old multiview-feedstock pins are years stale (boost 1.78, opencv 4.7,
+protobuf 3.21, pcl 1.13, qt5), do not reuse them. Homework to do once the ISIS dev base
+is chosen: read MultiView's and theia's CMake find_package lists and vendored dirs and
+fold them into the union.
+
 ## RULE: required dep variants (check on all 4 platforms, every release and env update)
 
 1. ceres-solver with BOTH sparse and dense solvers. Sparse = SuiteSparse (CHOLMOD),
@@ -219,9 +245,10 @@ now. The inline build was a hack from before we had bot help, and it goes away
 entirely: ALL of these come out of build.sh, nothing gets built inline anymore, and each
 returns to its own small feedstock, one package each, which ASP then lists as `=asp*` host deps (as already done
 for VW, isis, ale, usgscsm, spiceql, and the breakup packages on aarch64 and osx-64).
-MultiView itself may be broken up further (TBD). For now only theia gets factored out of
-MultiView into the theia feedstock again. Whether other MultiView parts get their own
-feedstocks is undecided.
+Take theia OUT of MultiView for good (its own feedstock, as it already is on aarch64 and
+osx-64), so MultiView is slimmed to the rest (voxblox, mve, rig tools). Whether other
+MultiView parts get their own feedstocks is undecided. MultiView is our biggest source
+of deps after ISIS, so each piece split out must fit the unified pin set (POLICY above).
 The hard constraint: every small package must be built against the SAME dep versions as
 ASP and ISIS (gdal, proj, boost, eigen, pcl, opencv, ceres, compilers, sysroot), or the
 solve conflicts or ABIs mismatch. Keep one shared pin list in sync across the recipes

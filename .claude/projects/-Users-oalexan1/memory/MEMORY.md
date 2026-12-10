@@ -80,6 +80,9 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - ASP 3.8.0 release prep (Dec): skill asp-release (new 2026-12-09, not pushed). 16 feedstocks
   cloned on neon ~/projects/*-feedstock. Not releasing yet. Open: usgscsm pin mismatch,
   plan to drop ALL inline builds from stereopipeline-feedstock build.sh (see skill).
+  12-10 dep audit (in skill): ceres pins OK, opencv has NO nonfree (SURF broken, need own
+  feedstock), ISIS dev needs ale >=2 (we ship 1.2.0). Policy: pick ISIS dev base, solve the
+  unified dep set first, then build. Parked, no time now. ISIS3 cloned on neon.
   NEW 12-10: the osx-arm64 asp_deps tarball ships ale asp_8 (bad libale ABI, random
   spiceinit traps on M5). Repack with asp_9 before release. neon env fixed. See build-env.
 - NEXT: check the Dec 9 nightly (also covers the Dec 2 GCP sigma frame docs, ASP
