@@ -74,7 +74,10 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   lunokhod1.ndc.nasa.gov` block uses `HostName 143.232.65.116` + `HostKeyAlias
   lunokhod1.ndc.nasa.gov` (2026-12-10). This also covers tunnel.sh, which calls ssh with
   the full name. If l1 ever changes IP, update that line. Jamf-managed (jamf.arc.nasa.gov) and Oleg is NOT admin: installs into
-  `/Applications` and any "PIN" (PIV badge) admin prompt fail. Use Self Service, or
+  `/Applications` and any "PIN" (PIV badge) admin prompt fail. **NEVER run a debugger on
+  neon (lldb, gdb, dtruss):** attaching pops a "Developer Tools Access" PIN dialog that
+  Oleg cannot grant and that blocks his screen. Debug crashes on mac_arm or l1 instead
+  (2026-12-10, an lldb backtrace of a crashing spiceinit). Use Self Service, or
   put apps in `~/Applications` and clear quarantine (`xattr -dr com.apple.quarantine
   <app>`) so they do not run translocated. **VS Code on neon: use the user copy
   `~/Applications/Visual Studio Code.app`.** The Jamf one in `/Applications` is broken

@@ -84,7 +84,9 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   body asks to merge 547 first or together. Juno tests 4/4, full suite same as main.
 - DONE: usgscsm PR 548 (PROJ use-after-free + uninitialized PJ_COORD) MERGED 2026-12-10
   by Adam Paquette.
-- NEXT: watch 768 CI, wait on USGS review of 547 and 768. Both complete as is.
+- NEXT: 768 CI passes. Order is 768 first, then a usgscsm external/ale submodule bump PR
+  (frame model reads coeffs via ale::getDistortionCoeffs). Bodies + 547 comment fixed 12-10.
+  cam_test rerun to do on mac_arm (neon spiceinit crashes, never debug on neon).
   cam_test on the real image not rerun on neon (needs ISIS Juno kernels + ASP on 547 usgscsm).
 
 ### Other
