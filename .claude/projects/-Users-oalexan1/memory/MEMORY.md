@@ -17,8 +17,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 
 ### DSI Shean / KH-9 (David). Notes: ~/projects/kh9_fy27/kh9_fy27_notes.sh (PLAN INDEX at top)
 - NOW: Round 3, Dec 7 list. 10 days for David (0.5 month, Oleg's call), 8 LEFT Dec 10-18.
-  PLAN OF WORK + THE TABLE (forced 8 days / realistic 16, Status column) in the notes PLAN
-  INDEX: give Oleg the table whenever asked, with "how we are doing". Order: B1 steps 1-4
+  PLAN OF WORK + THE TABLE (forced 8 days / realistic 16, Status column, revised after the
+  code homework: forced = half of realistic) in the notes PLAN INDEX: give Oleg the table
+  whenever asked, with "how we are doing". Step 4 = rig mechanics only (ASTER rig blocked
+  by camera timing, out of window). Order: B1 steps 1-4
   (ASTER orbit), B4, B3, ASP 3.8.0 release (by end of Dec, beats B1), DSI-21 report.
   Done Dec 8-9: A1, A3 (2d18f2628), B2 (0035c7e7b cam_gen --linescan-crop), C1-C4 replied.
   Scope guard: no new asks from David inside the window. Oleg cannot edit doc B at all.
