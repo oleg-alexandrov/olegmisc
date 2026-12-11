@@ -32,9 +32,13 @@ not GitHub. If it is unclear, ask.
    open a review of a PR we accept with "Looks good." (Oleg, 2026-12-02). It is
    an assessment, not a pleasantry.
 
+5. NO angle-bracket placeholders in prose (*INS<code>_PP*): GitHub parses `<code>`,
+   `<b>`, etc. as HTML and switches the REST of the issue to monospace. Write
+   *INS{ikid}_PP*. Burned on ale 770, 2026-12-10.
+
 Lint the body file before posting (prints offending lines outside code fences):
 
-    awk '/^```/{c=!c; next} !c' body.md | grep -n -E '`|—|–|;'
+    awk '/^```/{c=!c; next} !c' body.md | grep -n -E '`|—|–|;|<[A-Za-z/]'
 
 ## Prose formatting
 
