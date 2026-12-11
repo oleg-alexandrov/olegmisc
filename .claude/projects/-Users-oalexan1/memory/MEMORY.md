@@ -30,9 +30,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   ~/projects/kh9_fy27/dsi_coordination_record.sh (pushed 2026-12-08).
 - NOW (12-10 late): B1 steps 1-4 code done (ASP branches orbit_along_track, aster_times,
   orbit_curve_uncertainty, rig_orbit, VW gdal_pixel_is_point, all on origin only, NOT god).
-  rig20 (all 20 Nevada scenes, nv/rig20): bundle + stereo done, jitter with and without the
-  rig running on pfe (jobs 25481048/9). Then stereo, eval, report section. Acceptance: the
-  rig barely changes the DEM. Notes ~/projects/aster_rig/aster_rig_notes.sh (tail).
+  rig20 (all 20 Nevada scenes, nv/rig20): jitter without the rig works (NMAD 5.7 -> 3.3).
+  Both rig runs bad (covered 13: NMAD 44). Cause proven 12-11: per-scene camera intrinsics
+  (sample origin up to 66 px apart, absorbed in roll). Fix = one set of intrinsics per band,
+  redo ba + jitter. Waiting on Oleg's call. Notes ~/projects/aster_rig/aster_rig_notes.sh (tail).
 - REMIND OLEG 12-11: reload the ASTER report ~/projects/aster_rig/nv/report/index.html
   (new sections added overnight, not popped up).
 - REMIND OLEG 12-11 (first thing): draft correction comment for ASP issue 506 (and 291):
@@ -41,6 +42,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - OVERNIGHT 12-10/11: Oleg offline, continue the rig plan (true ASTER times first) on l1, transfer
   builds to pfe private copy aster_rig/asp_pip (BCU SfS bot uses the shared package). The pfe
   connection likely dies ~8 am (VPN): have compute results pulled by then.
+- DONE 12-11: D1 / issue 515 closed. PR 520 (+ Oleg fixes) and PR 521 merged by Oleg. doc B
+  "D1. Task 8" comment is Scott's to post (Oleg asked him in Chat). Do not post it ourselves.
 - NEXT: David away to Dec 16. Sponsor report
   ~/projects/dsi_shean_report.sh (Dec open), MPR 12/2026 block in mpr_todo.sh.
 - Docs: doc A (Nov, CLOSED) https://docs.google.com/document/d/11Bma6mJAfQnHGPWSYlVTqDSnjpf6c93oATWMEiUieck
@@ -70,8 +73,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Work dir wiped (1.14 TB freed). Waiting on Oleg. No jitter work on BCT (Oleg).
 
 ### M2M SfS BCU2314 (Mons Mouton north). Notes: ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh
-- NOW (2026-12-10 21:53, autonomous, 3 h heartbeat cron): winner jag3 (guard 3, ba start) 1.06% >1 px on the
-  397 set, 0 bent, frame closed (g3 0.80% but 2.2 m off). Drop-1 eval jag3d1 and jag3s10 (GCP sigma 10) running.
+- NOW (2026-12-11): overnight DONE, waiting on Oleg. Pick jag3d1 (396 images, cams jit_gcp5_g3_anc20r1, guard 3)
+  0.99% >1 px, frame closed. Lists lists/sfs_jag3d1_*.txt. Gallery review_clips/gallery_maxlit_jag3d1_fix/index.html.
 - DONE: build ruled out (jo100r = jo100), anchors, iterations, GCP sigma, start cams all minor.
 - NEXT: pick winner, drop/replace offenders with azimuth coverage, score on 397, shipped-vs-best gallery, SfS on Oleg's go.
 
