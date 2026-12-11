@@ -28,12 +28,13 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Scott/Oleg GitHub split settled Dec 7 (Scott 514 + 515, Oleg 516/517/518).
   Tasking goes through Ross since Dec 1. Pattern and history recorded in
   ~/projects/kh9_fy27/dsi_coordination_record.sh (pushed 2026-12-08).
-- NOW (12-10): B1 step 1 = ASTER rig10 run on pfe (10 central Nevada pairs, s2764),
-  notes ~/projects/aster_rig/aster_rig_notes.sh "RIG10 RUN": A bundle (done, positions
-  leashed 50,50 after a 1.9 km nadir drift) -> B stereo (running) -> C align -> D jitter
-  -> E stereo -> 3-column report. Item 2 along-track term prototyped: ASP branch
-  orbit_along_track (Mac + l1, not committed), unit tests pass, l1 smoke test running.
-  Tomorrow: true ASTER times (HDF ObservationTime), then rest of item 2. Full strip deferred.
+- NOW (12-10 late): B1 steps 1-4 code done (ASP branches orbit_along_track, aster_times,
+  orbit_curve_uncertainty, rig_orbit, VW gdal_pixel_is_point, all on origin only, NOT god).
+  rig20 (all 20 Nevada scenes, nv/rig20): bundle + stereo done, jitter with and without the
+  rig running on pfe (jobs 25481048/9). Then stereo, eval, report section. Acceptance: the
+  rig barely changes the DEM. Notes ~/projects/aster_rig/aster_rig_notes.sh (tail).
+- REMIND OLEG 12-11: reload the ASTER report ~/projects/aster_rig/nv/report/index.html
+  (new sections added overnight, not popped up).
 - REMIND OLEG 12-11 (first thing): draft correction comment for ASP issue 506 (and 291):
   the Nov 6 "VW handles Point correctly" was wrong. Draft in ~/projects/aster_rig/aster_rig_notes.sh
   ("DRAFT (not posted"). VW fix gdal_pixel_is_point + ASP orbit_along_track on origin only.
@@ -69,8 +70,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Work dir wiped (1.14 TB freed). Waiting on Oleg. No jitter work on BCT (Oleg).
 
 ### M2M SfS BCU2314 (Mons Mouton north). Notes: ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh
-- NOW (2026-12-10, autonomous, 3 h heartbeat cron): pose guard is THE knob. g3s3 (guard 3, sanitized g3 start)
-  1.37% >1 px, 1 bent image, frame closed (beats jo100 1.99% on the 334 eval). Running g3s1, jag3, jag10.
+- NOW (2026-12-10 21:53, autonomous, 3 h heartbeat cron): winner jag3 (guard 3, ba start) 1.06% >1 px on the
+  397 set, 0 bent, frame closed (g3 0.80% but 2.2 m off). Drop-1 eval jag3d1 and jag3s10 (GCP sigma 10) running.
 - DONE: build ruled out (jo100r = jo100), anchors, iterations, GCP sigma, start cams all minor.
 - NEXT: pick winner, drop/replace offenders with azimuth coverage, score on 397, shipped-vs-best gallery, SfS on Oleg's go.
 
