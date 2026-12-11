@@ -17,7 +17,7 @@ Source of truth for the steps is the ASP doc itself:
 `~/projects/StereoPipeline/docs/building_asp.rst` (sections `asp_release_guide`,
 `conda_build`, `packages_to_build`, `build_binaries`, `build_asp_doc`, `zenodo`). Reread
 it at release time, it may have moved on. This skill condenses it and adds the feedstock
-map and what the doc does not say. Related: [[asp-deps-tarball]] (deps tarballs, repack with ale asp_9 before 3.8.0), [[build-env]] (make-dist,
+map and what the doc does not say. Related: [[asp-deps-tarball]] (deps tarballs, repack before 3.8.0 with ONE libale ABI for isis and usgscsm, see the required-variants rule 4), [[build-env]] (make-dist,
 channel cleanup, glibc floor), [[nightly-regression]] (daily builds and tests),
 [[docker-asp-build]] (linux-aarch64 packages on the Mac mini), [[asp-geoids]] (geoid
 package), [[docs-writing]] (doc build), [[repo-sync]] (tags and pushes).
@@ -175,6 +175,23 @@ fold them into the union.
   (2026-12-02, PR 6190), ale 2.0.0 released 2026-11-12, while we ship ale 1.2.0 with the
   pre-726 ABI, and spiceql 1.9.0 upstream vs our pinned 1.3.0. ISIS3 is cloned on neon
   at ~/projects/ISIS3 (blobless, origin DOI-USGS, plus oleg).
+4. ONE libale ABI for isis AND usgscsm (and anything else linking libale). Both link
+  `libale` at run time, but each inlines `ale::Orientations` and friends from the ale
+  HEADERS it was compiled against. Built against different ale builds, the env works
+  for one and corrupts the heap for the other. As of 2026-12-10 the shipped osx-arm64
+  set is split: isis 10.0.0 asp_4 needs ale asp_9 (pre-#726), usgscsm 2.1.0
+  asp_jul17 (built on `ale 1.2.0 cassis*`) needs the post-#726 one (asp_8). asp_8
+  breaks spiceinit/campt, asp_9 aborts every CSM frame camera load ("pointer being
+  freed was not allocated" in `ale::Orientations::~Orientations`). So build ale FIRST,
+  then rebuild usgscsm AND isis against that exact ale build, pin it exactly
+  (`ale 1.2.0 asp_N`, never a loose `ale 1.2.0`) in both recipes, and never mix in a
+  `cassis*` or older ale/usgscsm. Verify on an M5 Mac (neon, where the corruption
+  traps) under Guard Malloc, BOTH sides:
+  `DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib spiceinit from=<cube>` and
+  `DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib cam_test --session1 csm --session2 csm`
+  on a frame ISD (e.g. the ale test ISD for AS15-M-1450). Both rc 0. Older Macs and
+  Linux hide the corruption, so passing tests there proves nothing. Detail:
+  [[asp-deps-tarball]] pre-ship check, [[build-env]] ABI section.
 
 ## RULE: audit every tag, version, and build number before ANY release
 
