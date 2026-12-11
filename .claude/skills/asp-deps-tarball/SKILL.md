@@ -23,7 +23,7 @@ consumes them), [[asp-release]] (release checklist, repack before a release),
   2026-12-10 on neon, which was set up from it). Check any env with `ls
   $E/conda-meta | grep ^ale-`. Fix an env: download
   `ale-1.2.0-asp_9_osx_arm64.conda` and `conda install -n asp_deps --offline <file>`
-  (the solver refuses the plain spec). REPACK the tarball with asp_9 before a release (open as of 2026-12-10). Why asp_8 is
+  (the solver refuses the plain spec). REPACK the tarball before a release (open as of 2026-12-10), but see the usgscsm bullet below: asp_9 alone breaks CSM. Why asp_8 is
   bad: [[build-env]] libale ABI section.
 - **The corruption hides on older Macs and is random on an M5.** mac_arm (no MTE)
   runs spiceinit 10/10 with asp_8. neon (M5, macOS 26 memory tagging) traps
@@ -32,6 +32,17 @@ consumes them), [[asp-release]] (release checklist, repack before a release),
   and names the culprit (`ale::Orientations` ctor from `SpiceRotation::LoadCache`):
   `DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib:<sigtrap-backtrace dylib>
   spiceinit ...`. This is the honest pre-release test for any libale respin.
+- **asp_9 alone is NOT the fix: usgscsm is on the other ABI (found 2026-12-10).** The
+  tarball's `usgscsm 2.1.0 asp_jul17_osx_arm64` (depends `ale 1.2.0 cassis*`, plugin
+  `lib/csmplugins/libusgscsm.2.1.0.dylib` links `@rpath/libale.0.dylib`) was built
+  against the post-#726 headers. With asp_9 every CSM frame camera load in ASP aborts
+  ("pointer being freed was not allocated" in `ale::Orientations::~Orientations` from
+  `UsgsAstroFrameSensorModel::constructStateFromIsd`). asp_8 fixes CSM and breaks ISIS,
+  asp_9 the reverse. The release fix is ONE libale ABI for isis AND usgscsm: rebuild
+  usgscsm against asp_9 (or isis against asp_8), then test BOTH under Guard Malloc:
+  `spiceinit` and `cam_test --session1 csm --session2 csm` on a frame ISD.
+  neon's env is in this split state (asp_9). Workaround for a CSM run only, labeled as
+  such: `DYLD_LIBRARY_PATH=~/miniconda3/pkgs/ale-1.2.0-asp_8_osx_arm64/lib`.
 
 ## Nightly asp_deps Cloud Tarballs (CRITICAL - canonical location)
 

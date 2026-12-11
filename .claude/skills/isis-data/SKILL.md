@@ -46,6 +46,23 @@ Reconstructed CK pointing files are ~1.5 GB each so are fetched on demand. When 
    ```
 Always pass `--no-traverse` when targeting specific files from the USGS S3 bucket to avoid slow directory listings over thousands of objects.
 
+## SpiceQL env for ale / isd_generate (scattered, consolidate into its own skill)
+
+- SpiceQL reads its config from `$CONDA_PREFIX/etc/SpiceQL/db`. A shell whose
+  CONDA_PREFIX is the miniconda base (not the env) gives `Config Directory
+  .../miniconda3/etc/SpiceQL/db Not Found` inside `pyspiceql.utcToEt`, and `ale.loads`
+  swallows it into the useless `No viable Driver for Label`. Always export
+  `CONDA_PREFIX=$E` with the env's PATH (hit 2026-12-10 on Apollo Metric).
+- To see the real error behind `No viable Driver`, call the driver directly:
+  `with D(cube, props={"kernels": k}) as d: d.frame_chain` (or the property that
+  fails). `to_isd` converts property errors to None, so the crash surfaces later as
+  `'NoneType' object has no attribute 'last_time_dependent_frame_between'`.
+- The local index search (`isd_generate` without `-k`/`-w`) returns nothing: see
+  [[build-env]]. Use `-k <cube>` or `generate_kernels_from_cube`.
+- Kernels with no rclone (neon): the ISIS data bucket is public over https, list with
+  `curl "https://asc-isisdata.s3.us-west-2.amazonaws.com/?list-type=2&prefix=usgs_data/<mission>/kernels/"`
+  and fetch each Key with curl into `$ISISDATA/<mission>/...`.
+
 ## NEVER hand-build a local metakernel to make isd_generate / ALE run (CRITICAL)
 
 Reaching to write your own local metakernel (`.tm`) so that `isd_generate` or

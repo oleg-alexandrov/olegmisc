@@ -106,6 +106,11 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   cam_test PASS on mac_arm AND neon 12-10 (280 px -> 2.4e-4 px). Adam's review on 768
   (distortion mixin) done in 1552bf3, replied.
   cam_test on the real image not rerun on neon (needs ISIS Juno kernels + ASP on 547 usgscsm).
+- NEXT (12-10): Apollo Metric + Rosetta OSIRIS issues (ale + usgscsm pairs, Apollo first).
+  Notes ~/projects/usgs_distortion/apollo_rosetta_notes.sh. Apollo CSM is 27000 px off ISIS
+  (two ale driver bugs, 180 deg one not root-caused). Nothing filed yet.
+- ENV (12-10): neon asp_deps usgscsm needs asp_8 libale, ISIS needs asp_9. CSM frame loads
+  abort with asp_9. Release needs one ABI. See asp-deps-tarball.
 
 ### Other
 - [nasa-mac-todo](nasa-mac-todo.md): open neon leftovers (Miniforge installer, curl CA path).
