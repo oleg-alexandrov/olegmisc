@@ -203,3 +203,20 @@ STALE and fails as-is for reasons unrelated to your change. Before judging wheth
 your change broke a test, run the chosen tests on CURRENT code, shallow-check the
 expected stale-gold failures, and REGOLD to a fresh baseline - THEN make your change
 and compare against that. Full recipe (STEP 0b): the [[asp-regressions]] skill.
+
+## A second dev build side by side (A/B testing a branch or PR)
+
+The ASP binaries carry DT_RPATH, not RUNPATH: first the build's own
+CMAKE_INSTALL_PREFIX/lib, then VISIONWORKBENCH_INSTALL_DIR/lib, which on our boxes is
+the MAIN ASP install. LD_LIBRARY_PATH cannot override DT_RPATH. So:
+- Install a second build ONLY into its configured prefix (`make install`, or
+  `cmake --install build` with no `--prefix`). `cmake --install --prefix other_dir`
+  gives binaries that silently load the MAIN install's ASP libs (crash on an API
+  change, or wrong code with no crash). Verify with `ldd <bin> | grep libAspSessions`.
+- Use a separate worktree with its own `build/` and the default prefix for the variant.
+- The cleanest pre-change baseline on l1 is the nightly package
+  (`~/projects/BinaryBuilder/asp_tarballs/StereoPipeline-*-x86_64-Linux/`). Its `bin/`
+  wrappers set the libs, and `stereo --version` gives its Build ID.
+- The Build ID is fixed at the first cmake configure of a build dir, so a worktree
+  switched to another commit keeps the old ID. Verify the code itself, for example
+  with `strings` on a newly added message. (2026-12-11, PR 520 testing.)

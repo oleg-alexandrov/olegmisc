@@ -376,6 +376,18 @@ bit-identical). (Done 2026-08-23: local `aspIsCsmIsd` in CsmModel.cc.)
   push a new StereoPipelineTest.tar (build-env "Cloud tests") + relaunch. Up to two
   iterations.
 
+## Running many tests by hand: judge by exit code, and what the suite misses
+
+- Judge a test by the EXIT CODE of `validate.sh`, never by grepping its output.
+  Seven validate.sh print no success line, and one prints "Validation succeded".
+- The stereo tests almost never use more than one tile (crops of a few hundred px
+  with 2048 job tiles), and every run.sh starts with `rm -rfv run`. So multi-tile
+  paths (stereo_blend neighbors), reruns in an existing dir (D_sub and match caches),
+  `--resume-at-corr`, entry points, `--prev-run-prefix`, `--keep-only` and
+  `--dry-run` are essentially untested. For a parallel_stereo change, A/B the old
+  and new build with `--job-size-w 128 --job-size-h 128` and compare DEMs pixel by
+  pixel. (2026-12-11, PR 520: this caught a blend failure on every multi-tile SGM run.)
+
 ## Pointers
 - Mechanics, regold/republish runbook: **build-env** skill (deps tarballs: **asp-deps-tarball**) and
   `~/projects/nightly_regression.sh`, `~/projects/asp_regression_tests.sh`.

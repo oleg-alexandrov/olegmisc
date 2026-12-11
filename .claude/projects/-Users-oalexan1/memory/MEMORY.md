@@ -44,6 +44,9 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   connection likely dies ~8 am (VPN): have compute results pulled by then.
 - DONE 12-11: D1 / issue 515 closed. PR 520 (+ Oleg fixes) and PR 521 merged by Oleg. doc B
   "D1. Task 8" comment is Scott's to post (Oleg asked him in Chat). Do not post it ourselves.
+  Follow-up pushed 12-11 (god + origin master ca5efa94e): local-epi stats prefix regression fix
+  + old first_is_newer 3rd-file bug. 150 regressions pass, edge suite identical. PR 520 comment
+  issuecomment-7636239053. Log: "D1 / PR 520 REVIEW" at end of kh9_fy27_notes.sh.
 - NEXT: David away to Dec 16. Sponsor report
   ~/projects/dsi_shean_report.sh (Dec open), MPR 12/2026 block in mpr_todo.sh.
 - Docs: doc A (Nov, CLOSED) https://docs.google.com/document/d/11Bma6mJAfQnHGPWSYlVTqDSnjpf6c93oATWMEiUieck
