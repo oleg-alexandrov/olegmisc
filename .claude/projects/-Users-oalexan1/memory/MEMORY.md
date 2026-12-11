@@ -34,6 +34,12 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   -> E stereo -> 3-column report. Item 2 along-track term prototyped: ASP branch
   orbit_along_track (Mac + l1, not committed), unit tests pass, l1 smoke test running.
   Tomorrow: true ASTER times (HDF ObservationTime), then rest of item 2. Full strip deferred.
+- REMIND OLEG 12-11 (first thing): draft correction comment for ASP issue 506 (and 291):
+  the Nov 6 "VW handles Point correctly" was wrong. Draft in ~/projects/aster_rig/aster_rig_notes.sh
+  ("DRAFT (not posted"). VW fix gdal_pixel_is_point + ASP orbit_along_track on origin only.
+- OVERNIGHT 12-10/11: Oleg offline, continue the rig plan (true ASTER times first) on l1, transfer
+  builds to pfe private copy aster_rig/asp_pip (BCU SfS bot uses the shared package). The pfe
+  connection likely dies ~8 am (VPN): have compute results pulled by then.
 - NEXT: David away to Dec 16. Sponsor report
   ~/projects/dsi_shean_report.sh (Dec open), MPR 12/2026 block in mpr_todo.sh.
 - Docs: doc A (Nov, CLOSED) https://docs.google.com/document/d/11Bma6mJAfQnHGPWSYlVTqDSnjpf6c93oATWMEiUieck
@@ -111,6 +117,7 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   SfsPipeline 0711091). Never LOW_LIGHT=none or 0.005 (in effect OFF).
 
 ## Feedback / Lessons
+- [Validate big picture first](feedback-validate-big-picture-first.md) — Oleg approved the 12-10 ASTER cadence: staged checks, synthetic proof of bugs, fine-tune later.
 - [Load product skill before shipping](feedback-load-product-skill-before-shipping.md) — writing to a delivery/results dir means load the delivery skill first (alt-10 hillshade slip, 2026-10-14).
 - [Push authorization is per change](feedback-push-authorization-per-change.md) — a "push" covers only the change it was given for (per-anchor GSD slip, 2026-11-16).
 - [Galleries are local HTML](feedback-galleries-local-html.md) — image galleries open locally in the browser, never as an Artifact (too big, 2026-11-20).
