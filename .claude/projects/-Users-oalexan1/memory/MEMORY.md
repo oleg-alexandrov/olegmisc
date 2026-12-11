@@ -100,15 +100,11 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   (Oleg's look), notes end of ~/projects/sfs_BCU2314-BDU1224-MM/jitter_analytic_eval_notes.sh.
 
 ### CSM (USGS ASC) / JunoCam CSM fix. Notes: ~/projects/csm_todo.sh (JunoCam block, PR INDEX)
-- NOW: usgscsm PR 547 (JUNOCAM distortion type) open, waiting on USGS review.
-  ale PR 768 (JunoCam driver: distortion + framelet detector center) opened 2026-12-10,
-  body asks to merge 547 first or together. Juno tests 4/4, full suite same as main.
-- DONE: usgscsm PR 548 (PROJ use-after-free + uninitialized PJ_COORD) MERGED 2026-12-10
-  by Adam Paquette.
-- NEXT: 768 CI passes. Order is 768 first, then a usgscsm external/ale submodule bump PR
-  (frame model reads coeffs via ale::getDistortionCoeffs). Bodies + 547 comment fixed 12-10.
-  cam_test PASS on mac_arm AND neon 12-10 (280 px -> 2.4e-4 px). Adam's review on 768
-  (distortion mixin) done in 1552bf3, replied.
+- NOW: usgscsm PR 547 (JUNOCAM distortion type) open, waiting on Adam to merge. Per his
+  12-11 ask, the external/ale bump went INTO 547 (22b160d, ale 4f002c8), 370/370 on neon, replied.
+- DONE: ale PR 768 (JunoCam driver) MERGED 2026-12-11 by Adam. usgscsm PR 548 (PROJ
+  use-after-free + uninitialized PJ_COORD) MERGED 2026-12-10.
+- NEXT: watch 547 CI. End-to-end JunoCam frame ISD test not added yet.
   cam_test on the real image not rerun on neon (needs ISIS Juno kernels + ASP on 547 usgscsm).
 - FILED (12-10): ale 770 + usgscsm 550 (Apollo Metric), ale 771 + usgscsm 551 (Rosetta
   OSIRIS). Issues only. Notes ~/projects/usgs_distortion/apollo_rosetta_notes.sh. Apollo CSM
