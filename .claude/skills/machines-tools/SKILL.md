@@ -21,7 +21,10 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   SECOND ROUTE since 2026-12-11: `ssh mac_arm_direct` = home router UPnP forward
   71.198.63.254:40022 -> mac_arm:22, kept alive by an hourly launchd agent on mac_arm, with
   mac_arm's sshd locked to keys and NASA/LAN/localhost sources. Works from neon over the
-  VPN. On the desk, neon and mac_arm cannot see each other while the Cisco VPN is up. Detail,
+  VPN. On the desk, neon and mac_arm cannot see each other while the Cisco VPN is up.
+  **VPN DROP on neon (l1/pfx unreachable): use mac_arm as the backdoor hub:** `ssh
+  mac_arm_lan` (home LAN, works only with the VPN down), then from there `ssh pfx` or
+  `ssh l1`, no passcode needed. Detail,
   troubleshooting, and the launchd multicast trap: [[mac-arm-access]]. The pfe route ends
   at pfe's localhost:3079. A VPN drop on neon does not touch
   mac_arm. Its tunnel survives as long as pfe (the PFX_HOST it lands on, pfe25 as of

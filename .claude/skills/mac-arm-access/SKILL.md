@@ -6,7 +6,9 @@ description: >-
   mac_arm_direct via a home-router UPnP port forward), why the two Macs cannot see each
   other on the same desk, the sshd lockdown, the hourly launchd UPnP refresh and its
   multicast trap, troubleshooting, and the options considered and rejected (ngrok,
-  Tailscale, cable). Load when ssh to mac_arm fails, when changing how mac_arm is reached,
+  Tailscale, cable), and mac_arm as the backdoor hub to pfe and l1 when neon's VPN drops.
+  Load when neon's VPN drops or l1/pfx is unreachable from neon, when ssh to mac_arm
+  fails, when changing how mac_arm is reached,
   or when touching the router forward, mac_arm's sshd config, or the upnpforward agent.
 ---
 
