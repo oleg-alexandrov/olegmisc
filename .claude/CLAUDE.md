@@ -268,6 +268,9 @@ plan on Google Drive. Names are what Oleg calls them in conversation.
 - **Prefer rebase over a merge/branchy history**: on a rejected push, integrate with
   `git pull --rebase` (or fetch + `git rebase origin/master`). Rebasing local unpushed
   commits is fine and is NOT a force push. Detail: repo-sync.
+- **neon is the LEAD box for the home and projects repos: it is always ahead.** Other boxes
+  (mac_arm, l1, ...) sync by `fetch` + `reset --hard origin/master`, after checking they hold
+  no local commits or tracked edits (report any before resetting). Detail: repo-sync.
 - **DEFAULT to `git -C /absolute/path <cmd>` for EVERY git op** (reads and writes), one
   `git -C` per invocation in a compound. It needs no `cd`, cannot be fumbled, and is the
   single template to reach for - do not improvise `cd &&`. Reason: shell state does not

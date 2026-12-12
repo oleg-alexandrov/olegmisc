@@ -13,6 +13,16 @@ better version than you'd write. Do not assume local is authoritative.
 - `git -C <repo> fetch <remote>`; `git log --oneline HEAD..<remote>/master` (behind),
   `git log --oneline <remote>/master..HEAD` (local-only ahead).
 
+## neon is the lead box for home + projects (Oleg, 2026-12-11)
+
+For the home (olegmisc) and projects repos, neon is always ahead. Every other box (mac_arm,
+l1, ...) syncs by `git -C <repo> fetch origin && git -C <repo> reset --hard origin/master`,
+not by merging or rebasing. Before the reset, look first: `git log origin/master..HEAD`
+and `git status --short | grep -v '^??'` on that box. If they are empty, reset. If not,
+report what would be lost (or push it from there first) before resetting. Untracked files
+survive a reset, but one that is now tracked upstream gets overwritten. First done on
+mac_arm 2026-12-11 (it was clean, 28 and 60 commits behind).
+
 ## Rebase home + projects (the safe idioms)
 
 - Home dir (repo olegmisc, holds private files): `cd ~ && git pull --rebase
