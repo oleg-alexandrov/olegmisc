@@ -637,5 +637,7 @@
     "editor.hideCursorInOverviewRuler": true,
     "cSpell.useCustomDecorations": true,
     "cSpell.showInRuler": false,
-    "claudeCode.newLook": true
+    "claudeCode.newLook": true,
+    "claudeCode.attachOpenFile": false,
+    "claudeCode.attachSelection": false
 }
