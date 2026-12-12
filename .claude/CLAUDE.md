@@ -280,9 +280,10 @@ plan on Google Drive. Names are what Oleg calls them in conversation.
   exempt). **A denial is a HARD STOP: the very
   next command MUST differ by adding `git -C /abs` - NEVER resend the identical blocked
   text** (resending the same bare command burned a long retry loop, 2026-10-14). The hook
-  matches the word "git" ANYWHERE in the command, including inside an argument, so a
-  non-git command like `grep "git -C" file` or a path containing "git" also trips it -
-  run such text searches through the Read/Grep tools, not bash.
+  checks only each simple command's command word (heredoc bodies, quotes and comments
+  are ignored, logic in `~/.claude/hooks/shell_guards.py`, tests beside it), so
+  `grep "git -C" file` or a commit message mentioning git passes, and every git in a
+  compound needs its own target (one `git -C /abs` does not cover a later bare git).
 - **A git op that reports "Everything up-to-date" (or "nothing to commit") right after you
   committed is IMPOSSIBLE in the right repo - it means the command ran in the wrong dir.
   STOP and verify which repo it hit; never label it "harmless"/"no-op"/"should be fine"
