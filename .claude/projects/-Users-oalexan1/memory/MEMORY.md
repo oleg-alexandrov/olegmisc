@@ -127,6 +127,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   abort with asp_9. Release needs one ABI. See asp-deps-tarball.
 
 ### neon data setup (added 2026-12-11, WIPE this block once both copies are done)
+- Notes (read FIRST, plan + log): ~/projects/neon_setup/neon_setup_notes.sh. l1 stays the
+  complete copy: push anything only mac_arm has to l1 too (Oleg 12-11).
 - NOW: ONLY StereoPipelineTest/data/ from l1 to neon (15 GB, Oleg: not l1's other junk),
   `rsync -a --update l1:/home/oalexan1/projects/StereoPipelineTest/data/
   ~/projects/StereoPipelineTest/data/` (macOS openrsync: no --info). Rerun to resume.

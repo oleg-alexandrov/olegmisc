@@ -10,6 +10,10 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   ~/projects/StereoPipeline/build install` (always install). Same layout as the
   Macs, recipe and per-box table in [[asp-dev-build]]. Remotes: `origin`=fork,
   `god`=org. Disk usage, storage, cleanup on l1: [[l1-storage]].
+  **l1 is the COMPLETE data copy** (isis3data ~1 TB incl. full lro/mro/tgo, isis_test_data,
+  StereoPipelineTest/data). Anything another box has that l1 lacks gets pushed to l1 too,
+  unless it is huge (Oleg 2026-12-11). The Macs carry subsets: neon pulls from l1 (fast over
+  the VPN, ~13 MB/s), and big missions as mac_arm's trimmed copies.
 - **Mac mini** (`ssh mac_arm`) - notes/docs machine + secondary build. The alias
   is defined in `~/.ssh/config` as `HostName localhost`, `Port 3079`,
   `ProxyJump pfx`, and works non-interactively - just use `ssh mac_arm '<cmd>'`
