@@ -17,10 +17,13 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   tunnel that mac_arm opens, so the route is the same from neon and l1. `channel 0: open
   failed: connect failed: Connection refused` means that tunnel is down (mac_arm asleep,
   off, or its tunnel process died). Only mac_arm can reopen it; ask Oleg.
-  mac_arm is NOT on the NASA VPN (it reaches pfe over the internet through sfe), so a VPN
-  drop on neon does not touch it. Its tunnel survives as long as pfe (the PFX_HOST it lands
-  on, pfe25 as of 2026-12-11) keeps it. If neon cannot reach mac_arm, try `ssh l1 'ssh
-  mac_arm ...'` (the same pfe hop), and check on pfe `ss -ltn | grep :3079`. The jump host
+  mac_arm is NEVER on the NASA VPN and CANNOT reach l1 (l1 is inside the NASA network). pfe
+  needs only SecurID, so pfe is the ONLY meeting point: every route to mac_arm (from neon,
+  l1, or pfe itself) ends at pfe's localhost:3079. A VPN drop on neon does not touch
+  mac_arm. Its tunnel survives as long as pfe (the PFX_HOST it lands on, pfe25 as of
+  2026-12-11) keeps it. Going via l1 (`ssh l1 'ssh mac_arm ...'`) uses the SAME pfe hop, so
+  it helps only when neon's own path to pfe is down (VPN drop). To tell a dead tunnel from a
+  bad hop, check on pfe `ss -ltn | grep :3079`. The jump host
   must be the SAME pfe node as the tunnel's PFX_HOST, or 3079 is not there. mac_arm does
   not sleep (displaysleep 0 holds a powerd assertion), so a drop is network-side.
   Restarting needs a SecurID passcode (`bash ~/bin/tunnel.sh` on mac_arm, by Oleg), so it
