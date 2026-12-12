@@ -126,6 +126,17 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - ENV (12-10): neon asp_deps usgscsm needs asp_8 libale, ISIS needs asp_9. CSM frame loads
   abort with asp_9. Release needs one ABI. See asp-deps-tarball.
 
+### neon data setup (added 2026-12-11, WIPE this block once both copies are done)
+- NOW: ONLY StereoPipelineTest/data/ from l1 to neon (15 GB, Oleg: not l1's other junk),
+  `rsync -a --update l1:/home/oalexan1/projects/StereoPipelineTest/data/
+  ~/projects/StereoPipelineTest/data/` (macOS openrsync: no --info). Rerun to resume.
+- MORNING 2026-12-12, ~8 am the VPN drops: then copy ISIS data from mac_arm over the home LAN
+  (fast, `ssh mac_arm_lan`, works only with the VPN down): isis_test_data (19 GB, all) and
+  isis3data MINUS lro (~46 GB) into ~/projects/ on neon. rsync -a, no --delete. If the VPN does
+  not drop cleanly (mac_arm_lan times out), REMIND OLEG first thing to drop it for ~1 h, or run
+  it over `mac_arm_direct` (2.3 MB/s, ~8 h). Plan and the who-does-what (neon dev loop, l1 full
+  ctest) were agreed 2026-12-11. isis_dev env on neon: create fresh, do not copy.
+
 ### Other
 - 12-11 VW 505d246e (god+origin): cnet tracks no longer replace a feature already in a track,
   plus MVG naming cleanup. l1: VW at 505d246e installed, all 61 cnet tests run, 5 changed

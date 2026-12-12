@@ -18,6 +18,16 @@ sep = re.compile(r"[;&|\n]")
 word_start = r"(?:^|(?<=[;&|(`'\"\n]))[ \t]*(?:(?:sudo|nohup|exec|time|command)[ \t]+)*"
 problems = []
 
+def in_echo_quote(pos):
+  # True if the match at pos opens a quoted argument of echo/printf, such as echo "rm done".
+  # Quoted bodies of ssh, bash -c, etc. are still checked.
+  if pos == 0 or cmd[pos - 1] not in "'\"":
+    return False
+  pre = cmd[:pos - 1]
+  start = max(pre.rfind(c) for c in ";&|\n(`") + 1
+  lead = pre[start:].split()
+  return any(w in ("echo", "printf") for w in lead)
+
 # Python deletions run from the shell cannot be checked for literal paths.
 if re.search(r"(?:^|[;&|(\s`'\"/])python[0-9.]*\s", cmd) and \
    re.search(r"shutil\.rmtree|os\.remove|os\.unlink|os\.rmdir|os\.removedirs|\.unlink\(|send2trash", cmd):
@@ -29,6 +39,8 @@ if re.search(r"\|[ \t]*xargs\b[^;&|\n]*\b(rm|rmdir|unlink)\b", cmd):
 
 # rm / rmdir / unlink, or git [-C dir] rm, as a command word.
 for m in re.finditer(word_start + r"(?:git[ \t]+(?:-C[ \t]+\S+[ \t]+)?)?(rm|rmdir|unlink)(?=\s)", cmd):
+  if in_echo_quote(m.start()):
+    continue
   seg = sep.split(cmd[m.start(1):], maxsplit=1)[0]
   # Drop redirections (2>, >/dev/null, 2>&1): they are not delete targets.
   seg = re.sub(r"(?:^|(?<=\s))\d*[<>]+\S*", " ", seg)

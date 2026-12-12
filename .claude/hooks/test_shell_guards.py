@@ -54,6 +54,23 @@ cases = [
   ("git-cd-guard.sh", "cat > m.txt <<'EOF'\nthen git push\nEOF", False),
   ("git-cd-guard.sh", "ls # git status", False),
   ("git-cd-guard.sh", "gitk --all", False),
+
+  ("rm-guard.sh", "rm -f done", True),
+  ("rm-guard.sh", "rm -rf $W/x", True),
+  ("rm-guard.sh", "rm -f /a/*.tif", True),
+  ("rm-guard.sh", "ssh host 'rm -rf rel/dir'", True),
+  ("rm-guard.sh", "ssh host \"rm -rf $D\"", True),
+  ("rm-guard.sh", "bash -c 'rm -f x'", True),
+  ("rm-guard.sh", "echo ok; rm -f rel", True),
+  ("rm-guard.sh", "echo \"x\"; ssh h 'rm -rf rel'", True),
+  ("rm-guard.sh", "rm -f /Users/oalexan1/x.txt", False),
+  ("rm-guard.sh", "ssh host 'rm -rf /abs/dir'", False),
+  ("rm-guard.sh", "echo \"rm done\"", False),
+  ("rm-guard.sh", "echo 'rm done'", False),
+  ("rm-guard.sh", "rm -f /a/x.txt\necho \"rm done\"", False),
+  ("rm-guard.sh", "printf '%s\\n' \"rm done\"", False),
+  ("rm-guard.sh", "git commit -F - <<'EOF'\nso echo \"rm done\" was blocked\nEOF", False),
+  ("rm-guard.sh", "ssh h \"echo hi && rm -rf rel\"", True),
 ]
 
 fail = 0
