@@ -75,6 +75,20 @@ allows. Pieces:
   reboot or a DHCP change. Log `~/.ssh/upnp_forward.log` (one line per run, trimmed to
   500). Exit code is nonzero on failure.
 
+## mac_arm as the fallback hub when neon's VPN drops
+
+With the VPN down, neon is a plain home-LAN machine, so the Cisco filter is gone and
+`ssh mac_arm_lan` (192.168.0.169, port 22) reaches mac_arm directly. From mac_arm, its own
+`pfx` (localhost:3102, its tunnel to pfe25) and `l1` (pfx then pfe25 localhost:5955, l1's
+reverse tunnel) aliases need no SecurID passcode while the tunnels are up. Tested
+2026-12-11: mac_arm -> pfe25 and mac_arm -> pfe25 -> lunokhod1 both work. So the
+VPN-down route is neon -> mac_arm_lan -> pfx or l1. Not yet tested with the VPN actually
+down (`mac_arm_lan` can only work then). `mac_arm_direct` (public IP) may also work from
+inside the LAN if the router does hairpin NAT, but that is unverified, so use the LAN entry.
+The hub fails only if mac_arm, its pfe tunnel (needs a passcode to restart), l1's pfe
+tunnel, or Comcast/home power goes down. Each is rarer than a VPN drop. A DHCP
+reservation for mac_arm on the router keeps 192.168.0.169 fixed (not done yet).
+
 ## The launchd multicast trap
 
 Run from an ssh session, `upnpc` discovery works. Run from launchd, it fails with
