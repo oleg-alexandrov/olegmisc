@@ -13,7 +13,23 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
 - **Mac mini** (`ssh mac_arm`) - notes/docs machine + secondary build. The alias
   is defined in `~/.ssh/config` as `HostName localhost`, `Port 3079`,
   `ProxyJump pfx`, and works non-interactively - just use `ssh mac_arm '<cmd>'`
-  directly; do NOT grep `~/.ssh/config` to rediscover it. **NEVER run heavy compute
+  directly; do NOT grep `~/.ssh/config` to rediscover it. Port 3079 on pfx is a REVERSE
+  tunnel that mac_arm opens, so the route is the same from neon and l1. `channel 0: open
+  failed: connect failed: Connection refused` means that tunnel is down (mac_arm asleep,
+  off, or its tunnel process died). Only mac_arm can reopen it; ask Oleg.
+  mac_arm is NOT on the NASA VPN (it reaches pfe over the internet through sfe), so a VPN
+  drop on neon does not touch it. Its tunnel survives as long as pfe (the PFX_HOST it lands
+  on, pfe25 as of 2026-12-11) keeps it. If neon cannot reach mac_arm, try `ssh l1 'ssh
+  mac_arm ...'` (the same pfe hop), and check on pfe `ss -ltn | grep :3079`. The jump host
+  must be the SAME pfe node as the tunnel's PFX_HOST, or 3079 is not there. mac_arm does
+  not sleep (displaysleep 0 holds a powerd assertion), so a drop is network-side.
+  Restarting needs a SecurID passcode (`bash ~/bin/tunnel.sh` on mac_arm, by Oleg), so it
+  cannot be auto-restarted. Since 2026-12-11 a launchd agent on mac_arm
+  (`~/Library/LaunchAgents/com.oalexan1.tunnelwatch.plist`, runs `~/bin/tunnel_watch.sh`
+  every 10 min) checks end to end through the tunnel's own 3102 forward (no passcode) that
+  pfe answers and 3079 listens, and emails Oleg once after two failed checks. It never
+  touches the tunnel. Log `~/.ssh/tunnel_watch.log`. Drop dated 2026-12-11 (cause unknown,
+  uptime 9 days, no sleep). **NEVER run heavy compute
   on the Mac mini** (repeatedly burned): it is a notes/light + build box, NOT a
   compute node. It OOMs under real compute and the whole session wedges - nothing
   finishes. Any script that invokes `parallel_stereo`/`stereo`/`bundle_adjust`
@@ -77,7 +93,12 @@ description: Machine map and local tooling - the l1/Mac mini (mac_arm)/NASA work
   `/Applications` and any "PIN" (PIV badge) admin prompt fail. **NEVER run a debugger on
   neon (lldb, gdb, dtruss):** attaching pops a "Developer Tools Access" PIN dialog that
   Oleg cannot grant and that blocks his screen. Debug crashes on mac_arm or l1 instead
-  (2026-12-10, an lldb backtrace of a crashing spiceinit). In-process tools need no
+  (2026-12-10, an lldb backtrace of a crashing spiceinit). Burned AGAIN 2026-12-11 (lldb on a
+  cam_gen segfault: the rule was here, the skill was not loaded), so it is now ENFORCED by the
+  hook `~/.claude/hooks/debugger-guard.sh` (denies lldb/gdb/debugserver/dtrace/dtruss as a
+  command, on neon only). To locate a crash on neon: temporary prints, or
+  `DYLD_PRINT_LIBRARIES=1` first. A dev binary whose rpath lists another install's `lib`
+  loads THAT libAsp* (the 12-11 cause). In-process tools need no
   PIN and work on neon: a small `DYLD_INSERT_LIBRARIES` dylib whose SIGTRAP/SIGSEGV
   handler prints `backtrace_symbols_fd`, plus Guard Malloc
   (`/usr/lib/libgmalloc.dylib`). neon is an M5 with hardware memory tagging, so it

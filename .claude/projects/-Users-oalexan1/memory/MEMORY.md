@@ -36,9 +36,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   redo ba + jitter. Waiting on Oleg's call. Notes ~/projects/aster_rig/aster_rig_notes.sh (tail).
 - REMIND OLEG 12-11: reload the ASTER report ~/projects/aster_rig/nv/report/index.html
   (new sections added overnight, not popped up).
-- REMIND OLEG 12-11 (first thing): draft correction comment for ASP issue 506 (and 291):
-  the Nov 6 "VW handles Point correctly" was wrong. Draft in ~/projects/aster_rig/aster_rig_notes.sh
-  ("DRAFT (not posted"). VW fix gdal_pixel_is_point + ASP orbit_along_track on origin only.
+- DONE 12-11: pixel-is-point fix pushed (VW c0db57f0, ASP 0fb99447e, god+origin), issue 506
+  correction posted. Regold after nightly: ss_dem_mosaic_gdal_tap, ss_dem2gcp, ss_dem2gcp_multi.
 - OVERNIGHT 12-10/11: Oleg offline, continue the rig plan (true ASTER times first) on l1, transfer
   builds to pfe private copy aster_rig/asp_pip (BCU SfS bot uses the shared package). The pfe
   connection likely dies ~8 am (VPN): have compute results pulled by then.
@@ -76,8 +75,10 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Work dir wiped (1.14 TB freed). Waiting on Oleg. No jitter work on BCT (Oleg).
 
 ### M2M SfS BCU2314 (Mons Mouton north). Notes: ~/projects/sfs_BCU2314-BDU1224-MM/sfs_bcu2314_bdu1224_mm_notes.sh
-- NOW (2026-12-11): overnight DONE, waiting on Oleg. Pick jag3d1 (396 images, cams jit_gcp5_g3_anc20r1, guard 3)
-  0.99% >1 px, frame closed. Lists lists/sfs_jag3d1_*.txt. Gallery review_clips/gallery_maxlit_jag3d1_fix/index.html.
+- NOW (2026-12-11 14:50, 3 h cron 9bf6d335): R1/R2 jitter solves (guard 10, 2000 matches/pair, 2M tri,
+  7500 anchors, GCP sigma 10 / 5), jobs 25482945/946, then mkeval + mkset397. Fallback pick jag3d5 (392 images).
+  Lesson (Oleg): get self-consistency in one solve, not by dropping images afterwards.
+  12-11 16:50: both running. 2000/pair gave only +8.5% tie obs (tri pts fewer, 1.01M), see notes HEARTBEAT 1.
 - DONE: build ruled out (jo100r = jo100), anchors, iterations, GCP sigma, start cams all minor.
 - NEXT: pick winner, drop/replace offenders with azimuth coverage, score on 397, shipped-vs-best gallery, SfS on Oleg's go.
 

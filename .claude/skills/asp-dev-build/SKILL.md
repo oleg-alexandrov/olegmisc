@@ -119,6 +119,9 @@ regenerated `build/src/asp/asp_date_config.h`. VW and ASP share the install pref
 installed `install/include/asp/asp_date_config.h`. `make install` then refreshes it,
 so after any pull: `touch src/asp/Core/AspProgramOptions.cc src/asp/Core/AspLog.cc`,
 then `make` and `make install` again, and check `--version` (hit on neon 2026-12-02).
+The commit id is written at cmake CONFIGURE time (`git log -1` in src/CMakeLists.txt), so
+after a reset or pull with no cmake rerun, first run `cmake .` in each build dir (VW
+too), then make + install, then the touch + make + install above (l1, 2026-12-11).
 
 Binaries land in `~/projects/StereoPipeline/install/bin` (VW: its own install).
 Confirm you are running the fresh one:

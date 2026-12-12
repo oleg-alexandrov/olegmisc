@@ -60,6 +60,10 @@
           {
             "type": "command",
             "command": "$HOME/.claude/hooks/vscode-guard.sh"
+          },
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/debugger-guard.sh"
           }
         ]
       }
