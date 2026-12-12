@@ -87,7 +87,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   7500 anchors, GCP sigma 10 / 5), jobs 25482945/946, then mkeval + mkset397. Fallback pick jag3d5 (392 images).
   Lesson (Oleg): get self-consistency in one solve, not by dropping images afterwards.
   12-11 18:00: + R3 (GCP sigma 50, guard 10) 25483164, R4 (sigma 50, guard 50) 25483165. Tie data cannot grow
-  (fixed IP set per image, ip_reuse.py). Heartbeat plan covers all 4 (end of notes).
+  (fixed IP set per image, ip_reuse.py). + R5 (sigma 200, guard 200) 25483400. Heartbeat covers all 5 overnight,
+  Oleg wants scored results by morning (end of notes).
 - DONE: build ruled out (jo100r = jo100), anchors, iterations, GCP sigma, start cams all minor.
 - NEXT: pick winner, drop/replace offenders with azimuth coverage, score on 397, shipped-vs-best gallery, SfS on Oleg's go.
 
@@ -126,6 +127,11 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   abort with asp_9. Release needs one ABI. See asp-deps-tarball.
 
 ### Other
+- 12-11 VW 505d246e (god+origin): cnet tracks no longer replace a feature already in a track,
+  plus MVG naming cleanup. l1: VW at 505d246e installed, all 61 cnet tests run, 5 changed
+  (dg_ceres, per_sensor, per_sensor_share, frame_linescan, sat_sim_linescan) and REGOLDED 12-11.
+  l1 leftovers wiped 12-11. Follow-ups
+  (OpenMVG out of rig_calibrator, better builder) at the top of ~/projects/todo.sh.
 - [nasa-mac-todo](nasa-mac-todo.md): open neon leftovers (Miniforge installer, curl CA path).
 - sfs_south: ~/projects/sfs_south/overnight_plan.sh. SfsPipeline/bin synced to pfe 2026-11-16.
 - SDB (DSI Palaseanu): ~/projects/sdb/, TODO ~/projects/sdb_todo.sh.
