@@ -636,5 +636,6 @@
     "editor.overviewRulerBorder": false,
     "editor.hideCursorInOverviewRuler": true,
     "cSpell.useCustomDecorations": true,
-    "cSpell.showInRuler": false
+    "cSpell.showInRuler": false,
+    "claudeCode.newLook": true
 }

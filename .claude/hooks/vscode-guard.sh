@@ -12,6 +12,6 @@ if ! printf '%s' "$cmd" | grep -Eq '(^|[;&|(]|\n)[[:space:]]*code([[:space:]]|$)
   exit 0
 fi
 
-reason='Bare "code" may launch the broken VS Code copy. Open files with the per-user app: "$HOME/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" --new-window <file>'
+reason='Bare "code" may launch the broken VS Code copy. Open files with the per-user app: "$HOME/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" -r -g <file>:<line> (-r opens a tab in the current window, never a new window)'
 jq -nc --arg r "$reason" '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"deny",permissionDecisionReason:$r}}'
 exit 0

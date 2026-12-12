@@ -1,7 +1,8 @@
 {
   "env": {
     "DISABLE_AUTOUPDATER": "1",
-    "CLAUDE_EFFORT": "medium"
+    "CLAUDE_EFFORT": "medium",
+    "CLAUDE_CODE_AUTO_CONNECT_IDE": "true"
   },
   "permissions": {
     "allow": [

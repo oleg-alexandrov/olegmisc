@@ -28,12 +28,20 @@ and CLAUDE.md per the auto-memory lifecycle policy.
   Scott/Oleg GitHub split settled Dec 7 (Scott 514 + 515, Oleg 516/517/518).
   Tasking goes through Ross since Dec 1. Pattern and history recorded in
   ~/projects/kh9_fy27/dsi_coordination_record.sh (pushed 2026-12-08).
-- NOW (12-10 late): B1 steps 1-4 code done (ASP branches orbit_along_track, aster_times,
-  orbit_curve_uncertainty, rig_orbit, VW gdal_pixel_is_point, all on origin only, NOT god).
+- NOW (12-11): B1 steps 1-3 ON GOD (ASP f028d112a) and the pixel-is-point fix ON GOD (VW c0db57f0,
+  ASP 0fb99447e, issue 506 corrected). Step 4 (rig) on origin rig_orbit only.
   rig20 (all 20 Nevada scenes, nv/rig20): jitter without the rig works (NMAD 5.7 -> 3.3).
-  Both rig runs bad (covered 13: NMAD 44). Cause proven 12-11: per-scene camera intrinsics
-  (sample origin up to 66 px apart, absorbed in roll). Fix = one set of intrinsics per band,
-  redo ba + jitter. Waiting on Oleg's call. Notes ~/projects/aster_rig/aster_rig_notes.sh (tail).
+  Both rig runs bad (covered 13: NMAD 44): per-scene intrinsics. 12-11: shared intrinsics
+  per band (cam_gen --linescan-intrinsics-from, python twin convert_shared_intrinsics.py)
+  fixes the rig scatter (1.65 -> 0.03 mrad). A/B on pfe running (jobs 25483123..126,
+  js_shared_{norig,rig} + stereo). Code on origin rig_orbit e4388e956 only, NOT god.
+  Notes ~/projects/aster_rig/aster_rig_notes.sh (tail).
+- TODO (12-11): when cam_gen --linescan-intrinsics-from (origin rig_orbit, commits efb4c04f5..6de1384b0)
+  lands on god, add its regression test, staged in ~/projects/aster_rig/builds/regress
+  (ss_cam_gen_linescan_intrinsics + 3 small data files), make the gold on l1. Squash the 3 commits first.
+- WATCH (12-11): another bot is doing minor VW work on matches, not ready yet. Before my next
+  code change or pfe overlay: fetch god VW, integrate, rebuild Mac + l1, and redo the pfe
+  overlay (BinaryBuilder/StereoPipeline_rig) once it lands. Check on it now and then.
 - REMIND OLEG 12-11: reload the ASTER report ~/projects/aster_rig/nv/report/index.html
   (new sections added overnight, not popped up).
 - DONE 12-11: pixel-is-point fix pushed (VW c0db57f0, ASP 0fb99447e, god+origin), issue 506
@@ -78,7 +86,8 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - NOW (2026-12-11 14:50, 3 h cron 9bf6d335): R1/R2 jitter solves (guard 10, 2000 matches/pair, 2M tri,
   7500 anchors, GCP sigma 10 / 5), jobs 25482945/946, then mkeval + mkset397. Fallback pick jag3d5 (392 images).
   Lesson (Oleg): get self-consistency in one solve, not by dropping images afterwards.
-  12-11 16:50: both running. 2000/pair gave only +8.5% tie obs (tri pts fewer, 1.01M), see notes HEARTBEAT 1.
+  12-11 18:00: + R3 (GCP sigma 50, guard 10) 25483164, R4 (sigma 50, guard 50) 25483165. Tie data cannot grow
+  (fixed IP set per image, ip_reuse.py). Heartbeat plan covers all 4 (end of notes).
 - DONE: build ruled out (jo100r = jo100), anchors, iterations, GCP sigma, start cams all minor.
 - NEXT: pick winner, drop/replace offenders with azimuth coverage, score on 397, shipped-vs-best gallery, SfS on Oleg's go.
 
@@ -130,4 +139,4 @@ and CLAUDE.md per the auto-memory lifecycle policy.
 - [Load product skill before shipping](feedback-load-product-skill-before-shipping.md) — writing to a delivery/results dir means load the delivery skill first (alt-10 hillshade slip, 2026-10-14).
 - [Push authorization is per change](feedback-push-authorization-per-change.md) — a "push" covers only the change it was given for (per-anchor GSD slip, 2026-11-16).
 - [Galleries are local HTML](feedback-galleries-local-html.md) — image galleries open locally in the browser, never as an Artifact (too big, 2026-11-20).
-- [Mac VS Code location](mac-vscode-location.md) — use ~/Applications/Visual Studio Code.app, not /Applications.
+- [Mac VS Code location](mac-vscode-location.md) — use ~/Applications/Visual Studio Code.app, "pop in IDE" = full-path code -r -g file:LINE (tab, not new window).
